@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.9" },
   "scripts": {
     "start": "node --env-file-if-exists=.env talk.js",
+    "longread": "node --env-file-if-exists=.env longread.js",
     "test": "node --test"
   }
 }

@@ -1,23 +1,25 @@
-# Sarvam Year-End Hackathon
+# The 40-minute test
 
-A solo project for people who would rather speak Telugu or Hindi than type.
+**Does an AI voice still sound like the same person at the end of an audiobook?**
 
-**Status, day 1:** choosing the exact problem. This repo has the voice loop the project will build on. It passes tests with fake API replies and has not been run against the live API yet.
+A voice model reads a long script in many short pieces, up to 500 characters each. Every piece is a new performance. This project joins them, looks for pieces that don't match the rest, and will re-record only those.
 
-## How Sarvam is used
+Built solo for the Sarvam Year-End Hackathon, Beta Testers track, to test **Sarvam's latest TTS model**.
 
-| Step | Model |
-| --- | --- |
-| Understand the recording | Saaras (`saaras:v4`) |
-| Write a short reply | Sarvam 105B (`sarvam-105b-conversations`) |
-| Speak the reply | Bulbul (`bulbul:v4-flash`) |
+**Status, day 2:** the script splitter, the measurements and the odd-clip finder pass tests on made-up audio. They have not been run on a real voice yet, so there are no findings. The cut-off for "odd" is a guess until people have checked it by ear.
 
 ## Run it
 
 Needs Node 22.9 or newer. There is nothing to install.
 
-1. Copy `.env.example` to `.env` and add your Sarvam API key.
-2. Run `npm start -- question.wav te-IN` (or `hi-IN`).
-3. Play `reply.wav`.
+1. Copy `.env.example` to `.env`. Add your Sarvam API key and the ID of the voice model to test.
+2. Run `npm run longread -- script.txt <speaker> en-IN`.
+3. Listen to `out/full.wav`. `out/report.json` has the loudness, pitch and pace of each piece, and which ones stand out.
+
+Clips are saved in `out/`, so running it again does not pay for them twice.
 
 Run the tests with `npm test`. They need no key and use no credits.
+
+## Also here
+
+`talk.js` is the day 1 voice loop: Saaras (`saaras:v4`) hears you, Sarvam 105B (`sarvam-105b-conversations`) replies and Bulbul (`bulbul:v4-flash`) speaks. It has only been tested with fake replies.

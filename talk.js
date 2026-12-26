@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 
 const LANGUAGES = { 'te-IN': 'Telugu', 'hi-IN': 'Hindi' };
 
-async function sarvam(path, body) {
+export async function sarvam(path, body) {
   const isForm = body instanceof FormData;
   const res = await fetch(`https://api.sarvam.ai${path}`, {
     method: 'POST',
@@ -14,7 +14,7 @@ async function sarvam(path, body) {
       ...(!isForm && { 'Content-Type': 'application/json' }),
     },
     body: isForm ? body : JSON.stringify(body),
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(90_000),
   });
   if (!res.ok) throw new Error(`Sarvam ${path} returned ${res.status}: ${await res.text()}`);
   return res.json();
