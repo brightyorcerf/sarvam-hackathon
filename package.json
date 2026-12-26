@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env talk.js",
     "longread": "node --env-file-if-exists=.env longread.js",
+    "words": "node --env-file-if-exists=.env words.js",
     "test": "node --test"
   }
 }
