@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening test</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { font-size: 1.5rem; line-height: 1.25; outline: none; }
+  audio { width: 100%; margin: 1rem 0; }
+  button { font: inherit; width: 100%; min-height: 3.5rem; margin: .3rem 0; border: 2px solid; border-radius: .6rem; background: Canvas; color: CanvasText; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  progress { width: 100%; }
+</style>
+
+<main>
+  <section id="intro">
+    <h1>Listening test</h1>
+    <p>You will hear short clips of someone reading, about five minutes in all. Headphones help. Each clip must play to the end before you can answer.</p>
+    <p id="pick" hidden><label>Choose the file <b>snippets.json</b> from this page's folder:<br><input type="file" id="list" accept=".json,application/json"></label></p>
+    <button id="start" disabled>Start</button>
+  </section>
+
+  <section id="quiz" hidden>
+    <p id="count"></p>
+    <progress id="bar" value="0"></progress>
+    <h1 id="question" tabindex="-1">Does this sound like the same recording all the way through?</h1>
+    <audio id="player" controls></audio>
+    <button data-answer="yes">Yes (1)</button>
+    <button data-answer="no">No (2)</button>
+    <button data-answer="can't tell">Can't tell (3)</button>
+    <button id="replay">Play again (R)</button>
+  </section>
+
+  <section id="done" hidden>
+    <h1>Finished, thank you</h1>
+    <p>Download your answers and send the file back. It holds only clip names and answers.</p>
+    <button id="save">Download answers</button>
+  </section>
+  <p id="message" role="alert"></p>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const player = $('player'), choices = [...document.querySelectorAll('[data-answer]')];
+  let files = [];
+  const answers = [];
+
+  function load(list) {
+    if (!Array.isArray(list) || !list.length || !list.every((f) => /^[\w-]+\.wav$/.test(f))) throw new Error('bad list');
+    files = [...list];
+    for (let i = files.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [files[i], files[j]] = [files[j], files[i]];
+    }
+    $('start').disabled = false;
+    $('message').textContent = '';
+  }
+
+  function play() {
+    player.currentTime = 0;
+    player.play().catch(() => {}); // the visible player still works if the browser blocks this
+  }
+
+  function next() {
+    const n = answers.length;
+    $('quiz').hidden = n === files.length;
+    $('done').hidden = n < files.length;
+    if (n === files.length) return $('save').focus();
+    $('count').textContent = `Clip ${n + 1} of ${files.length}`;
+    $('bar').max = files.length;
+    $('bar').value = n;
+    choices.forEach((b) => { b.disabled = true; });
+    $('message').textContent = '';
+    $('question').focus();
+    player.src = files[n];
+    play();
+  }
+
+  function answer(value) {
+    answers.push({ file: files[answers.length], answer: value });
+    next();
+  }
+
+  player.onended = () => choices.forEach((b) => { b.disabled = false; });
+  player.onerror = () => {
+    $('message').textContent = 'This clip did not load. Keep listen.html in the same folder as the clips, then reload the page.';
+  };
+  choices.forEach((b) => { b.onclick = () => answer(b.dataset.answer); });
+  $('replay').onclick = play;
+  $('start').onclick = () => { $('intro').hidden = true; next(); };
+  $('save').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(answers, null, 2)], { type: 'application/json' }));
+    link.download = 'answers.json';
+    link.click();
+  };
+  document.onkeydown = (e) => {
+    if ($('quiz').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase() === 'r') play();
+    else choices[['1', '2', '3'].indexOf(e.key)]?.click(); // a disabled button ignores click()
+  };
+  $('list').onchange = async (e) => {
+    try { load(JSON.parse(await e.target.files[0].text())); } catch { $('message').textContent = 'That is not the snippets.json file.'; }
+  };
+
+  // Opened from disk, a page cannot fetch its neighbours, so the listener picks the list instead.
+  fetch('snippets.json').then((r) => r.json()).then(load).catch(() => { $('pick').hidden = false; });
+</script>
+</html>
