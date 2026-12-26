@@ -6,7 +6,7 @@ A voice model reads a long script in many short pieces, up to 500 characters eac
 
 Built solo for the Sarvam Year-End Hackathon, Beta Testers track, to test **Sarvam's latest TTS model**.
 
-**Status, day 2:** the script splitter, the measurements and the odd-clip finder pass tests on made-up audio. They have not been run on a real voice yet, so there are no findings. The cut-off for "odd" is a guess until people have checked it by ear.
+**Status, day 2:** it works on the real voice ([17-second recording](docs/checkpoint2.mp4), voice track added from the saved file). The first longer run was 12 clips, just over 6 minutes, in one voice. No clip was flagged for loudness, pitch or pace. That is one small run, and the cut-off for "odd" is a guess until people have checked it by ear.
 
 ## Run it
 
