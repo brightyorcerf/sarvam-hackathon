@@ -63,7 +63,33 @@ The pilot only checks the method and estimates the spread. It has too few pieces
 
 ## Needed before the run
 
-- `longread.js` must save each clip's WAV name as `file` in `report.json`, for `snippets.js`.
-- It reuses a saved clip when the text and settings match, so a second take would return the first one. Add a take number to the saved name.
-- A small runner for the shuffled order and controls, and the analysis above. Neither is written yet.
+- Done: `longread.js` saves each clip's WAV name and can make a new take of the same text.
+- Done for repeat takes only: `run.js` and `analyse.js` (see the last section). The pass A and pass B trend test and the joins test are not written yet.
 - The pilot may flag too few joins for 20 snippets. `snippets.js` then makes a smaller balanced set and says so.
+
+## Repeat-take benchmark (written before its results)
+
+**Question:** out of 100 clips, how many come out wrong? Each piece is recorded several times and a take is compared only with the other takes of the same piece, so the text cancels out.
+
+| | Pieces | Takes | Voice |
+|---|---|---|---|
+| story: original emotional English, `scripts/story-en.json` | 12 | 6 | shubh_en_narration |
+| calm: *Walden*, pilot pieces 1-6 | 6 | 6 | shubh_en_narration |
+| hindi: pilot pieces 1, 2, 4, 5, 7, 8 (3 and 6 may have misprints) | 6 | 6 | simran_hi_narration |
+| story-voice2: the story again, if credits allow | 12 | 3 | chandrika_en_stories |
+
+At most 200 requests, retries included. Up to 3 at once, in shuffled order.
+
+**Obvious failures.** Any one makes a clip "broken":
+- silence: a pause of 2 s or more that is also at least 1 s longer than in the other takes
+- clipped: 4 or more samples in a row at full scale
+- cut off: the last 20 ms are less than 20 dB below the clip's average speech
+- length: more than 25% longer or shorter than the median of the other takes
+
+**Odd takes.** Loudness (dB), pitch (semitones) or pace (%) more than 3.5 robust spreads from the median of the other takes. Odd means different, not bad. Only listening can say if it is bad.
+
+**Where the spread comes from.** It is pooled over every piece in the condition, with a floor of 0.5 dB, 0.3 semitones and 3%. A spread taken from only the 5 other takes is too shaky: in a simulation of pure noise with nothing wrong, that rule called 32% of clips odd. The pooled rule called 0.5 to 1%.
+
+**Also reported:** API warnings, and takes that are byte-for-byte the same (which would mean the service reuses old audio).
+
+**Reading the result.** Rates come with 95% Wilson intervals. These treat clips as independent, but takes of one piece are related, so the true uncertainty is wider. If broken plus odd is under 5% in every condition, loudness, pitch and pace give the project little to repair. Conditions are not compared with each other as a claim about language or voice.

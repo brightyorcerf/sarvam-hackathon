@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { sarvam } from './talk.js';
 
 const LIMIT = 500; // characters per request, set by the API
 const HEADER = 44;
@@ -61,7 +61,7 @@ export function writeWav(clips, rate) {
   return buf;
 }
 
-const median = (list) => {
+export const median = (list) => {
   const s = [...list].sort((a, b) => a - b);
   return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
@@ -113,38 +113,78 @@ export function findOddClips(clips) {
   }));
 }
 
-async function speak(text, { model, speaker, language }) {
+export function retryDelay(header, attempt) {
+  const seconds = Number(header ?? NaN); // Retry-After is a number of seconds or a date
+  const ms = Number.isNaN(seconds) ? Date.parse(header) - Date.now() : seconds * 1000;
+  return ms >= 0 ? ms : 2000 * 2 ** attempt;
+}
+
+// Not the helper in talk.js: that one hides the status and Retry-After, which a retry needs.
+async function requestSpeech(settings, onRequest) {
+  for (let attempt = 0; ; attempt++) {
+    await onRequest?.(); // every attempt counts, retries too
+    const res = await fetch('https://api.sarvam.ai/text-to-speech', {
+      method: 'POST',
+      headers: { 'api-subscription-key': process.env.SARVAM_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(settings),
+      signal: AbortSignal.timeout(90_000),
+    });
+    if (res.ok) return res.json();
+    const error = new Error(`Text to speech returned ${res.status}: ${await res.text()}`);
+    if (attempt === 4 || (res.status !== 429 && res.status < 500)) throw error; // 402 means out of credits
+    await new Promise((done) => setTimeout(done, retryDelay(res.headers.get('retry-after'), attempt)));
+  }
+}
+
+export async function speak(text, { model, speaker, language, take = 1, dir = 'out', onRequest }) {
   const settings = { model, text, language_code: language, speaker, output_audio_codec: 'wav' };
-  const file = `out/${createHash('sha256').update(JSON.stringify(settings)).digest('hex').slice(0, 16)}.wav`;
-  try { return await readFile(file); } catch (error) { if (error.code !== 'ENOENT') throw error; }
-  const { audios } = await sarvam('/text-to-speech', settings);
+  // Take 1 keeps the name used before takes existed, so clips already paid for are found.
+  const named = take > 1 ? { ...settings, take } : settings;
+  const file = `${createHash('sha256').update(JSON.stringify(named)).digest('hex').slice(0, 16)}.wav`;
+  const path = join(dir, file), notes = `${path}.json`;
+  const ifThere = (error) => { if (error.code !== 'ENOENT') throw error; };
+  const saved = await readFile(path).catch(ifThere);
+  if (saved) return { ...JSON.parse(await readFile(notes, 'utf8').catch(ifThere) ?? '{}'), wav: saved, file };
+
+  const started = new Date().toISOString();
+  const { audios, warnings = [], request_id } = await requestSpeech(settings, onRequest);
   const wav = Buffer.from(audios[0], 'base64');
   readWav(wav); // never keep a broken clip
-  await writeFile(`${file}.part`, wav);
-  await rename(`${file}.part`, file); // paid clips are kept, so a run that stops can carry on
-  return wav;
+  await writeFile(notes, JSON.stringify({ started, warnings, request_id }));
+  await writeFile(`${path}.part`, wav);
+  await rename(`${path}.part`, path); // paid clips are kept, so a run that stops can carry on
+  return { started, warnings, request_id, wav, file };
+}
+
+export async function readPieces(path) {
+  const text = await readFile(path, 'utf8');
+  const pieces = path.endsWith('.json') ? JSON.parse(text) : splitScript(text);
+  if (!Array.isArray(pieces) || !pieces.length || pieces.some((p) => typeof p !== 'string' || !p.trim() || p.length > LIMIT)) {
+    throw new Error(`${path} must hold text, or a JSON array of strings of 1 to ${LIMIT} characters`);
+  }
+  return pieces;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [file, speaker, language = 'en-IN'] = process.argv.slice(2);
   const { SARVAM_API_KEY: key, TTS_MODEL: model } = process.env;
   if (!file || !speaker || !key || !model) {
-    console.error('Usage: npm run longread -- <script.txt> <speaker> [language]   (needs SARVAM_API_KEY and TTS_MODEL in .env)');
+    console.error('Usage: npm run longread -- <script.txt or pieces.json> <speaker> [language]   (needs SARVAM_API_KEY and TTS_MODEL in .env)');
     process.exit(1);
   }
   await mkdir('out', { recursive: true });
-  const parts = splitScript(await readFile(file, 'utf8'));
-  if (!parts.length) throw new Error(`${file} is empty`);
+  const parts = await readPieces(file);
   const audio = [], clips = [];
   for (const [i, text] of parts.entries()) {
-    const clip = readWav(await speak(text, { model, speaker, language }));
+    const { wav, file } = await speak(text, { model, speaker, language });
+    const clip = readWav(wav);
     audio.push(clip);
-    clips.push({ text, ...measure(clip, text) });
+    clips.push({ text, file, ...measure(clip, text) });
     console.log(`${i + 1}/${parts.length}`);
   }
   findOddClips(clips).forEach((odd, i) => { clips[i].odd = odd; });
   await writeFile('out/full.wav', writeWav(audio.map((a) => a.samples), audio[0].rate));
   await writeFile('out/report.json', JSON.stringify({ speaker, language, clips }, null, 2));
-  console.table(clips.map(({ text, ...rest }) => ({ ...rest, odd: rest.odd.join(', ') })));
+  console.table(clips.map(({ text, file, ...rest }) => ({ ...rest, odd: rest.odd.join(', ') })));
   console.log('Saved out/full.wav and out/report.json');
 }

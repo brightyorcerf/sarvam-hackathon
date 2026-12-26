@@ -6,7 +6,7 @@ import { readWav, writeWav } from '../longread.js';
 
 const SECONDS = 12;
 
-const shuffle = (list) => {
+export const shuffle = (list) => {
   for (let i = list.length - 1; i > 0; i--) {
     const j = randomInt(i + 1);
     [list[i], list[j]] = [list[j], list[i]];

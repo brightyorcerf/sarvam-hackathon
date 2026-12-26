@@ -28,6 +28,7 @@ test('finds skipped, extra and swapped words', () => {
 test('does not count writing style as a mistake', () => {
   assert.deepEqual(diff('<whisper>To-day, I don’t “travel” [LAUGH] by rail-road', "Today I don't travel by railroad"), SAME);
   assert.deepEqual(diff('The colour was grey; the theatre realised it', 'the color was gray the theater realized it'), SAME);
+  assert.deepEqual(diff("I'm sure I didn’t, can't and won't", 'I am sure I did not, cannot and will not'), SAME);
   assert.deepEqual(diff('whippoorwill', 'whip-poor-will'), SAME);
   assert.deepEqual(diff('our boat', 'or boat').changed, [['our', 'or']]);
 });
@@ -42,6 +43,7 @@ test('reads numbers the way they are spoken', () => {
 test('compares Hindi fairly', () => {
   assert.deepEqual(diff('ज़रूर, माँ घर गई।', 'जरूर मां घर गई', 'hi-IN'), SAME);
   assert.deepEqual(diff('\u095bरूर १२', 'ज\u093cरूर 12', 'hi-IN'), SAME); // two ways to store the same letter
+  assert.deepEqual(diff('आनन्द जङ्गल कन्यायें गडरिये जगत् सूर्य्य', 'आनंद जंगल कन्याएं गडरिए जगत सूर्य', 'hi-IN'), SAME);
   assert.deepEqual(diff('वह घर नहीं गया।', 'वह घर गया।', 'hi-IN'), { ...SAME, missed: ['नहीं'] });
 });
 

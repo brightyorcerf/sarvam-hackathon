@@ -41,9 +41,13 @@ const sayNumbers = (text) => text
 export function toWords(text, language) {
   const plain = text
     .replace(/<[^>]*>|\[[A-Z]+\]/g, ' ') // tags are not read aloud
+    .replace(/[’‘ʼ]/g, "'")
+    .replace(/\bwon't\b/gi, 'will not').replace(/\bcan't\b/gi, 'cannot').replace(/n't\b/gi, ' not') // Saaras writes contractions out in full
+    .replace(/(?<=[a-z])'(m|re|ve|ll)\b/gi, (_, end) => ({ m: ' am', re: ' are', ve: ' have', ll: ' will' })[end.toLowerCase()])
     .normalize('NFD')
-    .replace(/[\u0300-\u036f\u093c\u200c\u200d'’‘ʼ]/g, '') // accents, nukta, joiners, apostrophes
+    .replace(/[\u0300-\u036f\u093c\u200c\u200d']/g, '') // accents, nukta, joiners, apostrophes
     .replace(/\u0901/g, '\u0902') // chandrabindu and anusvara are used for each other
+    .replace(/[ङञणनम]\u094d(?=[क-म])/g, '\u0902').replace(/(?<=[\u093e-\u0940])ये/g, 'ए').replace(/य\u094dय/g, 'य').replace(/\u094d(?![क-ह])/g, '') // old and new Hindi spellings
     .replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966)
     .toLowerCase();
   return (language.startsWith('en') ? sayNumbers(plain) : plain).normalize('NFC').match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
