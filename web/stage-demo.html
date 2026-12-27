@@ -34,6 +34,22 @@
     add('secret', () => { talking = false; stage.secret(who()) }); add('secret off', () => stage.secret(null))
     add('focus', () => stage.focus(who())); add('focus all', () => stage.focus(null))
     add('CUT, note, action, speak', async () => { talking = false; await stage.cut(); await new Promise(r => setTimeout(r, 900)); await stage.action(); stage.focus(who()); await stage.note(who()); stage.speak(who(), 'fear'); talking = true })
+    // The three real acts, plus lines that are hard to lay out: many facts, long labels.
+    const ACTS = [
+      ...(await fetch('show.json').then(r => r.json()).then(s => s.acts, () => [])),
+      { id: 'four facts', who: 'papa', typed: 'Pay ₹1,00,000 to KA01MG1234 by 5 pm on 3/4.', facts: [{ key: 'money', label: '₹1,00,000' }, { key: 'plate', label: 'KA01MG1234' }, { key: 'time', label: '5 pm' }, { key: 'date', label: '3 April' }], wrong: { lost: ['plate'] }, tie: 'K A 0 1 M G 1 2 3 4', texts: ['Pay ₹1,00,000 to KA01MG1234 by 5 pm on 3/4.', 'to KA01MG1234 by 5 pm', 'KA01MG1234'] },
+      { id: 'three, Hindi', who: 'papa', typed: 'दिन में दो बार 5-10 ml लें, खाने के बाद।', facts: [{ key: 'often', label: 'दिन में दो बार' }, { key: 'amount', label: '5-10 ml' }, { key: 'when', label: 'खाने के बाद' }], wrong: { lost: ['amount'] }, tie: 'पाँच से दस ml', texts: ['दिन में दो बार 5-10 ml लें, खाने के बाद।', 'दो बार 5-10 ml लें', '5-10 ml', '5-10'] },
+    ]
+    const TIES = { dose: '5 to 10 ml', blood: 'O negative', debt: 'माइनस ₹500' }, TEXTS = { dose: ['Take 5-10 ml twice a day.', 'Take 5-10 ml', '5-10 ml', '5-10'], blood: ['She needs O- blood now.', 'O- blood', 'O-'], debt: ['आपका बैलेंस -₹500 है।', '-₹500'] }
+    const pick = document.createElement('select'); pick.setAttribute('aria-label', 'Line'); pick.innerHTML = ACTS.map(a => '<option>' + a.id).join(''); $('panel').insertBefore(pick, out)
+    const act = () => ACTS[pick.selectedIndex], wait = s => new Promise(r => setTimeout(r, s * 1000))
+    const strings = () => { $('who').value = act().who; stage.focus(act().who); stage.strings(act().who, act().facts) }
+    const snap = () => stage.snap(act().wrong.lost[0]), tie = () => stage.tie(act().wrong.lost[0], act().tie ?? TIES[act().id]), shrink = () => stage.shrink(act().texts ?? TEXTS[act().id])
+    add('strings', strings); add('snap', snap); add('shrink', shrink); add('tie', tie)
+    add('snap all', () => Promise.all(act().facts.map(f => stage.snap(f.key))))
+    add('clear strings', () => stage.clearStrings()); add('fall', () => { talking = false; stage.fall(who()) }); add('bow', () => { talking = false; stage.bow(who()) })
+    const say = async s => { stage.speak(who(), 'plain'); talking = true; await wait(s); hush() }
+    add('whole loop', window.loop = async () => { strings(); await wait(1.4); await say(1.6); await snap(); await wait(0.6); await shrink(); await tie(); await say(1.6); await stage.bow(who()); stage.clearStrings(); stage.focus(null) })
     addEventListener('resize', stage.resize)
     // Fake speech: syllables about five times a second, with pauses between phrases.
     let last = 0; const times = window.times = []

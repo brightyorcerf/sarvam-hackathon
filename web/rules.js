@@ -1,46 +1,64 @@
-// The game's decisions, with no page or sound in them.
-const NAMES = { mummy: 'Mummy', papa: 'Papa', dadi: 'Dadi' };
-export const SECRETS = { guilty: 'Guilty', furious: 'Furious', heartbroken: 'Heartbroken', innocent: 'Far too innocent' };
+// The show's decisions, with no page or sound in them.
+export const NAMES = { mummy: 'Mummy', papa: 'Papa', dadi: 'Dadi' };
 
-export const nameOf = line => line.name ?? NAMES[line.who];
-
-const usable = take => Boolean(take?.file && take.secret && take.end > take.cut);
-
-export const playable = episode => episode.lines.filter(line => usable(line.takes?.base));
-export const choices = line => Object.keys(SECRETS).filter(name => usable(line.takes[name]));
-
-// picks: { [lineId]: { name, take } }
-export const takeFor = (line, picks) => picks[line.id]?.take ?? line.takes.base;
-
-export const shouldPoint = (index, cuts) => index === 1 && cuts === 0;
-
-// Shocked faces after a line. Only an accusation and the last word earn them: elsewhere the next line lands faster.
-export function reactions(lines, index, take) {
-  if (take.mood !== 'angry' && index < lines.length - 1) return [];
-  return Object.keys(NAMES).filter(who => who !== lines[index].who && lines.some(line => line.who === who));
+// An act needs both recordings and at least one lost fact of its own. Without a real failure no string may snap.
+export function playable(show) {
+  return (show.acts ?? []).filter(act => NAMES[act.who] && act.typed && act.mended && act.facts?.length
+    && act.wrong?.file && act.wrong.heard && act.right?.file && act.right.heard
+    && act.wrong.lost?.length && act.wrong.lost.every(key => act.facts.some(fact => fact.key === key)));
 }
 
-// The question: an actor the player left alone says a line again with a secret nobody has heard yet.
-// quiz (optional, from episode.json): { line, truth, lie, question }, where truth and lie are names of takes.
-export function question(lines, picks, directed, quiz, random = Math.random) {
-  const askable = lines.map(line => ({ line, names: choices(line).filter(name => line.takes[name] !== takeFor(line, picks)) }))
-    .filter(({ names }) => names.length > 1);
-  if (!askable.length) return null;
-  const left = askable.filter(({ line }) => !directed.has(line.who)), untouched = askable.filter(({ line }) => !picks[line.id]);
-  const pool = [left, untouched, askable].find(list => list.length);
-  const planned = pool.find(({ line, names }) => line.id === quiz?.line && names.includes(quiz.truth) && names.includes(quiz.lie));
-  const { line, names } = planned ?? pool[Math.floor(random() * pool.length)];
-  const first = Math.floor(random() * names.length), second = (first + 1 + Math.floor(random() * (names.length - 1))) % names.length;
-  const [truth, lie] = planned ? [quiz.truth, quiz.lie] : [names[first], names[second]];
-  const answer = random() < 0.5 ? 0 : 1;
-  const options = [line.takes[lie].secret, line.takes[lie].secret];
-  options[answer] = line.takes[truth].secret;
-  return { line, take: line.takes[truth], options, answer, text: (planned && quiz.question) ?? `What is ${nameOf(line)} thinking now?` };
+// The words that differ between two lines, without the words they share at both ends.
+export function change(before, after) {
+  const a = before.split(' '), b = after.split(' ');
+  let start = 0, end = 0;
+  while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
+  while (end < Math.min(a.length, b.length) - start && a[a.length - 1 - end] === b[b.length - 1 - end]) end++;
+  return { from: a.slice(start, a.length - end).join(' '), to: b.slice(start, b.length - end).join(' ') };
 }
 
-// hook: the episode's own opening question, such as "Who ate the cake?"
-export function shareText(lines, picks, hook = '') {
-  const pick = lines.findLast(line => picks[line.id]);
-  const mine = pick && SECRETS[picks[pick.id].name];
-  return `${hook} ${mine ? `In my version, ${nameOf(pick)} is ${mine.toLowerCase()}. Now you direct.` : 'Everyone in this family is lying. You direct.'}`.trim();
+// The words of `after` that replaced this label, or '' if the two lines differ anywhere else as well.
+export function swapped(label, before, after) {
+  const { from, to } = change(before, after);
+  return from && label.includes(from) ? to : '';
+}
+
+// What the string says after the mend: "5-10 ml" becomes "5 to 10 ml".
+export function newLabel(label, typed, mended) {
+  const to = swapped(label, typed, mended);
+  return to ? label.replace(change(typed, mended).from, () => to) : label;
+}
+
+// Cuts a line into plain and marked parts. marks: [{ label, look }]
+export function parts(text, marks) {
+  const spots = [];
+  for (const { label, look } of marks) {
+    let at = label ? text.indexOf(label) : -1;
+    while (at >= 0 && spots.some(s => at < s.at + s.text.length && s.at < at + label.length)) at = text.indexOf(label, at + 1);
+    if (at >= 0) spots.push({ at, text: label, look });
+  }
+  spots.sort((a, b) => a.at - b.at);
+  const out = [];
+  let from = 0;
+  for (const { at, text: marked, look } of spots) {
+    if (at > from) out.push({ text: text.slice(from, at) });
+    out.push({ text: marked, look });
+    from = at + marked.length;
+  }
+  if (from < text.length) out.push({ text: text.slice(from) });
+  return out;
+}
+
+// From the whole line to the smallest piece that still failed. null if nothing smaller failed.
+export function shrinking(act) {
+  const failed = (act.steps ?? []).filter(step => step.fails && step.text !== act.typed);
+  if (!failed.length) return null;
+  return { texts: [act.typed, ...failed.map(step => step.text)], file: failed.at(-1).file };
+}
+
+// The score card, or null unless every number was really counted.
+export function scoreCard(score) {
+  const { lines, wrong, mended, broken } = score ?? {};
+  if (![lines, wrong, mended, broken].every(n => Number.isInteger(n) && n >= 0) || !lines) return null;
+  return [[`${wrong} of ${lines}`, 'lines changed meaning'], [`${mended}`, 'repaired by our fixer'], [`${broken}`, 'broken by our fixer']];
 }

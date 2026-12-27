@@ -128,46 +128,6 @@ export function buildSet() {
   add(fuse(gold, [tube(crest, 0.065, 100), ...crest.filter((_, i) => i % 2 === 0).map(p => at(ball(0.052, 10, 8), p[0], p[1] + 0.07, p[2])), at(turned([[0.001, 0.1], [0.12, 0.08], [0.24, 0]], 11, true), 0, 1.57, SZ + 0.08, PI / 2), tube([[-1.9, 0.3, SZ + 0.75], [0, 0.26, SZ + 0.82], [1.9, 0.3, SZ + 0.75]], 0.06, 30),
     ...[-1, 1].flatMap(s => [at(ring(0.17, 0.075, 12, 26), s * 1.93, 0.85, SZ + 0.55, 0, 0.25 * s), tube([[s * 1.93, 0.72, SZ + 0.55], [s * 1.98, 0.4, SZ + 0.6], [s * 1.9, 0.05, SZ + 0.72]], 0.06, 16), at(ball(0.09), s * 1.93, 0.85, SZ + 0.58)])]))
 
-  const stand = turned([[0.001, 0], [0.34, 0], [0.34, 0.09], [0.15, 0.2], [0.11, 0.5], [0.17, 0.74], [0.35, 0.84], [0.35, 0.92], [0.001, 0.92]], 28)
-  add(fuse(gold, [at(stand, -2.95, 0, -0.9)])); casts.add(last())
-
-  // Bua ji's suitcase. She has packed for a week, and nobody has noticed yet.
-  const CX = 2.64, CZ = -0.6, CW = 0.5, CH = 0.8, STRAP = 0.27, power = (v, e) => Math.sign(v) * Math.pow(abs(v), e)
-  const leather = canvas(512, 420, (c, W, H) => {
-    c.fillStyle = '#a8703a'; c.fillRect(0, 0, W, H)
-    for (let i = 0; i < 260; i++) { c.globalAlpha = 0.12; c.strokeStyle = r() > 0.5 ? '#e9bd82' : '#4a2410'; c.lineWidth = 1 + r() * 3; const x = r() * W, y = r() * H; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (r() - 0.5) * 60, y + (r() - 0.5) * 26); c.stroke() }
-    c.globalAlpha = 1; c.fillStyle = '#5a2412'
-    for (const [x, y, a, b] of [[0, 0, 1, 1], [W, 0, -1, 1], [0, H, 1, -1], [W, H, -1, -1]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + a * 105, y); c.quadraticCurveTo(x + a * 80, y + b * 80, x, y + b * 105); c.fill() }
-  })
-  const bulge = x => 1 + 0.42 * sin(x / STRAP * PI / 2 + PI / 2) ** 2
-  const body = sheet(72, 30, (u, v) => {
-    const a = -PI / 2 - u * PI * 2, k = Math.pow(1 - Math.pow(abs(v * 2 - 1), 7), 0.3), x = CW * power(cos(a), 0.32) * (0.86 + 0.14 * k)
-    return [x * (0.02 + 0.98 * Math.pow(k, 0.25)), CH * v + 0.03 * (bulge(x) - 1) * v, 0.17 * power(sin(a), 0.36) * k * bulge(x)]
-  }, p => [p[0] / (2 * CW) + 0.5, p[1] / CH])
-  const strap = x => { const p = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.02, 0.16], [0.14, 0.18], [0.4, 0.185], [0.66, 0.18], [0.81, 0.12], [0.83, 0], [0.81, -0.12], [0.4, -0.185], [0.02, -0.16]].map(([y, z]) => new THREE.Vector3(0, y, z)), true), 50, 0.02, 8, true); return p.scale(2.1, 1, 1).translate(x, 0, 0) }
-  const luggage = new THREE.Group(); luggage.position.set(CX, 0, CZ); luggage.rotation.set(0, -0.14, 0.035); add(luggage)
-  const stripe = brocade(128, 128, (c, W, H, pen) => { c.fillStyle = pen('#ff4f93'); c.fillRect(0, 0, W, H); c.fillStyle = pen('#fff0d8'); for (let i = 0; i < 4; i++) c.fillRect(i * 32, 0, 12, H) })
-  // The sleeve that would not go in: out of the lid, over the edge, waving.
-  const sleeve = sheet(18, 26, (u, v) => { const a = u * PI * 2, w = mix(0.05, 0.085, v) * (1 + 0.1 * sin(a * 3 + v * 14)), y = v < 0.3 ? 0.82 + 0.07 * sin(v / 0.3 * PI) : 0.82 - (v - 0.3) * 0.58, z = Math.min(0.29, v * 0.95); return [-0.38 + 0.05 * sin(v * 6) + cos(a) * w, y + (v < 0.3 ? sin(a) * w * 0.5 : 0), z + sin(a) * w * 0.5] })
-  luggage.add(fuse(paint('#fff', { map: texture(leather), roughness: 0.5, clearcoat: 0.45 }), [body]), fuse(matte('#3a160c', { roughness: 0.5 }), [strap(-STRAP), strap(STRAP), tube([[-0.13, 0.8, 0], [-0.11, 0.91, 0], [0, 0.94, 0], [0.11, 0.91, 0], [0.13, 0.8, 0]], 0.024, 24)]),
-    fuse(gold, [-STRAP, STRAP].flatMap(x => [at(ring(0.055, 0.013, 8, 4), x, 0.5, 0.215, 0, 0, PI / 4), at(ball(0.014, 8, 6), x, 0.36, 0.208)])), fuse(stripe, [sleeve]))
-  const words = texture(canvas(384, 256, (c, W, H) => {
-    c.fillStyle = '#fff3cf'; c.beginPath(); c.moveTo(60, 0); c.lineTo(W, 0); c.lineTo(W, H); c.lineTo(60, H); c.lineTo(0, H / 2); c.fill()
-    c.fillStyle = '#5a2412'; c.beginPath(); c.arc(42, H / 2, 13, 0, 7); c.fill()
-    c.translate(W / 2 + 22, H / 2 + 44); c.rotate(-0.06); c.textAlign = 'center'; c.fillStyle = c.strokeStyle = '#c4061f'; c.lineWidth = 5; c.lineJoin = 'round'; c.font = '800 128px "Nirmala UI", "Noto Sans Devanagari", sans-serif'; c.fillText('7 दिन', 0, 0); c.strokeText('7 दिन', 0, 0)
-  }))
-  const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.32), matte('#fff', { map: words, alphaTest: 0.5, side: THREE.DoubleSide, emissive: '#ffffff', emissiveMap: words, emissiveIntensity: 0.16 }))
-  tag.position.set(0.06, 0.5, 0.275); tag.rotation.z = -0.1; luggage.add(tag, fuse(matte('#e8d3a0'), [tube([[-0.13, 0.53, 0.275], [-0.15, 0.72, 0.24], [-0.1, 0.88, 0.03]], 0.007, 12)]))
-
-  // The gift nobody opens: a box of soan papdi, as loud as the family.
-  const sweets = canvas(512, 320, (c, W, H) => {
-    c.fillStyle = '#c4061f'; c.fillRect(0, 0, W, H); c.strokeStyle = c.fillStyle = '#ffc93c'; c.lineWidth = 12; c.strokeRect(14, 14, W - 28, H - 28); c.lineWidth = 4; c.strokeRect(32, 32, W - 64, H - 64)
-    for (const x of [70, W - 70]) for (const y of [70, H - 70]) for (let k = 0; k < 8; k++) { c.beginPath(); c.ellipse(x + cos(k * PI / 4) * 18, y + sin(k * PI / 4) * 18, 13, 6, k * PI / 4, 0, 7); c.fill() }
-    c.textAlign = 'center'; c.font = '800 84px "Nirmala UI", "Noto Sans Devanagari", sans-serif'; c.fillText('सोन पापड़ी', W / 2, 176); c.font = '700 34px "Nirmala UI", "Noto Sans Devanagari", sans-serif'; c.fillText('शुद्ध देसी घी', W / 2, 238)
-  })
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.42, 0.13), [gold, gold, gold, gold, paint('#fff', { map: texture(sweets), emissive: '#ffffff', emissiveMap: texture(sweets), emissiveIntensity: 0.18 }), gold])
-  box.position.set(-2.93, 1.14, -0.62); box.rotation.set(-0.12, 0.2, 0); add(box)
-
   // Velvet: two gathered side curtains and a swagged top, hung with flowers.
   const drape = s => sheet(110, 30, (u, v) => {
     const y = 6.2 - v * 6.2, tie = Math.exp(-((y - 1.75) ** 2) / 0.75), w = 1.75 - 1.05 * tie + (y < 1.75 ? 0.05 : 0.25 * Math.max(0, (y - 3) / 3)), f = sin(u * 62) * (0.13 - 0.05 * tie) + sin(u * 23 + 1) * 0.06
@@ -204,7 +164,6 @@ export function buildSet() {
   mixFlowers(toran)
   // Near things first: the wall behind them is then never painted twice. Only the furniture casts shadows.
   set.children.forEach((m, i) => { m.renderOrder = m === wallpaper ? 9 : m === floorMesh ? 8 : m === wallMesh ? 7 : 3; m.castShadow = casts.has(m) })
-  luggage.children.forEach(m => { m.castShadow = true })
   return set
 }
 

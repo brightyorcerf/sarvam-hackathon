@@ -1,5 +1,5 @@
-// All sound: parts of recorded files, an echo for secrets, and effects made from noise and strings.
-let ctx, out, bus, voice, meter, room, shape;
+// All sound: recorded clips, and effects made from noise and strings.
+let ctx, out, bus, voice, meter, shape;
 let smooth = 0, playing;
 
 function setup() {
@@ -10,11 +10,10 @@ function setup() {
   meter = ctx.createAnalyser();
   meter.fftSize = 1024;
   shape = new Float32Array(meter.fftSize);
-  room = echo();
   newBus();
 }
 
-// Everything in a scene goes through one bus, so CUT! can silence all of it together.
+// Everything in a scene goes through one bus, so skip can silence all of it together.
 function newBus() {
   bus = ctx.createGain();
   bus.connect(out);
@@ -27,21 +26,6 @@ function noise(seconds, curve) {
   const data = buffer.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * curve(i / data.length);
   return buffer;
-}
-
-function echo() {
-  const input = ctx.createGain(), delay = ctx.createDelay(1), back = ctx.createGain();
-  const soft = ctx.createBiquadFilter(), hall = ctx.createConvolver(), wet = ctx.createGain();
-  delay.delayTime.value = 0.21;
-  back.gain.value = 0.36;
-  soft.type = 'lowpass';
-  soft.frequency.value = 2400;
-  hall.buffer = noise(1.1, t => (1 - t) ** 3);
-  wet.gain.value = 0.5;
-  input.connect(delay).connect(soft).connect(back).connect(delay);
-  soft.connect(wet);
-  input.connect(hall).connect(wet);
-  return { input, wet };
 }
 
 // Call from a tap. iPhones also need the "playback" type, or the silent switch mutes the page.
@@ -81,14 +65,14 @@ export function decode(bytes) {
   return ctx.decodeAudioData(bytes);
 }
 
-// Recordings end in up to half a second of nothing, which kills the timing of a joke.
+// Recordings end in up to half a second of nothing, and the string should snap right after the last word.
 export function lastSound(data, rate, from, to) {
   let i = Math.min(data.length, Math.round(to * rate));
   while (i > from * rate && Math.abs(data[i - 1]) < 0.012) i--;
   return Math.min(to, data.length / rate, i / rate + 0.06);
 }
 
-export function play(buffer, from, to, secret = false) {
+export function play(buffer, from, to) {
   const length = Math.max(0.05, lastSound(buffer.getChannelData(0), buffer.sampleRate, from, to) - from);
   const source = ctx.createBufferSource(), edge = ctx.createGain(), now = ctx.currentTime;
   source.buffer = buffer;
@@ -98,10 +82,6 @@ export function play(buffer, from, to, secret = false) {
   edge.gain.linearRampToValueAtTime(0, now + length);
   source.connect(edge).connect(voice);
   edge.connect(bus);
-  if (secret) {
-    edge.connect(room.input);
-    room.wet.connect(bus);
-  }
   source.start(now, from, length);
   playing = source;
   return new Promise(done => { source.onended = done; });
@@ -110,7 +90,6 @@ export function play(buffer, from, to, secret = false) {
 export function stop() {
   if (!ctx) return;
   const old = bus;
-  room.wet.disconnect();
   voice.disconnect();
   playing?.stop(ctx.currentTime + 0.06);
   old.gain.setTargetAtTime(0, ctx.currentTime, 0.006);
@@ -155,27 +134,6 @@ function tone(type, pitch, end, seconds, volume, wait = 0) {
   osc.stop(now + seconds);
 }
 
-export function clap(wait = 0) {
-  hit(noise(0.09, t => (1 - t) ** 6), { type: 'bandpass', from: 1900, volume: 2, wait });
-  hit(noise(0.05, t => (1 - t) ** 3), { type: 'highpass', from: 3500, volume: 0.7, wait });
-  tone('triangle', 330, 120, 0.12, 0.6, wait);
-}
-
-// Brass, strings and a drum, each hit a step higher: the "somebody is lying" chord.
-export function sting(step = 0) {
-  const root = 146.8 * 2 ** (step / 12);
-  for (const n of [0, 3, 6, 12, 15]) {
-    tone('sawtooth', root * 2 ** (n / 12), root * 2 ** ((n - 0.3) / 12), 0.95, 0.07);
-    tone('sawtooth', root * 1.008 * 2 ** (n / 12), root * 2 ** (n / 12), 0.95, 0.06);
-  }
-  tone('sine', 120, 42, 0.6, 0.6);
-  hit(noise(0.25, t => (1 - t) ** 4), { type: 'highpass', from: 5000, volume: 0.12 });
-}
-
-export function thunder() {
-  hit(noise(2.6, t => (1 - t) ** 2 * (0.55 + 0.45 * Math.sin(t * 40 + Math.sin(t * 91)))), { from: 900, to: 60, volume: 1.4 });
-}
-
 // A plucked string (Karplus-Strong): a burst of noise going round a short loop until it settles.
 let string;
 export function twang(rate = 1, wait = 0) {
@@ -187,4 +145,11 @@ export function twang(rate = 1, wait = 0) {
     }
   }
   hit(string, { from: 5000, to: 900, volume: 0.6, rate, wait });
+}
+
+// A string breaking: a crack, then the loose end.
+export function snap() {
+  hit(noise(0.07, t => (1 - t) ** 5), { type: 'highpass', from: 2600, volume: 1.6 });
+  tone('triangle', 420, 70, 0.3, 0.5);
+  twang(0.5, 0.05);
 }

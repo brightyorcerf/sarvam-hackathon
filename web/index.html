@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CUT! Same words. Different secret.</title>
-<meta name="description" content="Everyone in this family is lying. Stop the serial, give an actor a secret, and hear the same line again.">
+<title>Kathputli: a debugger for AI voices</title>
+<meta name="description" content="The voice is a puppet. Your meaning is its strings. Watch a string snap when an AI voice changes what you meant, and see it tied again.">
 <meta name="theme-color" content="#4d0820">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='11' width='32' height='21' rx='3' fill='%23d61f2c'/><path d='M0 9 30 1l1 5L1 13z' fill='%23fff3d3'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23c8811a' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23d61f2c'/><path d='M12 21h8' stroke='%23fff3d3' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&family=Rozha+One&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/" } }</script>
 <script type="module" src="main.js"></script>
@@ -19,44 +19,44 @@
 <section id="show" inert aria-label="The stage">
   <div id="stage"><canvas id="picture" aria-hidden="true"></canvas></div>
   <div id="curtain" aria-hidden="true"><i></i><i></i></div>
-  <div id="note" hidden><b></b><p lang="hi-Latn"></p><p></p></div>
-  <button id="tap" class="big" type="button" hidden>Tap for sound</button>
-  <p id="lost" role="status" hidden>This line did not load, so it has no sound.</p>
-  <button id="skip" type="button" hidden>Skip to the end</button>
+  <p id="lost" role="status" hidden>This clip did not load, so it has no sound.</p>
 </section>
 
 <section id="front" inert aria-label="Captions and controls">
-  <div id="caption"><b></b><p class="said" lang="hi-Latn"></p><p class="means"></p></div>
-  <div id="director">
-    <p id="nudge" role="status"></p>
-    <button id="cut" type="button" aria-keyshortcuts="Space"><span>CUT!</span></button>
+  <p id="tell" role="status"></p>
+  <div id="lines">
+    <p id="typed" hidden><b></b><span></span></p>
+    <p id="heard" hidden><b></b><span></span></p>
   </div>
-  <p id="chapter" hidden></p>
-  <div id="ask" hidden></div>
+  <div id="controls">
+    <button id="tap" type="button" hidden>Tap for sound</button>
+    <button id="replay" type="button">Replay</button>
+    <button id="skip" type="button">Skip</button>
+  </div>
 </section>
 
 <main id="poster">
   <div class="rays" aria-hidden="true"></div>
-  <p class="brand">CUT!</p>
-  <h1></h1>
-  <p class="line">Same words. Different secret.</p>
+  <h1>Kathputli</h1>
+  <p class="line">The voice is a puppet. Your meaning is its strings.</p>
   <button id="play" class="big" type="button">Play with sound</button>
   <p id="trouble" role="alert"></p>
+  <p class="small">Real clips from Sarvam's latest TTS model. <a href="bugs/">Hear all the bugs</a></p>
   <div class="faces" aria-hidden="true"></div>
-  <noscript>This game needs JavaScript.</noscript>
+  <noscript>This show needs JavaScript.</noscript>
 </main>
 
 <section id="end" aria-label="The end">
   <div class="rays" aria-hidden="true"></div>
-  <h2></h2>
+  <h2>Right voice. Wrong reading.</h2>
+  <p class="line">What we're asking Sarvam to fix</p>
+  <ul id="asks"></ul>
+  <ul id="score" hidden></ul>
   <div class="actions">
-    <button id="share" class="big" type="button">Send to your family</button>
-    <button id="again" type="button">Direct it again</button>
+    <a class="big" href="bugs/">Hear all the bugs</a>
+    <button id="again" type="button">Watch again</button>
   </div>
-  <p id="shared" role="status"></p>
-  <a class="card" href="bugs/"><b>See the bloopers</b><span>8 real mistakes this voice makes</span></a>
-  <a class="card" id="test" href="listen/" hidden><b>Can you hear a secret?</b><span>Take the one-minute listening test</span></a>
-  <p class="small" id="made">These voices are AI, made with Sarvam's latest TTS model and recorded in advance.</p>
+  <p class="small">All voices are AI, made with Sarvam's latest TTS model and recorded in advance.</p>
   <div class="faces" aria-hidden="true"></div>
 </section>
 </body>

@@ -1,74 +1,57 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nameOf, playable, choices, takeFor, shouldPoint, reactions, question, shareText } from './rules.js';
+import { playable, change, swapped, newLabel, parts, shrinking, scoreCard } from './rules.js';
 
-const take = (roman, mood = 'plain') => ({ file: 'a.wav', cut: 1, end: 2, mood, secret: { roman } });
-const line = (id, who, takes = {}) => ({ id, who, takes: { base: take(`${id} truth`), ...takes } });
-const lines = [
-  line('l1', 'mummy', { guilty: take('l1 guilty'), furious: {} }),
-  line('l2', 'papa'),
-  line('l3', 'dadi', { innocent: take('l3 innocent'), guilty: take('l3 truth') }),
-];
+const act = {
+  id: 'dose', who: 'papa', typed: 'Take 5-10 ml twice a day.', mended: 'Take 5 to 10 ml twice a day.',
+  facts: [{ key: 'amount', label: '5-10 ml' }, { key: 'often', label: 'twice a day' }],
+  wrong: { file: 'a.flac', heard: 'Take five one zero ml twice a day.', lost: ['amount'], end: 2 },
+  right: { file: 'b.flac', heard: 'Take five to ten ml twice a day.', end: 2 }, steps: [], often: '5 of 5',
+};
 
-test('missing takes are hidden, and a line without a base is dropped', () => {
-  assert.deepEqual(choices(lines[0]), ['guilty']);
-  assert.deepEqual(choices(lines[1]), []);
-  assert.equal(playable({ lines: [...lines, { id: 'x', who: 'papa', takes: { base: {} } }] }).length, 3);
+test('an act plays only with a real failure and both recordings', () => {
+  const bad = [
+    { ...act, wrong: { ...act.wrong, lost: [] } }, { ...act, wrong: { ...act.wrong, lost: ['price'] } },
+    { ...act, right: { heard: 'x' } }, { ...act, who: 'uncle' }, { ...act, facts: [] },
+  ];
+  assert.deepEqual(playable({ acts: [act, ...bad] }), [act]);
+  assert.deepEqual(playable({}), []);
 });
 
-test('the chosen take wins over the base', () => {
-  assert.equal(takeFor(lines[0], {}).secret.roman, 'l1 truth');
-  assert.equal(takeFor(lines[0], { l1: { name: 'guilty', take: lines[0].takes.guilty } }).secret.roman, 'l1 guilty');
+test('the change between two lines is the smallest run of words', () => {
+  assert.deepEqual(change(act.typed, act.wrong.heard), { from: '5-10', to: 'five one zero' });
+  assert.deepEqual(change('a a', 'a a a'), { from: '', to: 'a' });
+  assert.deepEqual(change('same', 'same'), { from: '', to: '' });
 });
 
-test('it points at the button once, and only if nobody has cut', () => {
-  assert.deepEqual([0, 1, 2].map(i => shouldPoint(i, 0)), [false, true, false]);
-  assert.equal(shouldPoint(1, 1), false);
+test('words are only blamed when nothing else in the line differs', () => {
+  assert.equal(swapped('5-10 ml', act.typed, act.wrong.heard), 'five one zero');
+  assert.equal(swapped('-₹500', 'आपका बैलेंस -₹500 है।', 'आपका बैलेंस माइनस पाँच सौ रुपये है।'), 'माइनस पाँच सौ रुपये');
+  assert.equal(swapped('PM', 'Pay ₹500 at 8 PM', 'Pay five hundred rupees at eight'), '');
 });
 
-test('only an angry line and the last line get shocked faces', () => {
-  assert.deepEqual(reactions(lines, 0, take('', 'angry')), ['papa', 'dadi']);
-  assert.deepEqual(reactions(lines, 0, take('')), []);
-  assert.deepEqual(reactions(lines, 2, take('')), ['mummy', 'papa']);
+test('the new string carries the mended words', () => {
+  assert.equal(newLabel('5-10 ml', act.typed, act.mended), '5 to 10 ml');
+  assert.equal(newLabel('-₹500', 'आपका बैलेंस -₹500 है।', 'आपका बैलेंस माइनस ₹500 है।'), 'माइनस ₹500');
+  assert.equal(newLabel('8:30 AM', 'दवा 8:30 AM और 8:30 PM पर लें।', 'दवा सुबह 8:30 बजे और रात 8:30 बजे लें।'), '8:30 AM');
 });
 
-const full = (id, who) => line(id, who, Object.fromEntries(['guilty', 'furious', 'heartbroken', 'innocent'].map(name => [name, take(`${id} ${name}`)])));
-const cast = [full('a', 'mummy'), full('b', 'papa'), full('c', 'dadi')];
+test('a line is cut into marked parts without losing a letter', () => {
+  const cut = parts('At 8:30 or 8:30 now', [{ label: '8:30', look: 'lost' }, { label: '8:30', look: 'fact' }, { label: 'gone', look: 'fact' }]);
+  assert.equal(cut.map(p => p.text).join(''), 'At 8:30 or 8:30 now');
+  assert.deepEqual(cut.map(p => p.look), [undefined, 'lost', undefined, 'fact', undefined]);
+});
 
-test('it asks about an actor the player left alone, with one true and one false secret', () => {
-  for (let i = 0; i < 200; i++) {
-    const q = question(cast, {}, new Set(['mummy', 'dadi']));
-    assert.equal(q.line.who, 'papa');
-    assert.equal(q.options[q.answer], q.take.secret);
-    assert.notEqual(q.options[0].roman, q.options[1].roman);
-    assert.ok(q.options.every(o => o.roman !== 'b truth'), 'the base secret was already heard');
+test('shrinking keeps only pieces that still failed, and is skipped without any', () => {
+  assert.equal(shrinking(act), null);
+  assert.equal(shrinking({ ...act, steps: [{ text: act.typed, fails: true }, { text: 'Take', fails: false }] }), null);
+  const steps = [{ text: 'Take', fails: false }, { text: '5-10 ml', fails: true }, { text: '5-10', fails: true, file: 'c.flac' }];
+  assert.deepEqual(shrinking({ ...act, steps }), { texts: [act.typed, '5-10 ml', '5-10'], file: 'c.flac' });
+});
+
+test('the score card never appears without every real number', () => {
+  for (const score of [null, undefined, {}, { lines: 60, wrong: 20, mended: 15 }, { lines: 0, wrong: 0, mended: 0, broken: 0 }, { lines: 60, wrong: null, mended: 0, broken: 0 }]) {
+    assert.equal(scoreCard(score), null);
   }
-});
-
-test('when everyone was directed it picks an unchanged line, and never the take the player kept', () => {
-  const everyone = new Set(['mummy', 'papa', 'dadi']), kept = l => ({ name: 'guilty', take: l.takes.guilty });
-  const picks = { a: kept(cast[0]), c: kept(cast[2]) };
-  assert.equal(question(cast, picks, everyone).line.id, 'b');
-  for (let i = 0; i < 50; i++) assert.ok(question(cast, { ...picks, b: kept(cast[1]) }, everyone).options.every(o => !o.roman.endsWith('guilty')));
-});
-
-test('with too few takes there is no question', () => {
-  assert.equal(question(lines.slice(0, 2), {}, new Set()), null);
-});
-
-test('the episode can plan the question, unless that actor was directed', () => {
-  const quiz = { line: 'b', truth: 'furious', lie: 'innocent', question: 'And Papa?' };
-  const q = question(cast, {}, new Set(), quiz, () => 0);
-  assert.deepEqual([q.text, q.options.map(o => o.roman)], ['And Papa?', ['b furious', 'b innocent']]);
-  assert.notEqual(question(cast, {}, new Set(['papa']), quiz).line.id, 'b');
-});
-
-test('a line can rename its actor', () => {
-  assert.deepEqual([nameOf(lines[2]), nameOf({ who: 'dadi', name: 'Bua' })], ['Dadi', 'Bua']);
-});
-
-test('the invitation names the last thing the player changed', () => {
-  assert.match(shareText(lines, { l1: { name: 'guilty' } }), /Mummy is guilty/);
-  assert.match(shareText(lines, { l1: { name: 'own' } }), /^Everyone/);
-  assert.match(shareText(lines, {}, 'Who did it?'), /^Who did it\? Everyone/);
+  assert.deepEqual(scoreCard({ lines: 60, wrong: 0, mended: 0, broken: 0 }).map(([n]) => n), ['0 of 60', '0', '0']);
 });

@@ -87,14 +87,14 @@ function markup(who) {
       ${eye(-1)}${eye(1)}${brow(-1)}${brow(1)}${FRONT[who]}<g data-part="loose">${LOOSE[who]}</g>
       <circle cy="-162" r="6" fill="#f6b73c"/></g>
     ${arm(who, 'L')}${arm(who, 'R')}
-    <g data-part="paper"><path d="M-34-46L4-50L34-44V2L-2-4L-34 2Z" fill="#fff3d3"/><path d="M4-50L34-44V2L-2-4Z" fill="#e4cf9f"/><path d="M-25-34L-4-36M-25-24L-5-26M-25-14L-9-15" stroke="#8a1a3c" stroke-width="3"/></g>`;
+`;
 }
 
 // ---------- poses ----------
 // Arms are [upper arm, forearm] directions in degrees: 0 hangs down, 90 points away from the body, 180 up.
 const REST = {
   y: 0, turn: 0, squash: 1, head: 0, nod: 0, Lu: 38, Lf: 62, Ru: 38, Rf: 62, brow: 0, browTurn: 0, open: 1,
-  lookX: 0, lookY: 0, jaw: 0, looseX: 0, looseY: 0, looseTurn: 0, bun: 0, slack: 0, paper: 0,
+  lookX: 0, lookY: 0, jaw: 0, looseX: 0, looseY: 0, looseTurn: 0, bun: 0, slack: 0,
 };
 const MOODS = {
   plain: { Lu: 40, Lf: 74, Ru: 52, Rf: 118, brow: -3 },
@@ -109,6 +109,14 @@ const FLOP = {
   dadi: { y: 8, turn: 20, squash: 0.48, head: 66, nod: 24, Lu: 100, Lf: 122, Ru: 62, Rf: 84, brow: -6, open: 0.14, jaw: 0.9, looseX: 8, looseY: 44, looseTurn: 24, slack: 1 },
 };
 
+// Which limb each fact holds up: right hand, left hand, head, shoulders. Then how it drops when the string snaps.
+const TAGS = [[185, -500], [-185, -500], [0, -596], [230, -640], [-230, -640]];
+const LIFTED = { Lu: 104, Lf: 158, Ru: 104, Rf: 158, brow: -5 };
+const DROP = [
+  { Ru: 8, Rf: 4, turn: 9, lookX: 1, lookY: 0.6 }, { Lu: 8, Lf: 4, turn: -9, lookX: -1, lookY: 0.6 },
+  { head: 46, nod: 26, lookY: 0.8 }, { squash: 0.84, turn: 7 }, { squash: 0.84, turn: -7 },
+];
+
 class Puppet {
   constructor(who, group, strings) {
     this.group = group;
@@ -116,6 +124,7 @@ class Puppet {
     this.part = {};
     for (const el of group.querySelectorAll('[data-part]')) (this.part[el.dataset.part] ??= []).push(el);
     this.strings = strings;
+    this.ties = [];
     this.x = 0;
     this.now = { ...REST };
     this.goal = { ...REST };
@@ -146,7 +155,6 @@ class Puppet {
       const [ax, ay] = at(upper, ARM[0]), [bx, by] = at(fore, ARM[1]);
       return [flip * (48 + ax + bx), neck + 20 + ay + by];
     });
-    set('paper', `translate(${hands[1]}) scale(${Math.max(0, p.paper)})`);
     set('brow', `translate(0 ${p.brow}) rotate(${p.browTurn})`);
     set('lid', `scale(1 ${Math.max(0.06, p.open)})`);
     set('pupil', `translate(${p.lookX * 10} ${p.lookY * 7})`);
@@ -156,19 +164,29 @@ class Puppet {
     set('loose', `translate(${p.looseX} ${p.looseY}) rotate(${p.looseTurn} 0 -60)`);
     set('bun', `translate(${p.bun * 0.5} ${p.bun}) rotate(${p.bun * 2} 38 -160)`);
     if (!this.strings) return;
-    const [cx, cy] = at(180 - p.head, 162), a = turn * Math.PI / 180;
+    const shoulders = [[48, neck + 24], [-48, neck + 24]], crown = at(180 - p.head, 162), points = [hands[1], hands[0], [crown[0], neck + p.nod + crown[1]], ...shoulders];
+    const a = turn * Math.PI / 180;
     const buzz = Math.sin(time * 60) * loud * 5, slack = Math.max(0, p.slack), top = -900;
-    this.strings.setAttribute('d', [[hands[0], -96], [[cx, neck + p.nod + cy], 0], [hands[1], 96]].map(([[px, py], dx]) => {
-      const hx = this.x + px * Math.cos(a) - py * Math.sin(a), hy = y + px * Math.sin(a) + py * Math.cos(a), tx = this.x + dx;
+    const place = ([px, py]) => [this.x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)];
+    // Plain strings hold whatever has no fact tied to it.
+    this.strings.setAttribute('d', [[1, -96], [2, 0], [0, 96]].filter(([i]) => !this.ties[i]).map(([i, dx]) => {
+      const [hx, hy] = place(points[i]), tx = this.x + dx;
       return `M${tx} ${top}C${tx + slack * 90 + buzz} ${top + (hy - top) * 0.45} ${hx - slack * 130 - buzz} ${hy - (hy - top) * (0.3 - slack * 0.32)} ${hx} ${hy}`;
     }).join(''));
+    this.ties.forEach((tie, i) => {
+      const [dx, dy] = TAGS[i], tx = this.x + dx, [hx, hy] = place(points[i]), sway = Math.sin(time * 2.4) * 5;
+      tie.line.setAttribute('d', tie.broken
+        ? `M${tx} ${top}L${tx} ${dy - 34}M${hx} ${hy}q${Math.sign(dx) * 16 || 16} -34 34 -18`
+        : `M${tx} ${top}L${tx} ${dy - 34}M${tx} ${dy + 34}Q${tx + buzz} ${(dy + hy) / 2} ${hx} ${hy}`);
+      tie.tag.setAttribute('transform', `translate(${tx} ${dy - 34}) rotate(${tie.broken ? 16 + sway : 0})`);
+    });
   }
 }
 
 // One puppet as a still picture, for the title and end cards.
 export function portrait(who, mood = 'plain', look = 0) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '-150 -440 300 330');
+  svg.setAttribute('viewBox', '-150 -500 300 390');
   svg.setAttribute('preserveAspectRatio', 'xMidYMax');
   svg.innerHTML = '<g/>';
   const puppet = new Puppet(who, svg.firstChild);
@@ -206,48 +224,39 @@ const SET = `
   <path d="M-1600 0H1600V600H-1600Z" fill="#5c0f22"/><path d="M-1600 0H1600V11H-1600Z" fill="#e9a92f"/>
   ${Array.from({ length: 17 }, (_, i) => `<path d="M${-960 + i * 120} 34l34 17l-34 17l-34-17Z" fill="#e9a92f" opacity=".75"/>`).join('')}`;
 
-// A box of sweets on a stool: every visit in a serial begins with one.
-const GIFT = `<path d="M-46-58H46V-46H-46Z" fill="#ffd264"/><path d="M-36-46L-44 6M36-46L44 6" stroke="#b97712" stroke-width="9" stroke-linecap="round"/>
-  <path d="M-42-104H42V-58H-42Z" fill="#e0202f"/><path d="M0-104H42V-58H0Z" fill="#b3142a"/><path d="M-47-116H47V-98H-47Z" fill="#ff4a58"/>
-  <path d="M-8-116H8V-58H-8Z" fill="#ffd264"/><path d="M0-116C-34-148-42-116 0-116C42-116 34-148 0-116Z" fill="#ffd264" stroke="#b97712" stroke-width="3"/>`;
-
-const BOARD = `<path d="M-170 0H170V190Q170 206 154 206H-154Q-170 206-170 190Z" fill="#1c1115" stroke="#fff3d3" stroke-width="5"/>
-  <text y="128" text-anchor="middle" font-family="Rozha One,serif" font-size="118" fill="#ffd264">CUT!</text><path d="M-150 152H150" stroke="#fff3d3" stroke-width="3"/><text y="184" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="23" fill="#fff3d3">EVERYBODY IS LYING</text>
-  <g data-arm=""><path d="M-170-46H170V0H-170Z" fill="#fff3d3"/>${[-150, -82, -14, 54, 122].map(x => `<path d="M${x} 0l28-46h30l-28 46Z" fill="#1c1115"/>`).join('')}</g>`;
-
-const HAND = `<path d="M-46-900H46L36-116H-36Z" fill="#17100f"/><path d="M-38-150H38V-112H-38Z" fill="#ffd264"/><path d="M-34-112H34C44-74 40-50 34-30L22 4Q12 14 8 0L6-34L-4 14Q-14 24-20 10L-18-34L-32-8Q-44-2-44-16C-42-54-40-80-34-112Z" fill="#c98b5e"/>
-  <g data-carry="" transform="translate(-2 24)"><path d="M-40-26L4-32L40-24V30L-2 24L-40 30Z" fill="#fff3d3"/><path d="M4-32L40-24V30L-2 24Z" fill="#e4cf9f"/></g>`;
-
 const CSS = `.flat{position:absolute;inset:0;overflow:hidden;background:#083a3e}.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .flat .film{transition:filter .22s}.flat.thinking .film{filter:grayscale(1) contrast(1.12) brightness(.72)}
-  .flat .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0000 45%,#1a0310b3)}`;
+  .flat .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0000 45%,#1a0310b3)}
+  .flat .tags{font:700 46px Mukta,sans-serif;text-anchor:middle;transition:opacity .3s}.flat:has(.words span) .tags{opacity:.12}
+  .flat .words{position:absolute;inset:14% 6% auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font:700 clamp(30px,5vw,68px)/1.2 Mukta,sans-serif}
+  .flat .words span{padding:2px 16px;background:#fff0c9;color:#35101b;border-radius:4px;box-shadow:0 6px 16px #0008;transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .7s}
+  .flat .words .gone{transform:translateY(60vh) rotate(24deg);opacity:0}`;
 
 export async function createStage(root, { calm = false } = {}) {
   const box = document.createElement('div');
   box.className = 'flat';
   box.setAttribute('aria-hidden', 'true');
   box.innerHTML = `<style>${CSS}</style><svg class="film"><g class="cam">${SET}<g class="strings" fill="none" stroke="#fff3d3" stroke-width="2.4" opacity=".85"></g>
-    <g class="shadows" fill="#2b0410" opacity=".55"></g><g class="cast"></g><g class="gift">${GIFT}</g><g class="hand">${HAND}</g></g>
-    <g class="curtains"></g></svg><div class="shade"></div><svg><g class="board">${BOARD}</g></svg>`;
+    <g class="shadows" fill="#2b0410" opacity=".55"></g><g class="cast"></g><g class="tags"></g></g>
+    <g class="curtains"></g></svg><div class="shade"></div><div class="words"></div>`;
   root.append(box);
   const $ = name => box.querySelector(name);
   const add = (parent, tag) => $(parent).appendChild(document.createElementNS('http://www.w3.org/2000/svg', tag));
-  const cam = $('.cam'), hand = $('.hand'), board = $('.board'), boardArm = $('[data-arm]'), carry = $('[data-carry]');
+  const cam = $('.cam'), words = $('.words');
   const grandpa = box.querySelectorAll('[data-grandpa]');
   const cast = Object.fromEntries(CAST.map(who => [who, new Puppet(who, add('.cast', 'g'), add('.strings', 'path'))]));
   const shadows = CAST.map(() => add('.shadows', 'ellipse'));
   const spring = (pull, drag, now) => ({ now, goal: now, speed: 0, pull, drag });
-  const move = { x: spring(130, 20, 0), y: spring(130, 20, 0), zoom: spring(130, 19, 1), hand: spring(120, 17, -1000), board: spring(260, 24, 0), clap: spring(900, 34, -28), grandpa: spring(300, 30, 0) };
-  let width = 1, height = 1, talking = null, mood = 'plain', thinking = null, target = null, down = false, loud = 0, turn = 0, frame, last = 0, handX = 0;
+  const move = { x: spring(130, 20, 0), y: spring(130, 20, 0), zoom: spring(130, 19, 1), grandpa: spring(300, 30, 0) };
+  let width = 1, height = 1, talking = null, mood = 'plain', target = null, tied = null, fallen = null, loud = 0, frame, last = 0;
 
   const look = (from, to) => Math.sign(cast[to].x - cast[from].x);
-  const away = () => -height * 0.3 - 420;
   function arrange() {
     move.grandpa.goal = talking || target ? Math.sign(cast[talking ?? target].x) : 0;
-    if (down) return CAST.forEach(who => cast[who].goal.paper || cast[who].pose(FLOP[who]));
     for (const who of CAST) {
       const puppet = cast[who];
-      if (who === talking) puppet.pose(MOODS[mood] ?? MOODS.plain);
+      if (who === fallen) puppet.pose(FLOP[who]);
+      else if (who === tied) puppet.pose(LIFTED, ...puppet.ties.map((tie, i) => tie.broken && DROP[i]), puppet.ties.some(tie => tie.broken) && { brow: -14, browTurn: -20, open: 1.3 });
+      else if (who === talking) puppet.pose(MOODS[mood] ?? MOODS.plain);
       else if (talking) puppet.pose({ lookX: look(who, talking), head: look(who, talking) * 7, brow: -9, open: 1.15, turn: -look(who, talking) * (mood === 'angry' ? 7 : 2) });
       else if (target && target !== who) puppet.pose({ lookX: look(who, target), head: look(who, target) * 5 });
       else puppet.pose(target ? { brow: -14, open: 1.35, squash: 1.03 } : { lookX: { mummy: 1, papa: 0.6, dadi: -1 }[who] });
@@ -255,9 +264,10 @@ export async function createStage(root, { calm = false } = {}) {
   }
   function frameUp() {
     const wide = Math.min(width / (height > width ? 655 : 900), height / 735);
-    move.zoom.goal = target ? Math.min(width / 330, height / 440) : wide;
+    // A tied puppet needs room for its labels.
+    move.zoom.goal = target ? (target === tied ? Math.min(width / 780, height / (cast[tied].ties.length > 2 ? 760 : 690)) : Math.min(width / 330, height / 440)) : wide;
     move.x.goal = target ? cast[target].x : 0;
-    move.y.goal = target ? -245 : 66 - height / 2 / wide;
+    move.y.goal = target ? (target === tied ? (cast[tied].ties.length > 2 ? -350 : -315) : -245) : 66 - height / 2 / wide;
     if (calm || !last) for (const s of [move.x, move.y, move.zoom]) s.now = s.goal;
   }
 
@@ -273,79 +283,111 @@ export async function createStage(root, { calm = false } = {}) {
       for (const s of Object.values(move)) { s.speed += ((s.goal - s.now) * s.pull - s.speed * s.drag) * dt; s.now += s.speed * dt; }
       for (const who of CAST) cast[who].step(dt, calm);
     }
-    const blinker = !down && !thinking && time % 3.7 < 0.12 ? CAST[Math.floor(time / 3.7) % 3] : null;
+    const blinker = !fallen && time % 3.7 < 0.12 ? CAST[Math.floor(time / 3.7) % 3] : null;
     CAST.forEach((who, i) => {
-      const puppet = cast[who], open = puppet.now.open, acting = who === talking && !thinking;
+      const puppet = cast[who], open = puppet.now.open, acting = who === talking;
       if (blinker === who) puppet.now.open = 0;
-      puppet.goal.jaw = acting ? Math.min(1, loud * 1.25) : down && !puppet.goal.paper ? FLOP[who].jaw : 0;
-      puppet.draw(thinking || calm ? 0 : time, acting ? loud * (calm ? 0.25 : 1) : 0);
+      puppet.goal.jaw = acting ? Math.min(1, loud * 1.25) : who === fallen ? FLOP[who].jaw : 0;
+      puppet.draw(calm ? 0 : time, acting ? loud * (calm ? 0.25 : 1) : 0);
       puppet.now.open = open;
       shadows[i].setAttribute('cx', puppet.x);
     });
     grandpa.forEach(el => el.setAttribute('cx', move.grandpa.now * 9));
     cam.setAttribute('transform', `translate(${width / 2} ${height / 2}) scale(${move.zoom.now}) translate(${-move.x.now} ${-move.y.now})`);
-    hand.setAttribute('transform', `translate(${handX} ${move.hand.now})`);
-    board.setAttribute('transform', `translate(${width / 2} ${height * 0.3 + move.board.now}) scale(${Math.min(1.25, width / 440)}) rotate(-4)`);
-    boardArm.setAttribute('transform', `rotate(${Math.min(0, move.clap.now)} -170 0)`);
+  }
+
+  const find = key => tied && cast[tied].ties.find(tie => tie.key === key);
+  function write(tie, label, colour) {
+    tie.label = label;
+    tie.line.setAttribute('stroke', colour);
+    tie.line.setAttribute('stroke-width', 6);
+    tie.tag.innerHTML = `<rect y="0" height="68" rx="8" stroke="#35101b" stroke-width="4" fill="${colour}"/><text y="50" fill="${colour === '#ffc940' ? '#35101b' : '#fff'}"></text>`;
+    const [box, text] = tie.tag.children;
+    text.textContent = label;
+    // Long labels shrink, so two hands' labels never meet.
+    const wide = text.getBBox().width, fit = Math.min(1, 240 / wide);
+    text.style.fontSize = `${46 * fit}px`;
+    box.setAttribute('width', wide * fit + 36);
+    box.setAttribute('x', -(wide * fit + 36) / 2);
   }
 
   const stage = {
     focus(who) { target = cast[who] ? who : null; arrange(); frameUp(); },
-    speak(who, feeling) { if (!cast[who]) return; talking = who; mood = feeling; down = false; arrange(); },
+    speak(who, feeling) { if (!cast[who]) return; talking = who; mood = feeling; fallen = null; arrange(); },
     level(v) { loud = v; },
     quiet() { talking = null; loud = 0; arrange(); },
-    async cut() {
-      const mine = ++turn;
-      stage.secret(null);
-      talking = target = null;
-      loud = 0;
-      down = true;
-      CAST.forEach(who => cast[who].pose(FLOP[who]));
-      frameUp();
-      move.board.goal = 0;
-      move.clap.goal = move.clap.now = -28;
-      await wait(170);
-      move.clap.goal = 0;
-      await wait(730);
-      if (mine === turn) move.board.goal = away();
-    },
-    async action() {
-      turn++;
-      down = false;
-      move.board.goal = away();
-      move.hand.goal = -1000;
+    strings(who, facts) {
+      stage.clearStrings();
+      if (!cast[who]) return;
+      tied = who;
+      cast[who].ties = facts.slice(0, TAGS.length).map(({ key, label }) => {
+        const tie = { key, broken: false, line: add('.tags', 'path'), tag: add('.tags', 'g') };
+        tie.line.setAttribute('fill', 'none');
+        write(tie, label, '#ffc940');
+        return tie;
+      });
       arrange();
-      if (!calm) CAST.forEach(who => { cast[who].speed.y = -640; cast[who].speed.squash = 3; });
+      frameUp();
+    },
+    async snap(key) {
+      const tie = find(key);
+      if (!tie) return;
+      tie.broken = true;
+      write(tie, tie.label, '#d61f2c');
+      if (!calm) Object.assign(cast[tied].speed, { y: 260, turn: 60 });
+      arrange();
       await wait(700);
     },
-    async note(who) {
-      if (!cast[who]) return;
-      const mine = ++turn, puppet = cast[who];
-      stage.focus(who);
-      move.board.goal = away();
-      handX = puppet.x + (height > width ? 100 : 118);
-      carry.style.display = '';
-      move.hand.goal = -300;
-      puppet.pose({ squash: 0.86, slack: 0.35, Ru: 88, Rf: 128, lookX: 1, lookY: -0.6, open: 1.2, brow: -10 });
-      await wait(560);
-      if (mine !== turn) return;
-      carry.style.display = 'none';
-      move.hand.goal = -1000;
-      const reading = { squash: 0.94, slack: 0.15, Ru: 62, Rf: 168, paper: 1.15, lookY: 0.7, head: 6, brow: 2 };
-      const gulp = { lookX: 0, lookY: 0, open: 1.5, brow: -20, browTurn: -12 };
-      for (const [change, ms] of [[{ lookX: 0.2 }, 230], [{ lookX: 1 }, 230], [{ lookX: 0.3 }, 230], [{ lookX: 1 }, 230], [{ ...gulp, nod: 24 }, 260], [{ ...gulp, nod: -8 }, 260]]) {
-        puppet.pose(reading, change);
-        await wait(ms);
-        if (mine !== turn) return;
-      }
+    async tie(key, label) {
+      const tie = find(key);
+      if (!tie) return;
+      words.replaceChildren();
+      fallen = null;
+      tie.broken = false;
+      write(tie, label ?? tie.label, '#1f9d57');
+      if (!calm) cast[tied].speed.y = -420;
+      arrange();
+      await wait(700);
     },
-    secret(who) {
-      thinking = cast[who] ? who : null;
-      box.classList.toggle('thinking', Boolean(thinking));
-      if (!thinking) return arrange();
-      stage.focus(who);
-      for (const name of CAST) Object.assign(cast[name].goal, name === who ? { lookY: 0.1, open: 1.3, brow: -4 } : { lookX: look(name, who) });
-      cast[who].now.lookX = -1.1;
+    async shrink(texts) {
+      let left = [];
+      const hang = text => { left = text.split(' ').map(word => Object.assign(document.createElement('span'), { textContent: word })); words.replaceChildren(...left); };
+      hang(texts[0]);
+      for (const text of texts.slice(1)) {
+        await wait(700);
+        // Skipped or replayed: these words are no longer on the stage.
+        if (left[0]?.parentNode !== words) return;
+        const next = text.split(' '), kept = left.filter(span => span.textContent === next[0] && next.shift());
+        for (const span of left) if (!kept.includes(span)) span.classList.add('gone');
+        await wait(calm ? 100 : 700);
+        if (left[0]?.parentNode !== words) return;
+        if (next.length) hang(text); // the piece was cut inside a word
+        else { left = kept; words.replaceChildren(...left); }
+      }
+      await wait(500);
+    },
+    async fall(who) {
+      if (!cast[who]) return;
+      fallen = who;
+      arrange();
+      await wait(900);
+    },
+    async bow(who) {
+      if (!cast[who]) return;
+      fallen = null;
+      words.replaceChildren();
+      cast[who].pose(who === tied && LIFTED, { squash: 0.84, head: 0, nod: 44, lookY: 1, open: 0.3 });
+      await wait(800);
+      arrange();
+      await wait(500);
+    },
+    clearStrings() {
+      if (tied) for (const { line, tag } of cast[tied].ties) { line.remove(); tag.remove(); }
+      if (tied) cast[tied].ties = [];
+      tied = fallen = null;
+      words.replaceChildren();
+      arrange();
+      frameUp();
     },
     resize() {
       width = root.clientWidth || 1;
@@ -353,7 +395,6 @@ export async function createStage(root, { calm = false } = {}) {
       const gap = height > width ? 212 : 300;
       cast.mummy.x = -gap;
       cast.dadi.x = gap;
-      $('.gift').setAttribute('transform', `translate(${-gap / 2 - 4} 40)`);
       const side = Math.max(34, Math.min(width * 0.1, 150)), top = Math.max(38, height * 0.09);
       const red = i => (i % 2 ? '#8d0d2b' : '#b31537');
       const drape = flip => `<g transform="translate(${flip > 0 ? 0 : width} 0) scale(${flip} 1)">${[0, 1, 2, 3].map(i => {
@@ -364,7 +405,6 @@ export async function createStage(root, { calm = false } = {}) {
       $('.curtains').innerHTML = drape(1) + drape(-1) + Array.from({ length: n }, (_, i) =>
         `<path d="M${i * w} 0H${(i + 1) * w}V${top * 0.5}Q${(i + 0.5) * w} ${top * 1.7} ${i * w} ${top * 0.5}Z" fill="${red(i)}" stroke="#ffd264" stroke-width="4"/>`).join('') + `<path d="M0 0H${width}V9H0Z" fill="#ffd264"/>`;
       shadows.forEach(el => { el.setAttribute('rx', 128); el.setAttribute('ry', 15); el.setAttribute('cy', 10); });
-      if (!down) move.board.goal = move.board.now = away();
       arrange();
       frameUp();
     },

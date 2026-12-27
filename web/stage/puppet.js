@@ -326,6 +326,8 @@ export class Puppet {
     this.cap = new Spring(0, 3.4, 0.3); this.capTilt = new Spring(0, 3, 0.3)
     this.slack = false; this.wait = 0; this.home = 0; this.blink = 1 + small * 2; this.cross = 0; this.age = small * 10
     this.hold = [new THREE.Vector3(), new THREE.Vector3()]
+    // What the fact strings do to the body, on top of any pose: 1 = that hand is held up, or that limb has dropped.
+    this.pulls = { lift0: new Spring(0, 2.4, 0.3), lift1: new Spring(0, 2.4, 0.3), limp0: new Spring(0, 2.6, 0.24), limp1: new Spring(0, 2.6, 0.24), nod: new Spring(0, 2.2, 0.26), tilt: new Spring(0, 2.2, 0.26), sag: new Spring(0, 2.6, 0.3), tip: new Spring(0, 1.9, 0.24) }
   }
   // Called by the characters above.
   wear(head, skin, cloth, face, skirt) {
@@ -359,6 +361,7 @@ export class Puppet {
       this.kick({ tz: h.tz * 3, hx: -5, ay: 7, by: 7, y: 0.8 })
     }
     for (const k in s) if (k !== 'y' || !this.slack) s[k].step(dt)
+    for (const k in this.pulls) this.pulls[k].step(dt)
     if (this.slack) {
       // Real falling, then two small bounces: a spring here looks like a lift.
       const y = s.y, floor = y.to
@@ -382,12 +385,12 @@ export class Puppet {
   }
   eyesStep(dt) { this.look[0].step(dt); this.look[1].step(dt) }
   place() {
-    const s = this.s, side = this.side, t = this.age, sh = s.shake.x, air = this.slack ? NO_AIR : this.air ?? NO_AIR
-    const y = STAND + s.y.x, jig = sh * sin(t * 47) * 0.012
+    const s = this.s, pull = this.pulls, side = this.side, t = this.age, sh = s.shake.x, air = this.slack ? NO_AIR : this.air ?? NO_AIR
+    const y = STAND + s.y.x - pull.sag.x, jig = sh * sin(t * 47) * 0.012
     this.root.position.set(this.home + s.x.x + jig, 0, this.depth + s.z.x)
     this.torso.position.set(0, max(0.1, y), 0)
-    this.torso.rotation.set(s.tx.x, s.ty.x, s.tz.x + this.swing.x * 0.5, 'YXZ')
-    this.pivot.rotation.set(s.hx.x + air.chin + sh * sin(t * 53) * 0.03, s.hy.x, s.hz.x - this.swing.x * 0.35, 'YXZ')
+    this.torso.rotation.set(s.tx.x, s.ty.x, s.tz.x + this.swing.x * 0.5 + pull.tip.x, 'YXZ')
+    this.pivot.rotation.set(s.hx.x + air.chin + sh * sin(t * 53) * 0.03 + pull.nod.x * 0.5, s.hy.x, s.hz.x - this.swing.x * 0.35 + pull.tilt.x, 'YXZ')
     const k = this.skirt
     k.mesh.position.y = max(0.1, y); k.mesh.rotation.y = s.ty.x * 0.6
     k.u.uTall.value = clamp((y - 0.015) / STAND, 0.1, 1.07); k.u.uFlare.value = clamp(-s.y.v * 0.1, -0.22, 0.6); k.u.uHem.value.set(this.hem[0].x, this.hem[1].x)
@@ -405,6 +408,9 @@ export class Puppet {
     const inv = M.copy(this.torso.matrix).invert()
     for (const a of this.arm) {
       const n = a.side === side ? 'a' : 'b', h = V.set(s[n + 'x'].x * a.side, s[n + 'y'].x, s[n + 'z'].x)
+      const j = a.side < 0 ? 0 : 1, lift = pull['lift' + j].x, limp = pull['limp' + j].x
+      h.set(mix(h.x, a.side * 0.46 + (h.x - a.side * 0.36) * 0.4, lift), mix(h.y, 0.5 + (h.y - 0.03) * 0.35, lift), mix(h.z, 0.24 + h.z * 0.3, lift))
+      h.set(mix(h.x, a.side * 0.27, limp), mix(h.y, -0.13, limp), mix(h.z, 0.05, limp))
       // Hands never sink through the marble.
       h.applyMatrix4(this.torso.matrix); h.y = max(0.09, h.y); h.applyMatrix4(inv)
       const sh = [0.215 * a.side, 0.47, 0], to = [h.x, h.y, h.z], e = elbow(sh, to, UPPER, LOWER, [a.side * 0.75, -0.6, -0.45])

@@ -60,17 +60,19 @@ export function makeHand() {
 
 /** Puppet strings as thin ribbons facing the lens. Tight ones hum, cut ones fall in loops. */
 export class Strings {
-  constructor(count, n = 16) {
+  constructor(count, n = 16, tinted = false) {
     this.n = n
-    this.list = Array.from({ length: count }, () => ({ p: new Float32Array(n * 3), q: new Float32Array(n * 3), tight: 1, slack: false, hum: 0, top: new THREE.Vector3(), end: new THREE.Vector3(), seg: 0.3 }))
+    this.list = Array.from({ length: count }, () => ({ p: new Float32Array(n * 3), q: new Float32Array(n * 3), tight: 1, slack: false, hum: 0, hide: false, tint: null, top: new THREE.Vector3(), end: new THREE.Vector3(), seg: 0.3 }))
     const idx = []; for (let s = 0; s < count; s++) for (let i = 0; i < n - 1; i++) { const a = (s * n + i) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2) }
     const g = new THREE.BufferGeometry(); this.pos = new THREE.Float32BufferAttribute(new Float32Array(count * n * 6), 3); this.pos.setUsage(THREE.DynamicDrawUsage)
     g.setAttribute('position', this.pos); g.setIndex(idx)
-    this.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffe3ae').multiplyScalar(0.85), side: THREE.DoubleSide })); this.mesh.frustumCulled = false
+    if (tinted) { this.col = new THREE.Float32BufferAttribute(new Float32Array(count * n * 6), 3); g.setAttribute('color', this.col) }
+    this.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: tinted ? '#fff' : new THREE.Color('#ffe3ae').multiplyScalar(0.85), vertexColors: tinted, side: THREE.DoubleSide })); this.mesh.frustumCulled = false
   }
   step(dt, time) {
     const n = this.n
     for (const s of this.list) {
+      if (s.hide) continue
       const { p, q, top, end } = s
       if (s.slack) {
         for (let i = 0; i < n - 1; i++) for (let k = 0; k < 3; k++) { const j = i * 3 + k, v = (p[j] - q[j]) * 0.985; q[j] = p[j]; p[j] += v - (k === 1 ? 26 * dt * dt : 0) }
@@ -93,8 +95,10 @@ export class Strings {
     for (const s of this.list) for (let i = 0; i < this.n; i++) {
       const m = i * 3, e = Math.min(i, this.n - 2) * 3
       a.set(s.p[e + 3] - s.p[e], s.p[e + 4] - s.p[e + 1], s.p[e + 5] - s.p[e + 2]); b.set(eye.x - s.p[m], eye.y - s.p[m + 1], eye.z - s.p[m + 2]); a.cross(b).normalize()
-      for (const k of [-width, width]) { o[j++] = s.p[m] + a.x * k; o[j++] = s.p[m + 1] + a.y * k; o[j++] = s.p[m + 2] + a.z * k }
+      if (s.tint) for (const k of [j, j + 3]) s.tint.toArray(this.col.array, k)
+      const fat = s.hide ? 0 : width
+      for (const k of [-fat, fat]) { o[j++] = s.p[m] + a.x * k; o[j++] = s.p[m + 1] + a.y * k; o[j++] = s.p[m + 2] + a.z * k }
     }
-    this.pos.needsUpdate = true
+    this.pos.needsUpdate = true; if (this.col) this.col.needsUpdate = true
   }
 }

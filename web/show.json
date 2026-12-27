@@ -1,0 +1,169 @@
+{
+ "acts": [
+  {
+   "id": "dose",
+   "who": "mummy",
+   "scene": "A pharmacy app reads out a cough syrup dose.",
+   "lang": "en-IN",
+   "typed": "Take 5-10 ml twice a day.",
+   "mended": "Take 5 to 10 ml twice a day.",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "5-10 ml"
+    },
+    {
+     "key": "often",
+     "label": "twice a day"
+    }
+   ],
+   "wrong": {
+    "file": "bugs/audio/dose-bad.flac",
+    "heard": "Take five one zero ml twice a day.",
+    "lost": [
+     "amount"
+    ],
+    "end": 2.47
+   },
+   "right": {
+    "file": "bugs/audio/dose-good.flac",
+    "heard": "Take five to ten millilitre twice a day.",
+    "end": 2.8
+   },
+   "steps": [
+    {
+     "text": "twice a day.",
+     "fails": false
+    },
+    {
+     "text": "5-10 ml twice a day.",
+     "fails": true,
+     "file": "audio/steps/dose-1.flac"
+    },
+    {
+     "text": "ml twice a day.",
+     "fails": false
+    },
+    {
+     "text": "5-10 ml twice",
+     "fails": true,
+     "file": "audio/steps/dose-3.flac"
+    },
+    {
+     "text": "5-10 ml",
+     "fails": true,
+     "file": "audio/steps/dose-4.flac"
+    },
+    {
+     "text": "5-10",
+     "fails": true,
+     "file": "audio/steps/dose-5.flac"
+    }
+   ],
+   "often": "5 of 5",
+   "ask": "Read a dash between two numbers as \"to\"."
+  },
+  {
+   "id": "blood",
+   "who": "mummy",
+   "scene": "A hospital app calls for a blood donor.",
+   "lang": "en-IN",
+   "typed": "She needs O- blood now.",
+   "mended": "She needs O negative blood now.",
+   "facts": [
+    {
+     "key": "group",
+     "label": "O-"
+    },
+    {
+     "key": "when",
+     "label": "now"
+    }
+   ],
+   "wrong": {
+    "file": "bugs/audio/blood-bad.flac",
+    "heard": "She needs O blood now.",
+    "lost": [
+     "group"
+    ],
+    "end": 1.44
+   },
+   "right": {
+    "file": "bugs/audio/blood-good.flac",
+    "heard": "She needs O negative blood now.",
+    "end": 2.24
+   },
+   "steps": [
+    {
+     "text": "O- blood now.",
+     "fails": true,
+     "file": "audio/steps/blood-0.flac"
+    },
+    {
+     "text": "blood now.",
+     "fails": false
+    },
+    {
+     "text": "O- blood",
+     "fails": true,
+     "file": "audio/steps/blood-2.flac"
+    },
+    {
+     "text": "O-",
+     "fails": true,
+     "file": "audio/steps/blood-3.flac"
+    }
+   ],
+   "often": "10 of 10",
+   "ask": "Read a minus after a blood group as \"negative\"."
+  },
+  {
+   "id": "debt",
+   "who": "dadi",
+   "scene": "A bank app reads out a balance. She owes ₹500.",
+   "lang": "hi-IN",
+   "typed": "आपका बैलेंस -₹500 है।",
+   "mended": "आपका बैलेंस माइनस ₹500 है।",
+   "facts": [
+    {
+     "key": "balance",
+     "label": "-₹500"
+    }
+   ],
+   "wrong": {
+    "file": "bugs/audio/debt-bad.flac",
+    "heard": "आपका बैलेंस पाँच सौ रुपये है।",
+    "lost": [
+     "balance"
+    ],
+    "end": 2.4,
+    "english": "In English: your balance is five hundred rupees."
+   },
+   "right": {
+    "file": "bugs/audio/debt-good.flac",
+    "heard": "आपका बैलेंस माइनस पाँच सौ रुपये है।",
+    "end": 2.32,
+    "english": "In English: your balance is minus five hundred rupees."
+   },
+   "steps": [
+    {
+     "text": "-₹500 है।",
+     "fails": true,
+     "file": "audio/steps/debt-0.flac"
+    },
+    {
+     "text": "है।",
+     "fails": false
+    },
+    {
+     "text": "-₹500",
+     "fails": true,
+     "file": "audio/steps/debt-2.flac"
+    }
+   ],
+   "often": "10 of 10",
+   "ask": "Read the minus before a currency sign."
+  }
+ ],
+ "score": null
+}
