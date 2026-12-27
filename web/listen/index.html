@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which one is thinking it?</title>
+<meta name="description" content="Five quick questions about two voices. One minute, sound on.">
+<script>
+  // Without the last slash, the clips would be looked for one folder up.
+  if (/\/listen$/.test(location.pathname)) location.replace(`${location.pathname}/${location.search}`);
+</script>
+<style>
+  :root { color-scheme: light; --ink: #2b1a14; --soft: #6d5548; --paper: #fbf3e4; --card: #fffaf0; --line: #cdb79c; --deep: #6b1426; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: grid; align-items: center; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, "Noto Sans", sans-serif; }
+  main { width: 100%; max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  h1 { margin: 0 0 1rem; font-size: 1.65rem; line-height: 1.2; text-wrap: balance; outline: none; }
+  p { margin: 0 0 1rem; }
+  .small { font-size: .95rem; color: var(--soft); }
+  blockquote { margin: 0 0 1.5rem; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: .8rem; }
+  blockquote p { margin: 0; overflow-wrap: anywhere; }
+  #english { font-size: 1.3rem; line-height: 1.35; font-weight: 600; }
+  #roman { margin-top: .5rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: 1.5rem; }
+  button { font: inherit; font-weight: 600; width: 100%; min-height: 3.4rem; padding: .5rem .8rem; border: 2px solid var(--deep); border-radius: .8rem; background: var(--card); color: var(--deep); cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid #1c5fb8; outline-offset: 3px; }
+  button:disabled { border-color: var(--line); color: var(--soft); cursor: default; }
+  .main:enabled, .pair button { background: var(--deep); color: #fff; }
+  .pair button { min-height: 5rem; }
+  .pair small { display: block; font-weight: 400; }
+  .pair button.on { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--deep); }
+  #answers { border: 0; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  #answers legend { padding: 0; margin-bottom: .6rem; font-weight: 600; font-size: 1.15rem; }
+  textarea { width: 100%; font: .95rem/1.4 ui-monospace, monospace; padding: .7rem; border: 2px solid var(--line); border-radius: .8rem; background: var(--card); color: var(--ink); overflow-wrap: anywhere; resize: none; margin-bottom: .6rem; }
+  #hint { margin: .8rem 0 0; min-height: 1.5em; }
+  #message:empty { display: none; }
+  #message { margin: 1rem 0 0; font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="intro">
+    <h1>Which one is thinking it?</h1>
+    <p>You read an actor's secret thought, then hear the same words said twice. Tell us which one is thinking it.</p>
+    <p>Five questions, about a minute. Turn your sound on. The voices are made by AI and speak Hindi, but you don't need to know Hindi.</p>
+    <p class="small"><b>What we save:</b> your five answers, the order the clips were in, the time, and a random number for this visit. We don't ask for your name. To stop spam, a scrambled form of your internet address is kept apart from your answers for up to a day. The answers will be published.</p>
+    <button id="start" class="main" disabled>Start</button>
+  </section>
+
+  <section id="quiz" hidden>
+    <p class="small" id="count"></p>
+    <h1 id="ask" tabindex="-1">An actor's secret thought:</h1>
+    <blockquote><p id="english"></p><p id="roman" lang="hi-Latn"></p></blockquote>
+    <div class="pair">
+      <button data-play="0">Play first<small></small></button>
+      <button data-play="1">Play second<small></small></button>
+    </div>
+    <fieldset id="answers">
+      <legend>Which one is thinking this?</legend>
+      <button data-answer="0">The first</button>
+      <button data-answer="1">The second</button>
+      <button data-answer="2">No real difference</button>
+    </fieldset>
+    <p class="small" id="hint" role="status"></p>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="thanks" tabindex="-1">Sending your answers…</h1>
+    <p id="after"></p>
+    <div id="byhand" hidden>
+      <textarea id="line" readonly rows="4" aria-label="Your answers as one line"></textarea>
+      <button id="copy" class="main">Copy this line</button>
+    </div>
+  </section>
+  <p id="message" role="alert"></p>
+</main>
+
+<script type="module">
+  import { writeVote } from './line.js';
+
+  const $ = (id) => document.getElementById(id);
+  const plays = [...document.querySelectorAll('[data-play]')], choices = [...document.querySelectorAll('[data-answer]')];
+  const NOTE = 'cut-listen';
+  // Private windows can refuse storage. Then the test still works, it just can't remember being finished.
+  const recall = () => { try { return JSON.parse(localStorage.getItem(NOTE)); } catch { return null; } };
+  const remember = (note) => { try { localStorage.setItem(NOTE, JSON.stringify(note)); } catch { /* see above */ } };
+
+  const id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const answers = [];
+  let data, set, questions, clips = [];
+
+  const shuffle = (list) => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
+
+  function hush() {
+    for (const c of clips) c.audio.pause();
+    plays.forEach((b) => b.classList.remove('on'));
+  }
+
+  function show() {
+    const { pair, first, sounds } = questions[answers.length];
+    $('count').textContent = `Question ${answers.length + 1} of ${questions.length}`;
+    $('english').textContent = `“${data.pairs[pair].secret.english}”`;
+    $('roman').textContent = data.pairs[pair].secret.roman;
+    $('message').textContent = '';
+    $('hint').textContent = 'Play both to answer.';
+    choices.forEach((b) => { b.disabled = true; });
+    clips = first === 1 ? sounds : [sounds[1], sounds[0]];
+    plays.forEach((button, i) => {
+      const { audio } = clips[i], note = button.querySelector('small');
+      note.textContent = 'not played yet';
+      button.onclick = async () => {
+        hush();
+        if (audio.error) audio.load();
+        audio.currentTime = 0;
+        try {
+          await audio.play();
+          $('message').textContent = '';
+          button.classList.add('on');
+        } catch (error) {
+          if (error.name !== 'AbortError') $('message').textContent = 'That clip did not play. Check your connection and tap it again.';
+        }
+      };
+      audio.onended = () => {
+        clips[i].heard = true;
+        button.classList.remove('on');
+        note.textContent = 'played';
+        if (clips.every((c) => c.heard)) {
+          choices.forEach((b) => { b.disabled = false; });
+          $('hint').textContent = '';
+        }
+      };
+    });
+    $('ask').focus();
+  }
+
+  choices.forEach((button) => {
+    button.onclick = () => {
+      hush();
+      const { pair, first } = questions[answers.length], side = Number(button.dataset.answer);
+      answers.push({ pair, first, pick: side === 2 ? 0 : side === 0 ? first : 3 - first });
+      if (answers.length < questions.length) return show();
+      const line = writeVote({ id, set, answers });
+      remember({ line });
+      send(line);
+    };
+  });
+
+  async function send(line) {
+    $('intro').hidden = $('quiz').hidden = true;
+    $('done').hidden = false;
+    $('message').textContent = '';
+    $('thanks').focus();
+    const saved = await fetch('/api/vote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vote: line }),
+      signal: AbortSignal.timeout(15_000),
+    }).then(async (r) => r.ok && (await r.json()).saved === true).catch(() => false);
+    if (saved) remember({ line, saved });
+    finish(saved, line);
+  }
+
+  function finish(saved, line) {
+    $('intro').hidden = true;
+    $('done').hidden = false;
+    $('thanks').textContent = saved ? 'Done. Thank you!' : 'One last step';
+    $('after').textContent = saved
+      ? 'Your answers are saved. We will publish the results after voting closes, whatever they say.'
+      : 'Your answers could not be saved from here. Please copy this line and send it to the person who gave you the link.';
+    $('byhand').hidden = saved;
+    $('line').value = line;
+  }
+
+  $('copy').onclick = async () => {
+    $('line').select();
+    try {
+      await navigator.clipboard.writeText($('line').value);
+      $('copy').textContent = 'Copied';
+    } catch { $('message').textContent = 'The line is selected. Copy it from there.'; }
+  };
+
+  $('start').onclick = async () => {
+    $('start').disabled = true;
+    // The server hands out sets in turn. Without it, luck does.
+    const n = await fetch('/api/vote', { signal: AbortSignal.timeout(3000) }).then(async (r) => (r.ok ? (await r.json()).set : null)).catch(() => null);
+    set = Number.isInteger(n) ? n % data.sets.length : Math.floor(Math.random() * data.sets.length);
+    questions = shuffle(data.sets[set].map((pair) => ({
+      pair,
+      first: Math.random() < 0.5 ? 1 : 2,
+      sounds: data.pairs[pair].clips.map((file) => {
+        const audio = new Audio(file);
+        audio.preload = 'auto';
+        return { audio, heard: false };
+      }),
+    })));
+    $('intro').hidden = true;
+    $('quiz').hidden = false;
+    show();
+  };
+
+  const before = recall();
+  if (before?.saved) finish(true, before.line);
+  else if (before?.line) send(before.line);
+  else {
+    try {
+      const res = await fetch('pairs.json');
+      if (!res.ok) throw new Error();
+      data = await res.json();
+      if (Date.now() > Date.parse(data.closes)) $('message').textContent = 'Voting has closed. Thank you for coming by.';
+      else $('start').disabled = false;
+    } catch { $('message').textContent = 'The test is not ready here. Please try again later.'; }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Only the site, the API and the files the API imports are uploaded. This also replaces .gitignore for uploads.
+/*
+!/web
+!/api
+!/cut.js
+!/episode.js
+!/longread.js
+!/words.js
+!/talk.js
+!/package.json
+!/.npmrc
+!/vercel.json
+*.test.js
+*.md
+.env*
