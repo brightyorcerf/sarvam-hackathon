@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloopers: 8 bugs you can hear</title>
+<meta name="description" content="Eight bugs in Sarvam's latest TTS model. Hear each one, and see how to repeat it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&family=Rozha+One&display=swap">
+<style>
+:root { --wine: #4d0a22; --deep: #2d0615; --gold: #ffc53d; --paper: #fff3d6; --red: #d81f32; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--wine); color: var(--paper); font: 500 1.1rem/1.5 Mukta, system-ui, sans-serif; }
+header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1, h2 { font-family: 'Rozha One', serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.5rem); margin: 1rem 0 .5rem; color: var(--gold); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 .75rem; }
+a { color: var(--gold); }
+article { background: var(--paper); color: var(--deep); padding: 1.5rem; margin: 0 0 1.5rem; border-radius: 4px; }
+article a { color: #8a0f26; }
+.lines { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: 1rem 0; }
+.lines p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.lines b { display: block; }
+button { font: 700 1.05rem Mukta, system-ui, sans-serif; min-height: 48px; padding: .4rem 1.1rem; border: 0; border-radius: 4px; cursor: pointer; background: var(--deep); color: var(--paper); }
+button.bad { background: var(--red); color: #fff; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #1557c0; outline-offset: 3px; }
+.harm { font-weight: 700; margin: 0 0 .25rem; color: #6b4a12; }
+.harm.high { color: #a8142a; }
+.often { font-weight: 700; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--deep); color: var(--paper); padding: 1rem; font-size: .85rem; border-radius: 4px; }
+summary { cursor: pointer; padding: .5rem 0; font-weight: 700; }
+</style>
+<header>
+  <a href="../">Back to CUT!</a>
+  <h1>Bloopers</h1>
+  <p>Eight times Sarvam's latest TTS model got it wrong. We repeated each one, compared it with a normal version, and listened. The API gave no warning for any of them.</p>
+</header>
+<main id="list"></main>
+<footer>
+  <p><b>How we tested.</b> A bug is here only if it happened in at least 3 tries out of every 10, over 5 to 10 tries, and a person heard it. The person was the maker, who knew what to listen for. The limits for the two whisper bugs were set after we saw the data. Each count is for one voice and one line, so it is not a rate for the whole model.</p>
+  <p><b>Also noticed.</b> A crying tag at the end of a sentence sometimes makes the sentence itself sound upset, in 5 of 10 tries. It could be good acting, so we don't count it.</p>
+  <p>All voices are AI-made.</p>
+</footer>
+<script type="module">
+const make = (tag, text, parent, className = '') => { const el = document.createElement(tag); el.textContent = text; el.className = className; parent.append(el); return el; };
+let sound;
+function player(label, file, parent, className) {
+  const button = make('button', label, parent, className);
+  button.onclick = () => {
+    sound?.pause();
+    sound = new Audio(file);
+    sound.play().catch(() => { button.textContent = 'This clip will not play'; });
+  };
+}
+const list = document.getElementById('list');
+try {
+  const reply = await fetch('bugs.json');
+  if (!reply.ok) throw new Error(reply.status);
+  for (const [i, bug] of (await reply.json()).entries()) {
+    const card = make('article', '', list);
+    card.id = bug.id;
+    make('p', `${bug.harm === 'high' ? 'High' : 'Medium'} harm`, card, `harm ${bug.harm}`);
+    make('h2', `${i + 1}. ${bug.title}`, card);
+    make('p', bug.why, card);
+    const lines = make('div', '', card, 'lines'), wrong = make('div', '', lines), right = make('div', '', lines);
+    make('b', 'We sent', wrong); make('p', bug.request.text, wrong);
+    make('b', 'It said', wrong); make('p', bug.heard, wrong);
+    player('▶ Hear the mistake', bug.bad, wrong, 'bad');
+    make('b', bug.fix ? 'This works' : 'Way round it', right); make('p', bug.fix ?? bug.weak, right);
+    player(bug.fix ? '▶ Hear the fix' : '▶ Hear it without the whisper', bug.good, right);
+    make('p', `Went wrong in ${bug.often}. The normal version went wrong in ${bug.control}.`, card, 'often');
+    make('p', `What we suggest: ${bug.ask}`, card);
+    if (bug.first) { const p = make('p', `${bug.credit} First: `, card); make('a', bug.first[0], p).href = bug.first[1]; }
+    const more = make('details', '', card);
+    make('summary', 'Repeat it yourself', more);
+    make('pre', `POST https://api.sarvam.ai/text-to-speech\n${JSON.stringify(bug.request, null, 2)}\n\nRequest IDs, wrong takes:\n${bug.ids.bad.join('\n')}\n\nRequest ID, normal version:\n${bug.ids.good}`, more);
+  }
+} catch { make('p', 'The bug list did not load. Please refresh the page.', list); }
+</script>
+</html>

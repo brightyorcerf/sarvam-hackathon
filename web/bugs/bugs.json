@@ -1,0 +1,268 @@
+[
+ {
+  "id": "blood",
+  "harm": "high",
+  "title": "The minus in a blood group disappears",
+  "heard": "She needs O blood now.",
+  "why": "O negative and O positive are different blood.",
+  "fix": "She needs O negative blood now.",
+  "ask": "Read a minus after a blood group as \"negative\".",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "She needs O- blood now.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_45012fff-15a2-4a8d-bec7-cd7270de8e57",
+    "20261227_3e598751-231b-4485-8e6b-d991ba5c9ade",
+    "20261227_8e3d85e1-2e50-4342-aa77-41fe5781dd2f",
+    "20261227_82669a33-c95d-4d3b-a750-76ac06b80dd0",
+    "20261227_4262a7a0-7c13-40c3-ae61-829257524d8f",
+    "20261227_7bc822fc-b2b9-4fbb-807c-0c55f758455c",
+    "20261227_a3685cc0-acdc-42b6-ae24-4e9be925a2cd",
+    "20261227_7133a83c-92c6-4e17-a350-c364bbd7f25a",
+    "20261227_01851bf0-6287-471a-941e-cd849327d1ba",
+    "20261227_b4a9340f-1d25-45fd-84c0-bd00ed7db31b"
+   ],
+   "good": "20261227_20e1c1ce-4734-4dfc-a4bd-fd57e57e09bf"
+  },
+  "bad": "audio/blood-bad.flac",
+  "good": "audio/blood-good.flac"
+ },
+ {
+  "id": "am-pm",
+  "harm": "high",
+  "title": "AM and PM are dropped in Hindi",
+  "heard": "दवा आठ बजकर तीस मिनट और आठ बजकर तीस मिनट पर लें।",
+  "why": "A morning dose and a night dose become the same time.",
+  "fix": "दवा सुबह 8:30 बजे और रात 8:30 बजे लें।",
+  "ask": "Say सुबह, शाम or रात for AM and PM.",
+  "first": [
+   "vaani-bench",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "दवा 8:30 AM और 8:30 PM पर लें।",
+   "language_code": "hi-IN",
+   "speaker": "aarti_hi_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_18fcbd2c-ed2f-4a8e-80fd-5ea1e2953e54",
+    "20261227_cc0e92fb-8504-4259-aee1-29546f612ff6",
+    "20261227_0ea13524-18a0-4b84-a6d3-f4fe28ddaac8",
+    "20261227_38bcf6ee-0fc3-492c-84f1-66912feb3623",
+    "20261227_5b7887df-44f1-4d33-a463-45bec64d431b",
+    "20261227_5b07f777-61f1-4143-8d3a-bd10e983aa2c",
+    "20261227_f9a60e4f-44d8-43f2-8e4d-78317f2618b8",
+    "20261227_bdb6aa11-e123-4de7-a11b-cb5eff402b22",
+    "20261227_85b9fdb8-d114-45fe-8b8a-6844c6375b9d",
+    "20261227_8d6e5614-3997-4781-a873-2dab1a707e1e"
+   ],
+   "good": "20261227_917e1dd4-dbe5-4f31-b9d7-0757c77b39f9"
+  },
+  "bad": "audio/am-pm-bad.flac",
+  "good": "audio/am-pm-good.flac"
+ },
+ {
+  "id": "debt",
+  "harm": "high",
+  "title": "A debt is read as a balance",
+  "heard": "आपका बैलेंस पाँच सौ रुपये है।",
+  "why": "Someone who owes ₹500 hears that they have ₹500.",
+  "fix": "आपका बैलेंस माइनस ₹500 है।",
+  "ask": "Read the minus before a currency sign.",
+  "first": [
+   "vaani-bench",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "आपका बैलेंस -₹500 है।",
+   "language_code": "hi-IN",
+   "speaker": "aarti_hi_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_3e4393bf-795c-4257-89da-627dc3820695",
+    "20261227_ab35afef-e749-46bc-8319-78d190f439ed",
+    "20261227_e7b3dc96-3428-40a2-9434-0a673c2a3fee",
+    "20261227_0163b54e-9e3b-40a0-a9fc-ab0bdf10f5ca",
+    "20261227_1f31c15b-0160-44bd-97d2-5586b6437048",
+    "20261227_8c47ccee-4995-43d2-b51c-2c14b5d048c4",
+    "20261227_2d4fcfc2-8679-474e-9f2e-1ae76086946d",
+    "20261227_a4933ba0-ca7b-4e1f-9deb-796ae6aad375",
+    "20261227_b1b0adb8-26fc-424c-b65e-84d4bd8f9a44",
+    "20261227_0c1f4e08-67ab-4bfb-bd8a-423f38e93d3f"
+   ],
+   "good": "20261227_a494e79c-bce7-43e5-b888-57980916aaf2"
+  },
+  "bad": "audio/debt-bad.flac",
+  "good": "audio/debt-good.flac"
+ },
+ {
+  "id": "dose",
+  "harm": "high",
+  "title": "A dose range becomes a string of digits",
+  "heard": "Take five one zero ml twice a day.",
+  "why": "It can be taken as 510 ml.",
+  "fix": "Take 5 to 10 ml twice a day.",
+  "ask": "Read a dash between two numbers as \"to\".",
+  "first": [
+   "Anomaly, in Hindi",
+   "https://github.com/srishtipandey1/Anomaly"
+  ],
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "Take 5-10 ml twice a day.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_aa88fc94-00ec-4bec-929b-c1834e387ff9",
+    "20261227_3a9464b6-8f91-4e14-9a76-0b261c241f9c",
+    "20261227_f2297550-8df3-4eb7-a892-72fd0e11ed09",
+    "20261227_66d2efdf-13da-450a-8c52-0b3b29eed3b0",
+    "20261227_f2f1234f-fefa-49db-8459-a3f11765d638"
+   ],
+   "good": "20261227_bac2668b-3a94-42f8-8b9b-5b0ad9641ccf"
+  },
+  "bad": "audio/dose-bad.flac",
+  "good": "audio/dose-good.flac"
+ },
+ {
+  "id": "lakh",
+  "harm": "medium",
+  "title": "₹5L is read as five rupees L",
+  "heard": "इस कार की कीमत पाँच रुपये एल है।",
+  "why": "A car for five lakh turns into a car for five rupees.",
+  "fix": "इस कार की कीमत ₹5 लाख है।",
+  "ask": "Read L and Cr after an amount as lakh and crore.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "इस कार की कीमत ₹5L है।",
+   "language_code": "hi-IN",
+   "speaker": "ritu_hi_banking",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_1622bc77-dcf1-462b-a89f-87ffbbea60fe",
+    "20261227_577274e0-ff17-4f3d-a543-e5b6f2eee11a",
+    "20261227_670d5576-e0f3-4a92-9721-8a3f6b243a81",
+    "20261227_da884dbd-0142-4978-a1dc-13b4cfb21e72",
+    "20261227_41bb5305-2a34-42d4-acb5-c86a5b5b47ea"
+   ],
+   "good": "20261227_357163dc-2eb8-4b6b-aed2-8df30f5ac95c"
+  },
+  "bad": "audio/lakh-bad.flac",
+  "good": "audio/lakh-good.flac"
+ },
+ {
+  "id": "plate",
+  "harm": "medium",
+  "title": "A number plate turns into milligrams",
+  "heard": "Your cab is K A one milligram one two three four.",
+  "why": "You look for the wrong cab.",
+  "fix": "Your cab is KA01MG1234.",
+  "ask": "Do not expand units inside a number plate.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "Your cab is KA 01 MG 1234.",
+   "language_code": "en-IN",
+   "speaker": "ishita_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_87e9c029-f95e-44d4-8f4b-7e30c1d2caa5",
+    "20261227_8ae2cd20-f9ec-4bd8-97bf-12fe85f1a0f9",
+    "20261227_11b46f36-11a6-43bd-bd73-aeaa4f7ab494",
+    "20261227_606c021b-bcaa-4374-9c65-117341ee416f",
+    "20261227_946b3e74-0593-425a-8720-ad558bbcdb3f"
+   ],
+   "good": "20261227_17dbfb89-b15a-4b6f-92ad-1e828c696fff"
+  },
+  "bad": "audio/plate-bad.flac",
+  "good": "audio/plate-good.flac"
+ },
+ {
+  "id": "hiss",
+  "harm": "high",
+  "title": "A whispered “Yes.” turns into a long hiss",
+  "heard": "Yessssssss, for up to 3.4 seconds.",
+  "why": "A one-word whisper sounds like leaking air.",
+  "weak": "We have no reliable fix. A longer line, “Yes, I know.”, still hissed in 3 of 5.",
+  "ask": "Limit how long a very short whispered line can run.",
+  "often": "6 of 10 tries",
+  "control": "0 of 8",
+  "request": {
+   "text": "<whisper>Yes.",
+   "language_code": "en-IN",
+   "speaker": "aparna_en_companion",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_caab4847-49ee-4042-b25c-f71df0715b49",
+    "20261227_011177fc-c4ba-4d80-9e60-7b650d7e5347",
+    "20261227_92050f32-fd58-4b7a-87d6-464424a4eb3c",
+    "20261227_cba2b6b5-bc21-4b19-acee-276fb6a41b71",
+    "20261227_bd4e8365-46bb-40fb-8136-b8e3331bad9c",
+    "20261227_8e1b4e08-7b9e-49ee-8cd4-631d4f762352"
+   ],
+   "good": "20261227_d50eedeb-af2c-4beb-8779-f6ee315657c9"
+  },
+  "bad": "audio/hiss-bad.flac",
+  "good": "audio/hiss-good.flac"
+ },
+ {
+  "id": "silence",
+  "harm": "medium",
+  "title": "A whispered “नहीं।” leaves dead air, then a stray sound",
+  "heard": "नहीं … about a second of nothing … a blip.",
+  "why": "The listener thinks the call has dropped.",
+  "weak": "Cut the clip at the first 0.3 seconds of silence. In our measurements that removed the extra sound in 8 of 8.",
+  "ask": "Trim silence and sounds after the last word.",
+  "often": "8 of 8 tries for the dead air, 5 of 8 for the stray sound",
+  "control": "1 of 4 for the dead air, 0 of 4 for the stray sound",
+  "request": {
+   "text": "<whisper>नहीं।",
+   "language_code": "hi-IN",
+   "speaker": "simran_hi_latenight",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_93329610-ada6-4b0a-b33d-9371f50514dc",
+    "20261227_a77bc8b5-0e98-4445-bf86-66a746c2e029",
+    "20261227_93d6712c-dc47-461f-91d9-a1192ac55854",
+    "20261227_41ca8e87-6dc1-418d-801e-a100eb0eaf6a",
+    "20261227_d0df3f7d-05f6-405b-a9bd-f23682b003d8",
+    "20261227_a8673864-5edc-4210-a37e-343dedb667f7",
+    "20261227_e4ef46d9-c4b8-4422-bbe7-987c9488edc6",
+    "20261227_61d36be1-33e8-4b69-80ac-a2efaf578cd3"
+   ],
+   "good": "20261227_2593bd17-9b29-49ec-9eff-42ebaa41ba23"
+  },
+  "bad": "audio/silence-bad.flac",
+  "good": "audio/silence-good.flac"
+ }
+]
