@@ -8,7 +8,7 @@ const BACKUP = 'bulbul:v4-flash'; // keeps typed secrets working after our early
 const VOICES = {
   mummy: 'Mummy: dramatic, bossy, always the victim',
   papa: 'Papa: nervous, guilty, bad at lying',
-  dadi: 'Dadi: sweet outside, sly inside, calls people beta',
+  dadi: 'Bua ji, the visiting aunt: sweet outside, sly inside, calls people beta',
 };
 
 const PROMPT = `You write for a silly family TV serial from India. The player message is JSON: a character, the line they say aloud, and an idea a player typed for what they secretly think.

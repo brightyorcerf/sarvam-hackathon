@@ -19,8 +19,8 @@ const jobs = what === 'pilot'
   ? PILOT.flatMap((p) => ['fits', 'opposite'].map((name) => ({ id: p.id, name, who: p.who, line: p.line.hindi, text: `${p[name].hindi}\n\n${p.line.hindi}` })))
   : LINES.flatMap((l) => Object.entries(l.secrets).map(([name, secret]) => ({
     id: l.id, name, who: l.who, line: l.hindi, secret, mood: DIRECTIONS[name]?.mood ?? l.mood,
-    // The first version plots in a whisper, then says the line. A directed one carries a single emotion through both.
-    text: name === 'base' ? `<whisper>${secret.hindi}</whisper>\n\n<${l.tag}>${l.hindi}` : `<${DIRECTIONS[name].tag}>${secret.hindi}\n\n${l.hindi}`,
+    // In the first version the secret has its own emotion and the line stays polite. A directed one carries a single emotion through both.
+    text: name === 'base' ? `<${l.secretTag}>${secret.hindi}</${l.secretTag}>\n\n<${l.tag}>${l.hindi}` : `<${DIRECTIONS[name].tag}>${secret.hindi}\n\n${l.hindi}`,
   })));
 
 let requests = 0;
@@ -63,8 +63,8 @@ if (what === 'episode') {
   if (lost.length) throw new Error(`No clean clip for ${lost.join(', ')}, so web/episode.json was left as it was: ${done.find((c) => c.error)?.error ?? 'the cut failed'}`);
   await writeFile('web/episode.json', JSON.stringify({
     title: TITLE,
-    lines: LINES.map(({ id, who, hindi, roman, english }) => ({
-      id, who, hindi, roman, english,
+    lines: LINES.map(({ id, who, name, hindi, roman, english }) => ({
+      id, who, name, hindi, roman, english,
       takes: Object.fromEntries(done.filter((c) => c.ok && c.id === id).map((c) => [c.name, { file: `audio/${c.name_}.flac`, cut: round(c.cut), end: round(c.end), mood: c.mood, secret: c.secret }])),
     })),
   }, null, 1));
