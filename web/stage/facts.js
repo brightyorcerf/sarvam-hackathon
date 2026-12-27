@@ -3,7 +3,7 @@ import { Strings } from './props.js'
 import { Spring, clamp, mix, smooth, pieces } from './motion.js'
 
 const { sin, cos, max, min } = Math
-const FONT = '"Mukta", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif'
+const FONT = '"Figtree", "Mukta", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif'
 const LOOK = {
   held: { card: '#fff1cf', ink: '#2a0714', edge: '#c97f0c', thread: '#ffb81f' },
   lost: { card: '#cf1322', ink: '#ffffff', edge: '#ffc4b8', thread: '#ff4030' },
@@ -212,6 +212,13 @@ export class Words {
   next(turn) { this.turn = turn }
   /** The last cards turn red: this is the piece that breaks it. */
   blame() { for (const w of this.alive()) { scrap(w.tag.mesh); w.tag = makeTag(w.text, 'lost', true); this.group.add(w.tag.mesh); w.size *= 1.25 } }
+  spell(text) {
+    const was = this.alive()[0]; if (!was?.size) return
+    const { x, y, size, cord } = was, tag = makeTag(text, 'mended', true), rope = cord.clone()
+    rope.geometry = cord.geometry.clone(); rope.material = cord.material.clone()
+    this.clear(); this.turn = 0; tag.mesh.visible = false; this.group.add(tag.mesh, rope)
+    this.list = [{ text, from: 0, until: Infinity, tag, cord: rope, x, y, size, goal: null, late: 0, v: 0, spin: 0, gone: 0 }]
+  }
   alive() { return this.list.filter(w => w.from <= this.turn && this.turn <= w.until) }
   clear() { this.list.forEach(w => { scrap(w.tag.mesh); scrap(w.cord) }); this.list = [] }
   /** Middle of what is left, as slopes from the lens, so it can be found again at any depth. */

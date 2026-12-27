@@ -8,8 +8,8 @@ float dist(vec2 uv){ float z = textureLod(tDepth, uv, 0.).r * 2. - 1.; return 2.
 float coc(float d){ return smoothstep(.0, 1., (abs(d - uFocus) - uRange) / (uRange * 3.2)) * smoothstep(5., 6.5, d); }
 `
 // Corners darken where nearby depth rises above the surface. Half size, 10 samples.
-const AO = `varying vec2 vUv; uniform vec2 uTan; ${DEPTH}
-vec3 at(vec2 uv){ return vec3((uv * 2. - 1.) * uTan, -1.) * dist(uv); }
+const AO = `varying vec2 vUv; uniform vec2 uTan; uniform float uDrop; ${DEPTH}
+vec3 at(vec2 uv){ return vec3((uv * 2. - 1.) * uTan - vec2(0., uDrop), -1.) * dist(uv); }
 void main(){
   vec3 p = at(vUv); vec3 n = normalize(cross(dFdx(p), dFdy(p)));
   float a = 6.2832 * fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .00584)))), sum = 0.;
@@ -68,7 +68,7 @@ export function makePost(renderer, camera) {
   const scene = target({ depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) })
   const ao = target({ type: THREE.UnsignedByteType, format: THREE.RedFormat }), lens = target(), b1 = target(), b2 = target()
   const u = {
-    tDepth: { value: scene.depthTexture }, uClip: { value: new THREE.Vector2(camera.near, camera.far) }, uFocus: { value: 12 }, uRange: { value: 1 }, uTan: { value: new THREE.Vector2() },
+    tDepth: { value: scene.depthTexture }, uClip: { value: new THREE.Vector2(camera.near, camera.far) }, uFocus: { value: 12 }, uRange: { value: 1 }, uTan: { value: new THREE.Vector2() }, uDrop: { value: 0 },
     tLens: { value: lens.texture }, tBloom: { value: b1.texture }, tAo: { value: ao.texture },
     uGrey: { value: 0 }, uFlash: { value: 0 }, uTime: { value: 0 }, uRich: { value: 1 }, uAspect: { value: 1 }, uEye: { value: new THREE.Vector2(0.5, 0.5) },
   }
@@ -82,14 +82,15 @@ export function makePost(renderer, camera) {
     u, scene,
     /** Builds the small shaders ahead of the first frame. */
     ready: () => Promise.all([[mAo, ao], [mLens, lens], [mBright, b1], [mX, b2], [mEnd, null]].map(([m, to]) => { quad.material = m; renderer.setRenderTarget(to); return renderer.compileAsync(flat, camera) })),
-    size(w, h) {
+    /** more = how much taller the picture is than the part with the action, which stays at the top. */
+    size(w, h, more = 1) {
       const s = (t, k) => t.setSize(Math.max(1, Math.round(w / k)), Math.max(1, Math.round(h / k)))
       s(scene, 1); s(ao, 2); s(lens, 2); s(b1, 6); s(b2, 6)
       // The blur is a share of the picture height, so it looks the same at every resolution.
-      mLens.uniforms.uPx.value.set(1 / w, 1 / h).multiplyScalar(h / 720 * 1.15)
+      mLens.uniforms.uPx.value.set(1 / w, 1 / h).multiplyScalar(h / more / 720 * 1.15)
       mBright.uniforms.uPx.value.set(3 / w, 3 / h); mX.uniforms.uPx.value.set(6 / w, 0); mY.uniforms.uPx.value.set(0, 6 / h); mEnd.uniforms.uPx.value.set(1 / w, 1 / h)
       u.uAspect.value = w / h
-      const t = Math.tan(camera.fov * Math.PI / 360); u.uTan.value.set(t * camera.aspect, t)
+      const t = Math.tan(camera.fov * Math.PI / 360); u.uTan.value.set(t * camera.aspect, t * more); u.uDrop.value = t * (more - 1)
     },
     render(world) {
       renderer.setRenderTarget(scene); renderer.render(world, camera)

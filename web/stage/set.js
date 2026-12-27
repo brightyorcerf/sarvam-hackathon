@@ -30,24 +30,10 @@ function cusps(w, foot, spring, rise, n = 7) {
   return pts
 }
 
-/** The huge, garlanded family photo. The guest of honour is the buffalo. */
-const portrait = () => canvas(1024, 768, (c, W, H) => {
-  const g = c.createRadialGradient(W / 2, H * 0.4, 60, W / 2, H / 2, 640); g.addColorStop(0, '#f3cf86'); g.addColorStop(0.6, '#b4672f'); g.addColorStop(1, '#4c1d18'); c.fillStyle = g; c.fillRect(0, 0, W, H)
-  const oval = (x, y, a, b, col, r = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill() }
-  const eyes = (x, y, s, gap) => { for (const k of [-1, 1]) { oval(x + k * gap, y, s * 1.7, s, '#1a0d0a', k * 0.12); oval(x + k * gap, y, s * 1.35, s * 0.72, '#fff6e2', k * 0.12); oval(x + k * gap, y, s * 0.62, s * 0.68, '#160a06') } }
-  const person = (x, y, skin, dress) => { oval(x, y + 300, 150, 190, dress); oval(x, y, 82, 100, skin) }
-  person(215, 290, '#d98f4c', '#c2185b'); person(810, 270, '#a9572a', '#1a2f86')
-  oval(215, 190, 50, 42, '#140b0c'); c.fillStyle = '#140b0c'; c.beginPath(); c.ellipse(215, 262, 88, 78, 0, PI, 0); c.fill(); oval(215, 262, 9, 9, '#c4001c'); eyes(215, 292, 16, 36)
-  oval(810, 180, 108, 56, '#e0321c'); oval(810, 160, 78, 48, '#ffb21c'); oval(810, 172, 15, 20, '#ffe9a0'); eyes(810, 276, 14, 34)
-  c.strokeStyle = '#140b0c'; c.lineCap = 'round'; c.lineWidth = 19; c.beginPath(); c.moveTo(722, 290); c.quadraticCurveTo(738, 345, 810, 318); c.quadraticCurveTo(882, 345, 898, 290); c.stroke()
-  c.strokeStyle = '#8c1c22'; c.lineWidth = 7; c.beginPath(); c.moveTo(192, 350); c.quadraticCurveTo(215, 342, 238, 350); c.stroke()
-  // Buffalo
-  oval(512, 640, 250, 220, '#2c2630'); c.strokeStyle = '#6d6067'; c.lineWidth = 34
-  for (const k of [-1, 1]) { c.beginPath(); c.moveTo(512 + k * 74, 262); c.bezierCurveTo(512 + k * 210, 270, 512 + k * 240, 130, 512 + k * 130, 118); c.stroke(); oval(512 + k * 150, 326, 62, 26, '#2c2630', k * 0.25) }
-  oval(512, 360, 112, 156, '#3a323e'); oval(512, 462, 88, 66, '#8d7a80'); oval(480, 456, 12, 17, '#2a1f24'); oval(544, 456, 12, 17, '#2a1f24')
-  eyes(512, 338, 21, 56); oval(512, 270, 12, 12, '#d0101c'); c.strokeStyle = '#4a383e'; c.lineWidth = 6; c.beginPath(); c.arc(512, 470, 38, 0.4, PI - 0.4); c.stroke()
-  for (let i = 0; i < 26; i++) { const a = PI * i / 25; oval(512 + cos(a) * 180, 500 + sin(a) * 150, 24, 24, i % 2 ? '#ff9a0c' : '#ffcb2a') }
-  c.fillStyle = 'rgba(255,240,200,.07)'; for (let i = 0; i < 60; i++) c.fillRect(0, i * 13, W, 4)
+/** The picture on the wall is a nod to Sarvam's own front page: an orange sun over a pale blue sky. */
+const sunrise = () => canvas(1024, 768, (c, W, H) => {
+  const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#fff3e6'); sky.addColorStop(0.5, '#b9c6ff'); sky.addColorStop(1, '#5c6be0'); c.fillStyle = sky; c.fillRect(0, 0, W, H)
+  const sun = c.createRadialGradient(W / 2, H * 0.1, 40, W / 2, H * 0.1, 600); sun.addColorStop(0, '#ff6a00'); sun.addColorStop(0.55, '#ff7d14'); sun.addColorStop(0.8, 'rgba(255,158,82,.6)'); sun.addColorStop(1, 'rgba(255,190,140,0)'); c.fillStyle = sun; c.fillRect(0, 0, W, H)
 })
 
 const velvet = color => new THREE.MeshPhysicalMaterial({ color, roughness: 0.82, sheen: 1, sheenRoughness: 0.35, sheenColor: '#ff6a78', side: THREE.DoubleSide })
@@ -78,15 +64,15 @@ export function buildSet() {
   add(fuse(gold, feet.map(([x, , z]) => at(turned([[0.02, 0], [0.12, 0.05], [0.14, 0.14]], 14), x, 0, z - 0.02, 0.5)), { cast: false }))
   add(scatter(ball(0.055, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffcf7a').multiplyScalar(3.2) }), feet.map(([x, , z]) => [x, 0.1, z - 0.05])))
 
-  // Peacock wall behind three gold arches.
+  // Indigo wall behind three gold arches.
   const paper = brocade(512, 512, (c, W, H, pen) => {
-    c.fillStyle = pen('#07656a'); c.fillRect(0, 0, W, H); c.strokeStyle = c.fillStyle = pen('#a97a2c'); c.lineWidth = 7
+    c.fillStyle = pen('#232a86'); c.fillRect(0, 0, W, H); c.strokeStyle = c.fillStyle = pen('#d08a3c'); c.lineWidth = 7
     for (const [x, y] of [[128, 128], [384, 384]]) for (const o of [0, 512, -512]) {
       c.beginPath(); c.moveTo(x, y - 92 + o); c.bezierCurveTo(x + 92, y - 10 + o, x + 64, y + 62 + o, x, y + 84 + o); c.bezierCurveTo(x - 64, y + 62 + o, x - 92, y - 10 + o, x, y - 92 + o); c.stroke()
       c.beginPath(); c.ellipse(x, y + 22 + o, 22, 40, 0, 0, 7); c.fill()
       for (const k of [-1, 1]) { c.beginPath(); c.arc(x + k * 128, y + o, 11, 0, 7); c.fill() }
     }
-  }, { repeat: [0.75, 0.75], emissive: '#0a4a44', emissiveIntensity: 0.12 })
+  }, { repeat: [0.75, 0.75], emissive: '#1b2380', emissiveIntensity: 0.2 })
   add(fuse(paper, [at(new THREE.PlaneGeometry(16, 9).scale(1, 1, 1), 0, 3.5, BACK)], { cast: false }))
   const wallpaper = last(), pu = wallpaper.geometry.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pu.getX(i) * 17, pu.getY(i) * 9.6)
   const wall = new THREE.Shape(); wall.moveTo(-8, 0); wall.lineTo(8, 0); wall.lineTo(8, 8); wall.lineTo(-8, 8)
@@ -105,7 +91,7 @@ export function buildSet() {
 
   // The photo.
   const PY = 3.02, PW = 2.35, PH = 1.72, PZ = BACK + 0.2
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshPhysicalMaterial({ map: texture(portrait()), roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.1 })); pic.material.emissiveMap = pic.material.map
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshPhysicalMaterial({ map: texture(sunrise()), roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.32 })); pic.material.emissiveMap = pic.material.map
   pic.position.set(0, PY, PZ); add(pic)
   const rim = (o, t, z) => tube([[-1, -1], [0, -1.015], [1, -1], [1.012, 0], [1, 1], [0, 1.02], [-1, 1], [-1.012, 0]].map(([x, y]) => [x * (PW / 2 + o), PY + y * (PH / 2 + o), PZ + z]), t, 120, true)
   const knobs = []; for (let i = 0; i < 56; i++) { const a = i / 56 * 4, k = Math.floor(a), f = (a - k) * 2 - 1, [x, y] = [[f, -1], [1, f], [-f, 1], [-1, -f]][k]; knobs.push(at(ball(0.05, 9, 7), x * (PW / 2 + 0.09), PY + y * (PH / 2 + 0.09), PZ + 0.09)) }

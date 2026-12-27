@@ -1,6 +1,6 @@
 import * as sound from './sound.js';
-import { createStage as createFlat, portrait } from './flat.js';
-import { NAMES, playable, swapped, newLabel, parts, shrinking, scoreCard } from './rules.js';
+import { createStage as createFlat } from './flat.js';
+import { playable, swapped, newLabel, parts, shrinking, scoreCard } from './rules.js';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -8,6 +8,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const step = name => {
   document.body.dataset.step = name;
   $('show').inert = $('front').inert = name !== 'play'; // hidden behind a card, so keep the keyboard out too
+  stage?.resize();
 };
 
 let acts, stage;
@@ -36,7 +37,10 @@ async function goFlat() {
 // The full set may use all the time the title card is up, then four seconds more.
 async function pickStage() {
   if (new URLSearchParams(location.search).get('flat') === '1') return flat();
-  const full = import('./stage.js').then(m => m.createStage($('picture'), { calm }));
+  // The labels are painted into the picture, so their fonts have to be here first.
+  const fonts = Promise.race([Promise.all([['700 20px Figtree', '5-10'], ['700 20px Mukta', 'रु₹']].map(f => document.fonts.load(...f))), wait(2500)]).catch(() => {});
+  const under = () => (document.body.dataset.step === 'play' ? $('front').offsetHeight + $('picture').clientHeight - innerHeight : 0);
+  const full = Promise.all([import('./stage.js'), fonts]).then(([m]) => m.createStage($('picture'), { calm, under }));
   try {
     const ready = await Promise.race([full, played.then(() => wait(4000)).then(() => { throw new Error('slow'); })]);
     full3d = true;
@@ -47,10 +51,14 @@ async function pickStage() {
     return flat();
   }
 }
+document.querySelector('h1').append(...[...'Kathputli'].map((letter, i) => {
+  const span = document.createElement('span');
+  span.textContent = letter;
+  span.style.setProperty('--i', i);
+  if (i === 8) span.className = 'loose';
+  return span;
+}));
 addEventListener('resize', () => stage?.resize());
-
-document.querySelector('#poster .faces').append(portrait('mummy', 'angry', 1), portrait('dadi', 'proud', -0.2), portrait('papa', 'fear', -1));
-document.querySelector('#end .faces').append(portrait('mummy', 'proud', 1), portrait('dadi', 'proud', 0), portrait('papa', 'proud', -1));
 
 const warm = act => act && [act.wrong, act.right, shrinking(act)].forEach(clip => clip?.file && sound.load(clip.file).catch(() => {}));
 
@@ -74,6 +82,11 @@ const loaded = loadShow();
 loaded.catch(() => {});
 const staged = pickStage().then(ready => { stage = ready; });
 staged.catch(() => {});
+Promise.all([loaded, staged]).then(() => {
+  if (document.body.dataset.step !== 'open') return;
+  document.body.classList.add('ready');
+  idle(acts.map(act => act.facts.find(fact => fact.key === act.wrong.lost[0]).label), !calm);
+}).catch(() => {});
 
 // ---------- playing ----------
 const STOPPED = Symbol('stopped');
@@ -135,15 +148,20 @@ requestAnimationFrame(function talk(now) {
 });
 
 // ---------- the words in front of the stage ----------
+// The same four chapters in every act, so the viewer always knows what is being shown.
+const chapter = n => [...$('rail').children].forEach((li, i) => { li.className = i === n ? 'now' : i < n ? 'done' : ''; if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
 function tell(words, look = '', more = '') {
-  $('tell').className = look;
-  $('tell').textContent = words;
+  const line = $('tell');
+  line.className = look;
+  line.textContent = words;
+  line.style.animation = 'none'; line.offsetWidth; line.style.animation = '';
   if (!more) return;
   const small = document.createElement('small');
   small.textContent = more;
-  $('tell').append(' ', small);
+  line.append(' ', small);
 }
-function row(id, label, text, marks = [], look = '') {
+// gloss: the same line in English, for a line that isn't.
+function row(id, label, text, marks = [], look = '', gloss = '') {
   $(id).hidden = !text;
   if (!text) return;
   $(id).className = look;
@@ -155,12 +173,13 @@ function row(id, label, text, marks = [], look = '') {
     mark.className = part.look;
     mark.textContent = part.text;
     return mark;
-  }));
+  }), gloss && Object.assign(document.createElement('small'), { textContent: gloss, lang: 'en' }));
 }
+const quote = facts => facts.map(fact => `“${fact.label}”`).join(' and ');
 
 // ---------- one act ----------
-async function perform(act, live) {
-  const name = NAMES[act.who], lost = act.facts.filter(fact => act.wrong.lost.includes(fact.key));
+async function perform(act, live, number) {
+  const english = act.english ?? {}, lost = act.facts.filter(fact => act.wrong.lost.includes(fact.key));
   const speak = async clip => {
     tied.talking = true;
     stage.speak(act.who, 'plain');
@@ -173,71 +192,102 @@ async function perform(act, live) {
   tied = null;
   $('lost').hidden = true;
   $('lines').lang = act.lang;
+  $('count').textContent = `Bug ${number} of ${acts.length}`;
   row('typed');
   row('heard');
   stage.quiet();
   cue('clearStrings');
-  stage.focus(act.who);
+  stage.focus(null); // everyone first, then closer
+  chapter(0);
   tell(act.scene);
   await live(wait(1200 + act.scene.length * 45));
 
   tied = { who: act.who, facts: act.facts, lost: new Set() };
-  tell('Each string is a fact the voice must get right.');
-  row('typed', 'Typed', act.typed, facts('fact'));
+  tell(act.facts.length > 1 ? 'Each string holds one fact the listener needs.' : 'The string holds the one fact the listener needs.');
+  row('typed', 'App sends', act.typed, facts('fact'), '', english.typed);
   act.facts.forEach((_, i) => effect('twang', 1 + i * 0.25, i * 0.18));
+  stage.focus(act.who);
   cue('strings', act.who, act.facts);
   await live(wait(3000));
 
-  tell(`${name} reads it out.`, '', act.wrong.english);
-  row('heard', 'Heard', act.wrong.heard);
+  chapter(1);
+  tell('Listen to what comes out.');
+  row('heard', 'Voice says', act.wrong.heard, [], '', english.wrong);
   await speak(act.wrong);
   await live(wait(350));
 
   for (const { key } of lost) {
     tied.lost.add(key);
-    row('typed', 'Typed', act.typed, facts('fact'));
-    row('heard', 'Heard', act.wrong.heard, lost.map(fact => ({ label: swapped(fact.label, act.typed, act.wrong.heard), look: 'bad' })));
-    tell(`Lost: ${lost.filter(fact => tied.lost.has(fact.key)).map(fact => fact.label).join(', ')}`, 'bad', act.often && `Wrong in ${act.often} tries`);
+    row('typed', 'App sends', act.typed, facts('fact'), '', english.typed);
+    row('heard', 'Voice says', act.wrong.heard, lost.map(fact => ({ label: swapped(fact.label, act.typed, act.wrong.heard), look: 'bad' })), '', english.wrong);
+    tell(act.slip ?? `It got ${quote(lost.filter(fact => tied.lost.has(fact.key)))} wrong.`, 'bad', act.often && `Same mistake in ${act.often} tries`);
     effect('snap');
     await live(cue('snap', key));
   }
-  if (lost.length === act.facts.length) await live(cue('fall', act.who));
   await live(wait(2300));
 
+  chapter(2);
   const shrink = shrinking(act);
   if (shrink) {
-    tell('Which words break it?');
+    tell('Which part trips it? We remove words until only the mistake is left.');
     row('heard');
     await live(cue('shrink', shrink.texts));
-    tell('This piece alone breaks it.', 'bad');
-    row('typed', 'Typed', shrink.texts.at(-1), [{ label: shrink.texts.at(-1), look: 'bad' }], 'piece');
+    tell('This part alone goes wrong.', 'bad');
+    row('typed', 'App sends', shrink.texts.at(-1), [{ label: shrink.texts.at(-1), look: 'bad' }], 'piece');
     if (shrink.file) await speak({ file: shrink.file });
     await live(wait(1300));
   }
 
   const labels = new Map(lost.map(fact => [fact.key, newLabel(fact.label, act.typed, act.mended)]));
   const good = [...labels.values()].map(label => ({ label, look: 'good' }));
-  tell('Can the voice say it at all? We gave it the words.');
-  row('typed', 'Given', act.mended, good);
+  tell('Can the voice say it at all? We spell it out.');
+  row('typed', 'App sends', act.mended, good, '', english.mended);
+  cue('spell', good[0].label);
   row('heard');
   await live(wait(2600));
 
-  tell(`${name} reads it again.`, '', act.right.english);
-  row('heard', 'Heard', act.right.heard);
+  tell('Listen again.');
+  row('heard', 'Voice says', act.right.heard, [], '', english.right);
   await speak(act.right);
 
-  tell('It can. The mistake is in how the text gets read.', 'good');
-  row('heard', 'Heard', act.right.heard, lost.map(({ key, label }) => ({ label: swapped(label, act.typed, act.right.heard) || labels.get(key), look: 'good' })));
+  tell('It can. It only misread the symbol.', 'good');
+  row('heard', 'Voice says', act.right.heard, lost.map(({ key, label }) => ({ label: swapped(label, act.typed, act.right.heard) || labels.get(key), look: 'good' })), '', english.right);
   for (const [key, label] of labels) {
     tied.lost.delete(key);
     tied.facts = tied.facts.map(fact => (fact.key === key ? { key, label } : fact));
     effect('twang', 1.5);
     await live(cue('tie', key, label));
   }
-  await live(wait(1500));
-  if (act.ask) tell(`For Sarvam: ${act.ask}`);
+  await live(wait(1100));
+
+  if (act.ask) {
+    chapter(3);
+    row('typed');
+    row('heard');
+    tell(act.ask, 'ask');
+    $('tell').prepend(Object.assign(document.createElement('small'), { textContent: 'Our request to Sarvam' }));
+  }
   await live(cue('bow', act.who));
-  await live(wait(act.ask ? 3200 : 1800));
+  await live(wait(act.ask ? 2600 : 1800));
+}
+
+// ---------- the title and the last page ----------
+// Behind the title, one puppet holds the three facts of the show, and now and then one snaps and is tied again.
+let idling = 0;
+async function idle(labels, snaps) {
+  const mine = ++idling, on = () => mine === idling;
+  stage.focus(null);
+  stage.title?.(true);
+  cue('clearStrings');
+  if (snaps || innerWidth > innerHeight) stage.strings('papa', labels.map((label, key) => ({ key, label })));
+  for (let i = 0; snaps; i++) {
+    await wait(i ? 3600 : 2600);
+    if (!on()) return;
+    await cue('snap', i % labels.length);
+    await wait(2200);
+    if (!on()) return;
+    await cue('tie', i % labels.length, labels[i % labels.length]);
+  }
 }
 
 let again = false;
@@ -246,19 +296,27 @@ $('skip').onclick = stopShow;
 $('replay').onclick = () => { again = true; stopShow(); };
 
 async function start() {
+  idling++;
+  stage.title?.(false);
   step('play');
   $('replay').focus({ focusVisible: false });
   for (let i = 0; i < acts.length; i += again ? 0 : 1) {
     again = false;
     warm(acts[i + 1]);
-    $('skip').textContent = i < acts.length - 1 ? 'Next' : 'Skip';
-    await show(live => perform(acts[i], live));
+    $('skip').textContent = i < acts.length - 1 ? 'Next bug' : 'Finish';
+    await show(live => perform(acts[i], live, i + 1));
   }
   tied = null;
   stage.quiet();
   cue('clearStrings');
-  $('asks').replaceChildren(...acts.filter(act => act.ask).map(act => Object.assign(document.createElement('li'), { textContent: act.ask })));
+  $('asks').replaceChildren(...acts.filter(act => act.ask).map(act => {
+    const li = document.createElement('li'), mark = document.createElement('mark');
+    mark.textContent = shrinking(act)?.texts.at(-1) ?? act.typed;
+    li.append(mark, act.ask);
+    return li;
+  }));
   step('end');
+  idle(acts.map(act => newLabel(act.facts.find(fact => fact.key === act.wrong.lost[0]).label, act.typed, act.mended)), false);
   $('again').focus({ focusVisible: false });
 }
 
@@ -280,3 +338,10 @@ $('play').onclick = async () => {
   start();
 };
 $('again').onclick = start;
+
+// For whoever goes looking: type the word "sarvam" and the whole company takes a bow.
+let keys = '';
+addEventListener('keydown', event => {
+  keys = (keys + event.key).slice(-6).toLowerCase();
+  if (keys === 'sarvam' && stage && document.body.dataset.step !== 'play') for (const who of ['mummy', 'papa', 'dadi']) cue('bow', who);
+});

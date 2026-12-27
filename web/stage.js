@@ -32,7 +32,8 @@ const HEAPS = {
   dadi: { wait: 0.17, jaw: 1, x: 0.0, y: -0.74, z: 0.3, tx: 0.2, tz: 1.35, hx: -0.25, hz: 0.2, ax: 0.5, ay: 0.7, az: 0.3, bx: 0.5, by: 0.6, bz: 0.3, lid: 0.9, brow: 0.05, slant: -0.3, curve: 0.5, cap: -0.12, capTilt: 0.5, cross: 1 },
 }
 
-export async function createStage(host, { calm = false } = {}) {
+/** under() is how many pixels at the bottom of the canvas lie behind the captions: the set runs on down there, the action stays above. */
+export async function createStage(host, { calm = false, under = () => 0 } = {}) {
   let canvas = host, made = false
   if (!(host instanceof HTMLCanvasElement)) { canvas = document.createElement('canvas'); canvas.style.cssText = 'display:block;width:100%;height:100%'; host.append(canvas); made = true }
   canvas.setAttribute('aria-hidden', 'true') // the captions tell the story
@@ -66,7 +67,7 @@ export async function createStage(host, { calm = false } = {}) {
   const cam = { x: new Spring(0, 0.85, 0.85), y: new Spring(1.95, 0.85, 0.85), w: new Spring(6.6, 0.85, 0.9), h: new Spring(5, 0.85, 0.9), yaw: new Spring(0, 0.6, 0.8), focus: new Spring(0, 1.4, 1) }
   const clapY = new Spring(1.4, 4.2, 0.62), clapArm = new Spring(0.62, 9, 0.35), grey = new Spring(0, 1.5, 1)
   let focused = null, watching = null, speaker = null, down = false, loud = 0, bump = 0, time = 0, noting = null, handGo = 0
-  let raf = 0, last = 0, spare = 0, dead = false, wide = true, scale = 1, slow = [], late = 0, fine = 0, raises = 0, lost = false, wideness = 0, tall = 0, aside = 0
+  let raf = 0, last = 0, spare = 0, dead = false, wide = true, scale = 1, slow = [], late = 0, fine = 0, raises = 0, lost = false, titled = false, wideness = 0, tall = 0, aside = 0
 
   // ---------- small timeline ----------
   let queue = []
@@ -102,11 +103,14 @@ export async function createStage(host, { calm = false } = {}) {
   /** Where the word cards hang: beside the puppet, or above it on a phone. In pixels from the middle of the picture. */
   function wordBox() {
     if (!wide) return { x: 0, y: tall * 0.33, w: wideness * 0.94, h: tall * 0.26, most: 76 }
-    const left = tall * 0.36 - aside, w = Math.min(660, wideness * 0.48 - left)
-    return { x: left + w / 2, y: tall * -0.03, w, h: tall * 0.6, most: 100 }
+    // Clear of everyone's face if there is room for that, else just clear of the speaker.
+    const p = facts.p, per = tall / Math.max(cam.h.to, cam.w.to / camera.aspect), last = p ? (cast.dadi.home - p.home) * per : 0, right = wideness * 0.48
+    const left = Math.max(tall * 0.36 - aside, Math.min(last - aside + tall * 0.2, right - 340)), w = Math.min(660, right - left)
+    return { x: left + w / 2, y: tall * -0.03, w, h: tall * 0.6, most: 92 }
   }
   function aimCamera(who, close = false, near = false) {
     const p = cast[who], narrow = camera.aspect < 0.8
+    if (!p && titled) { cam.x.to = narrow ? 0 : -1.42; cam.y.to = narrow ? 3.45 : 2.02; cam.w.to = narrow ? 3.7 : 5.6; cam.h.to = 4.5; cam.yaw.to = narrow ? 0 : 0.1; cam.focus.to = 0; return }
     if (!p) { cam.x.to = 0; cam.y.to = narrow ? 1.7 : 1.83; cam.w.to = narrow ? 3.8 : 6; cam.h.to = 4.7; cam.yaw.to = 0; cam.focus.to = 0; return }
     const k = p.root.scale.x
     if (facts.p === p && !close && !near && tall) {
@@ -121,6 +125,8 @@ export async function createStage(host, { calm = false } = {}) {
   }
 
   const api = {
+    /** The shot behind the title and the last page: everyone in the picture, with room for words on the left (or above, on a phone). */
+    title(on) { titled = !!on; if (!watching) aimCamera(focused) },
     focus(who = null) { focused = known(who) ? who : null; if (!watching) aimCamera(focused) },
     speak(who, mood = 'plain') {
       if (!known(who)) return
@@ -245,6 +251,8 @@ export async function createStage(host, { calm = false } = {}) {
       const start = 1.15, each = 0.8, steps = texts.slice(1).map((_, i) => [start + i * each, () => words.next(i + 1)]), end = start + steps.length * each
       return play('shrink', [...steps, [end, () => words.blame()]], end + 0.7)
     },
+    /** What is left hanging turns into the words that work. */
+    spell(text) { if (!dead) words.spell(text) },
     fall(who) {
       const p = cast[who]
       if (dead || !known(who) || down || p.flat) return Promise.resolve()
@@ -262,7 +270,7 @@ export async function createStage(host, { calm = false } = {}) {
       if (noting) endNote()
       if (down) standUp(); else if (p.flat) raise(p)
       if (speaker === who) { speaker = null; loud = 0 }
-      p.pose({ tx: 0.75, hx: 0.3, ax: 0.1, ay: 0.24, az: 0.3, bx: 0.5, by: 0.16, bz: 0.1, y: -0.04, lid: 0.35, curve: 1 }); p.gaze(0, -0.4); p.bowing = true
+      p.pose({ tx: 0.42, hx: 0.12, ax: 0.1, ay: 0.24, az: 0.3, bx: 0.5, by: 0.16, bz: 0.1, y: -0.04, lid: 0.35, curve: 1 }); p.gaze(0, -0.4); p.bowing = true
       // Something else may have taken the puppet over by then.
       return play('bow:' + who, [[1.1, () => { if (p.bowing) rest(p) }]], 1.75)
     },
@@ -274,15 +282,15 @@ export async function createStage(host, { calm = false } = {}) {
       facts.clear(); words.clear(); if (!watching) aimCamera(focused)
     },
     resize() {
-      const w = canvas.clientWidth || canvas.width, h = canvas.clientHeight || canvas.height
-      if (!w || !h) return
+      const w = canvas.clientWidth || canvas.width, full = canvas.clientHeight || canvas.height, h = full - Math.min(under(), full * 0.6)
+      if (!w || !full) return
       wideness = w; tall = h; facts.px = clamp(Math.min(w, h) * 0.1, 38, 54)
-      camera.aspect = w / h; camera.updateProjectionMatrix()
-      wide = camera.aspect >= 0.8
+      camera.setViewOffset(w, h, 0, 0, w, full) // also sets the aspect
+      wide = camera.aspect >= 1
       NAMES.forEach((n, i) => { cast[n].home = (i - 1) * (wide ? 1.5 : 1.16) })
-      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.25e6 / (w * h))) * scale
-      renderer.setPixelRatio(1); renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false)
-      post.size(Math.round(w * ratio), Math.round(h * ratio))
+      const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.25e6 / (w * full))) * scale
+      renderer.setPixelRatio(1); renderer.setSize(Math.round(w * ratio), Math.round(full * ratio), false)
+      post.size(Math.round(w * ratio), Math.round(full * ratio), full / h)
       aimCamera(watching ?? focused, !!watching)
       for (const k in cam) if (!last) cam[k].snap(cam[k].to)
     },

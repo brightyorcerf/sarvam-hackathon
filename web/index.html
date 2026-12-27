@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kathputli: a debugger for AI voices</title>
-<meta name="description" content="The voice is a puppet. Your meaning is its strings. Watch a string snap when an AI voice changes what you meant, and see it tied again.">
-<meta name="theme-color" content="#4d0820">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23c8811a' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23d61f2c'/><path d='M12 21h8' stroke='%23fff3d3' stroke-width='3'/></svg>">
+<title>Kathputli: where an AI voice loses your meaning</title>
+<meta name="description" content="A bug report on Sarvam's latest TTS model, played by puppets. Each string is a fact. Watch it snap when the voice loses it, and see what to fix.">
+<meta name="theme-color" content="#12132a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23bfcbfb' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23ff7a18'/><path d='M12 21h8' stroke='%23fff4e2' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Tiro+Devanagari+Hindi&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/" } }</script>
 <script type="module" src="main.js"></script>
@@ -17,47 +17,53 @@
 <body data-step="open">
 
 <section id="show" inert aria-label="The stage">
-  <div id="stage"><canvas id="picture" aria-hidden="true"></canvas></div>
-  <div id="curtain" aria-hidden="true"><i></i><i></i></div>
+  <canvas id="picture" aria-hidden="true"></canvas>
+  <div id="stage"></div>
   <p id="lost" role="status" hidden>This clip did not load, so it has no sound.</p>
 </section>
+<div id="curtain" aria-hidden="true"><i></i><i></i></div>
 
 <section id="front" inert aria-label="Captions and controls">
+  <div id="where">
+    <span id="count"></span>
+    <ol id="rail"><li>The text</li><li>The slip</li><li>The cause</li><li>The fix</li></ol>
+    <div id="controls">
+      <button id="tap" type="button" hidden>Tap for sound</button>
+      <button id="replay" type="button">Replay</button>
+      <button id="skip" type="button">Next bug</button>
+    </div>
+  </div>
   <p id="tell" role="status"></p>
   <div id="lines">
     <p id="typed" hidden><b></b><span></span></p>
     <p id="heard" hidden><b></b><span></span></p>
   </div>
-  <div id="controls">
-    <button id="tap" type="button" hidden>Tap for sound</button>
-    <button id="replay" type="button">Replay</button>
-    <button id="skip" type="button">Skip</button>
-  </div>
 </section>
 
-<main id="poster">
-  <div class="rays" aria-hidden="true"></div>
-  <h1>Kathputli</h1>
-  <p class="line">The voice is a puppet. Your meaning is its strings.</p>
-  <button id="play" class="big" type="button">Play with sound</button>
+<main id="poster" class="card">
+  <h1 aria-label="Kathputli"></h1>
+  <p class="over"><svg class="curl" viewBox="0 0 90 28" aria-hidden="true"><path d="M2 25H66C80 25 88 17 86 9C84 2 74 2 73 9C73 14 79 15 81 11M64 22C58 14 50 10 42 11M52 22C45 16 36 15 27 18M66 19C64 11 59 6 53 4"/></svg>A bug report for Sarvam's latest TTS model</p>
+  <p class="line">An AI voice can sound perfect and still say the wrong thing.</p>
+  <p class="more">Here the voice is a puppet, and every fact in your message is a string. When the voice loses a fact, its string snaps.</p>
+  <div class="actions">
+    <button id="play" class="big" type="button">Watch three bugs</button>
+    <a class="quiet" href="bugs/">See all eight</a>
+  </div>
   <p id="trouble" role="alert"></p>
-  <p class="small">Real clips from Sarvam's latest TTS model. <a href="bugs/">Hear all the bugs</a></p>
-  <div class="faces" aria-hidden="true"></div>
+  <p class="small">About 90 seconds, with sound. Every clip is the model's own output.</p>
   <noscript>This show needs JavaScript.</noscript>
 </main>
 
-<section id="end" aria-label="The end">
-  <div class="rays" aria-hidden="true"></div>
-  <h2>Right voice. Wrong reading.</h2>
-  <p class="line">What we're asking Sarvam to fix</p>
+<section id="end" class="card" aria-label="The end">
+  <p class="over"><svg class="curl" viewBox="0 0 90 28" aria-hidden="true"><path d="M2 25H66C80 25 88 17 86 9C84 2 74 2 73 9C73 14 79 15 81 11M64 22C58 14 50 10 42 11M52 22C45 16 36 15 27 18M66 19C64 11 59 6 53 4"/></svg>Three requests for Sarvam</p>
+  <h2>The voice is ready. The reading isn't yet.</h2>
   <ul id="asks"></ul>
   <ul id="score" hidden></ul>
   <div class="actions">
-    <a class="big" href="bugs/">Hear all the bugs</a>
-    <button id="again" type="button">Watch again</button>
+    <a class="big" href="bugs/">See all eight bugs</a>
+    <button id="again" class="quiet" type="button">Watch again</button>
   </div>
   <p class="small">All voices are AI, made with Sarvam's latest TTS model and recorded in advance.</p>
-  <div class="faces" aria-hidden="true"></div>
 </section>
 </body>
 </html>

@@ -3,7 +3,7 @@
   {
    "id": "dose",
    "who": "mummy",
-   "scene": "A pharmacy app reads out a cough syrup dose.",
+   "scene": "A pharmacy app reads out a dose of cough syrup.",
    "lang": "en-IN",
    "typed": "Take 5-10 ml twice a day.",
    "mended": "Take 5 to 10 ml twice a day.",
@@ -61,7 +61,8 @@
     }
    ],
    "often": "5 of 5",
-   "ask": "Read a dash between two numbers as \"to\"."
+   "ask": "Read a dash between two numbers as “to”.",
+   "slip": "It read “5-10” as “five one zero”."
   },
   {
    "id": "blood",
@@ -115,7 +116,8 @@
     }
    ],
    "often": "10 of 10",
-   "ask": "Read a minus after a blood group as \"negative\"."
+   "ask": "Read a minus after a blood group as “negative”.",
+   "slip": "It dropped the minus."
   },
   {
    "id": "debt",
@@ -136,14 +138,12 @@
     "lost": [
      "balance"
     ],
-    "end": 2.4,
-    "english": "In English: your balance is five hundred rupees."
+    "end": 2.4
    },
    "right": {
     "file": "bugs/audio/debt-good.flac",
     "heard": "आपका बैलेंस माइनस पाँच सौ रुपये है।",
-    "end": 2.32,
-    "english": "In English: your balance is minus five hundred rupees."
+    "end": 2.32
    },
    "steps": [
     {
@@ -162,7 +162,14 @@
     }
    ],
    "often": "10 of 10",
-   "ask": "Read the minus before a currency sign."
+   "ask": "Say the minus in front of a rupee sign.",
+   "slip": "It dropped the minus.",
+   "english": {
+    "typed": "Your balance is -₹500.",
+    "wrong": "Your balance is five hundred rupees.",
+    "mended": "Your balance is minus ₹500.",
+    "right": "Your balance is minus five hundred rupees."
+   }
   }
  ],
  "score": null

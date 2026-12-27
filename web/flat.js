@@ -183,19 +183,6 @@ class Puppet {
   }
 }
 
-// One puppet as a still picture, for the title and end cards.
-export function portrait(who, mood = 'plain', look = 0) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '-150 -500 300 390');
-  svg.setAttribute('preserveAspectRatio', 'xMidYMax');
-  svg.innerHTML = '<g/>';
-  const puppet = new Puppet(who, svg.firstChild);
-  puppet.pose(MOODS[mood], { lookX: look, jaw: mood === 'angry' ? 0.8 : 0 });
-  puppet.now = puppet.goal;
-  puppet.draw();
-  return svg;
-}
-
 // ---------- the set ----------
 const arch = (x, width, top) => {
   const w = width / 2, y = top + w * 0.95;
@@ -208,8 +195,8 @@ const marigolds = Array.from({ length: 19 }, (_, i) => {
 const flame = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-9 0H9V30H-9Z" fill="#fff3d3"/><path d="M0-30C14-12 10-1 0-1S-14-12 0-30Z" fill="#ffd257"/><circle cy="-10" r="46" fill="#ffd257" opacity=".13"/></g>`;
 
 const SET = `
-  <path d="M-1600-1500H1600V0H-1600Z" fill="#0d5555"/>
-  ${Array.from({ length: 24 }, (_, i) => `<path d="M${-1150 + i * 100}-1500V0" stroke="#0a4949" stroke-width="44"/>`).join('')}
+  <path d="M-1600-1500H1600V0H-1600Z" fill="#20277a"/>
+  ${Array.from({ length: 24 }, (_, i) => `<path d="M${-1150 + i * 100}-1500V0" stroke="#1a2066" stroke-width="44"/>`).join('')}
   ${[-1000, -680, -345, 345, 680, 1000].map(x => `<path d="${arch(x, 270, -520)}" fill="#083a3e" stroke="#e9a92f" stroke-width="12"/><path d="${arch(x, 226, -486)}" fill="none" stroke="#e9a92f" stroke-width="3" opacity=".6"/>`).join('')}
   <path d="${arch(0, 360, -432)}" fill="#7a1035" stroke="#e9a92f" stroke-width="16"/><path d="${arch(0, 304, -392)}" fill="none" stroke="#e9a92f" stroke-width="4"/>
   ${[-512, -188, 188, 512].map(x => `<g transform="translate(${x} 0)"><path d="M-17-470H17V0H-17Z" fill="#e9a92f"/><path d="M3-470H17V0H3Z" fill="#b97712"/><path d="M-27-492H27V-466H-27ZM-27-26H27V0H-27Z" fill="#ffd264"/></g>`).join('')}
@@ -229,6 +216,7 @@ const CSS = `.flat{position:absolute;inset:0;overflow:hidden;background:#083a3e}
   .flat .tags{font:700 46px Mukta,sans-serif;text-anchor:middle;transition:opacity .3s}.flat:has(.words span) .tags{opacity:.12}
   .flat .words{position:absolute;inset:14% 6% auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font:700 clamp(30px,5vw,68px)/1.2 Mukta,sans-serif}
   .flat .words span{padding:2px 16px;background:#fff0c9;color:#35101b;border-radius:4px;box-shadow:0 6px 16px #0008;transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .7s}
+  .flat .words .good{background:#0b7d50;color:#fff}
   .flat .words .gone{transform:translateY(60vh) rotate(24deg);opacity:0}`;
 
 export async function createStage(root, { calm = false } = {}) {
@@ -247,7 +235,7 @@ export async function createStage(root, { calm = false } = {}) {
   const shadows = CAST.map(() => add('.shadows', 'ellipse'));
   const spring = (pull, drag, now) => ({ now, goal: now, speed: 0, pull, drag });
   const move = { x: spring(130, 20, 0), y: spring(130, 20, 0), zoom: spring(130, 19, 1), grandpa: spring(300, 30, 0) };
-  let width = 1, height = 1, talking = null, mood = 'plain', target = null, tied = null, fallen = null, loud = 0, frame, last = 0;
+  let titled = false, width = 1, height = 1, talking = null, mood = 'plain', target = null, tied = null, fallen = null, loud = 0, frame, last = 0;
 
   const look = (from, to) => Math.sign(cast[to].x - cast[from].x);
   function arrange() {
@@ -265,15 +253,14 @@ export async function createStage(root, { calm = false } = {}) {
   function frameUp() {
     const wide = Math.min(width / (height > width ? 655 : 900), height / 735);
     // A tied puppet needs room for its labels.
-    move.zoom.goal = target ? (target === tied ? Math.min(width / 780, height / (cast[tied].ties.length > 2 ? 760 : 690)) : Math.min(width / 330, height / 440)) : wide;
-    move.x.goal = target ? cast[target].x : 0;
+    move.zoom.goal = target ? (target === tied ? Math.min(width / 780, height / (cast[tied].ties.length > 2 ? 760 : 690)) : Math.min(width / 330, height / 440)) : titled && width > height ? wide * 0.8 : wide;
+    move.x.goal = target ? cast[target].x : titled && width > height ? -width * 0.21 / (wide * 0.8) : 0; // the title needs the left side
     move.y.goal = target ? (target === tied ? (cast[tied].ties.length > 2 ? -350 : -315) : -245) : 66 - height / 2 / wide;
     if (calm || !last) for (const s of [move.x, move.y, move.zoom]) s.now = s.goal;
   }
 
   function draw(ms) {
     frame = requestAnimationFrame(draw);
-    if (root.closest('[inert]')) return; // hidden behind the title or end card
     const time = ms / 1000;
     let left = Math.min(0.05, time - last);
     last = time;
@@ -312,6 +299,7 @@ export async function createStage(root, { calm = false } = {}) {
   }
 
   const stage = {
+    title(on) { titled = on; frameUp(); },
     focus(who) { target = cast[who] ? who : null; arrange(); frameUp(); },
     speak(who, feeling) { if (!cast[who]) return; talking = who; mood = feeling; fallen = null; arrange(); },
     level(v) { loud = v; },
@@ -372,6 +360,7 @@ export async function createStage(root, { calm = false } = {}) {
       arrange();
       await wait(900);
     },
+    spell(text) { if (words.children.length) words.replaceChildren(Object.assign(document.createElement('span'), { textContent: text, className: 'good' })); },
     async bow(who) {
       if (!cast[who]) return;
       fallen = null;
