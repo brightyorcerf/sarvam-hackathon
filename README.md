@@ -32,7 +32,7 @@ Needs Node 22.9 or newer. There is nothing to install.
 4. Run `npm run words -- out/report.json`. Saaras listens to each clip, and the report shows any skipped, extra or changed words.
 5. Listen to `out/full.wav`. `out/report.json` has the loudness, pitch and pace of each piece, and which ones stand out.
 
-To repeat the benchmark, use `study/run.js` and then `study/analyse.js`. To see a report as a valley, serve the `web` folder (never this folder, it holds your key).
+To repeat the benchmark, use `study/run.js` and then `study/analyse.js`.
 
 Clips are saved in `out/`, so running it again does not pay for them twice.
 
