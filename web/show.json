@@ -172,5 +172,11 @@
    }
   }
  ],
- "score": null
+ "score": {
+  "lines": 59,
+  "wrong": 13,
+  "spelled": 13,
+  "mended": 8,
+  "broken": 0
+ }
 }

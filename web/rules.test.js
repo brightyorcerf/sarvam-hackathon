@@ -53,5 +53,5 @@ test('the score card never appears without every real number', () => {
   for (const score of [null, undefined, {}, { lines: 60, wrong: 20, mended: 15 }, { lines: 0, wrong: 0, mended: 0, broken: 0 }, { lines: 60, wrong: null, mended: 0, broken: 0 }]) {
     assert.equal(scoreCard(score), null);
   }
-  assert.deepEqual(scoreCard({ lines: 60, wrong: 0, mended: 0, broken: 0 }).map(([n]) => n), ['0 of 60', '0', '0']);
+  assert.deepEqual(scoreCard({ lines: 60, wrong: 0, spelled: 0, mended: 0, broken: 0 }).map(([n]) => n), ['0 of 60', '0 of 0', '0 of 0']);
 });

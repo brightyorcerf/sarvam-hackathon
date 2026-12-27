@@ -1,0 +1,66 @@
+[
+ {
+  "line": "minus-07",
+  "take": 1,
+  "request_id": "20261227_a7358dbf-395c-4afb-9d4d-8422e39b1ea9",
+  "fact": "change",
+  "first": false,
+  "rechecked": true
+ },
+ {
+  "line": "minus-07",
+  "take": 2,
+  "request_id": "20261227_9fad1102-9226-4932-8f04-ffeba9cb7882",
+  "fact": "change",
+  "first": false,
+  "rechecked": true
+ },
+ {
+  "line": "time-05",
+  "take": 1,
+  "request_id": "20261227_2ced7bcc-60c8-44d8-a172-dc8aadc24ca4",
+  "fact": "visit",
+  "first": true,
+  "rechecked": false
+ },
+ {
+  "line": "time-05",
+  "take": 2,
+  "request_id": "20261227_fcb5dae1-7d1f-4fe2-9512-eaf04a74eb1b",
+  "fact": "visit",
+  "first": true,
+  "rechecked": false
+ },
+ {
+  "line": "time-06",
+  "take": 1,
+  "request_id": "20261227_5b31d8e9-20d3-4212-aca5-be9b478827b7",
+  "fact": "departure",
+  "first": true,
+  "rechecked": false
+ },
+ {
+  "line": "time-06",
+  "take": 2,
+  "request_id": "20261227_b5905986-ff5e-4394-8cc1-b8d04006c922",
+  "fact": "departure",
+  "first": true,
+  "rechecked": false
+ },
+ {
+  "line": "lakh-06",
+  "take": 1,
+  "request_id": "20261227_c38beca3-3ec7-4b84-963a-189139a54743",
+  "fact": "price",
+  "first": false,
+  "rechecked": true
+ },
+ {
+  "line": "lakh-06",
+  "take": 2,
+  "request_id": "20261227_e329f99c-5c2c-4434-8160-778ac3cb0718",
+  "fact": "price",
+  "first": false,
+  "rechecked": true
+ }
+]

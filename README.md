@@ -1,43 +1,68 @@
-# The 40-minute test
+# Kathputli
 
-**Does an AI voice still sound like the same person at the end of an audiobook?**
+**An AI voice can sound perfect and still say the wrong thing.** Kathputli finds the moment it happens, shows it to you, and tells Sarvam what to fix.
 
-A voice model reads a long script in many short pieces, up to 500 characters each. Every piece is a new performance. This project joins them, looks for pieces that don't match the rest, and will re-record only those.
+A *kathputli* is a string puppet. Here the voice is the puppet, and every fact in your message is a string: the dose, the amount, the minus, the time. When the voice loses a fact, its string snaps.
+
+> An app sends: "Take **5-10 ml** twice a day."
+> The voice says: "Take **five one zero ml** twice a day."
 
 Built solo for the Sarvam Year-End Hackathon, Beta Testers track, to test **Sarvam's latest TTS model**.
 
-**Result so far, day 3: in 180 clips, none were broken and none skipped a word.**
+## What we found
 
-We recorded the same lines several times and compared each take only with the other takes of the same line.
+**13 of 59 everyday lines changed meaning, with no warning. All 13 were right when we spelled them out.** So the voice is ready, and the reading isn't yet.
 
-| Set | Clips | Broken | Odd loudness, pitch or pace | Skipped words |
-|---|---|---|---|---|
-| Emotional English story, 12 lines, 6 takes | 72 | 0 | 1 | 0 |
-| The same story, second voice, 3 takes | 36 | 0 | 0 | 0 |
-| Calm English, 6 passages, 6 takes | 36 | 0 | 0 | 0 |
-| Hindi, 6 passages, 6 takes | 36 | 0 | 0 | 0 |
+Read the [one-page report for Sarvam](REPORT.md): what fails, the smallest piece that breaks it, and four things to fix.
 
-- "Broken" means a long silence, clipped sound, a cut-off ending or a wrong length. The limits were [written down before the results](study/PLAN.md).
-- With 72 clips and no failures, the true rate could still be up to about 5 in 100. Takes of one line are related, so it could be a little higher.
-- Words were checked by Saaras. It heard 3 of the 36 calm English clips with one word different, and it differs on many old Hindi spellings. We have not confirmed any of these by ear.
-- No one has judged the acting yet, and these numbers cannot. This covers three voices, not all of them.
+## What's here
+
+| Part | What it does |
+|---|---|
+| **The show** (`web/`) | Three bugs, played by 3D puppets with real clips. Each one goes: the text, the slip, the cause, the fix |
+| **The bug page** (`web/bugs/`) | 8 bugs confirmed by ear, with clips, exact requests and request IDs |
+| **The benchmark** (`bench/`, `bench.js`) | 60 lines, with the rules published before the first recording |
+
+## How it works
+
+1. **Speak.** Sarvam's latest TTS model reads each line as typed, and again spelled out.
+2. **Listen.** Saaras v4 writes down what was said, word for word.
+3. **Check** (`facts.js`). Plain code, with no AI judge, looks for each fact in Hindi or English, in digits or words. "₹1,000" and "एक हज़ार रुपये" are the same fact.
+4. **Shrink** (`shrink.js`, `trigger.js`). Words are removed until only the piece that breaks the voice is left, using as few paid clips as possible.
+5. **Mend** (`mend.js`). A few text rules, made only from bugs we had already confirmed, rewrite the piece. They were frozen before the benchmark ran.
+6. **Hear it yourself.** A person listens, and the person's answer beats the code's.
+
+**How Sarvam's models are used:** the latest TTS model is what we test, and it speaks every clip in the show. The public voice, Bulbul v4 Flash, is recorded for comparison. Saaras v4 does the listening.
+
+**Who checks the checker?** We gave it 34 planted mistakes, clips that say something different from the text. It caught all 34, after one of them exposed a flaw that we fixed. The fixer never saw the benchmark lines, and the benchmark lines were written without seeing the fixer.
 
 ## Run it
 
 Needs Node 22.9 or newer. There is nothing to install.
 
-1. Copy `.env.example` to `.env`. Add your Sarvam API key and the ID of the voice model to test.
-2. Optional: run `npm run prepare -- script.txt --to hi-IN`. Sarvam 105B picks where to split and where emotion tags go, and Sarvam Translate makes the other languages. It never rewrites your words.
-3. Run `npm run longread -- script.txt <speaker> en-IN`. It also takes the `.json` files from step 2.
-4. Run `npm run words -- out/report.json`. Saaras listens to each clip, and the report shows any skipped, extra or changed words.
-5. Listen to `out/full.wav`. `out/report.json` has the loudness, pitch and pace of each piece, and which ones stand out.
+```sh
+npm test                        # no key, no credits
+npx serve web                   # the show. Serve only web/, never the main folder
+```
 
-To repeat the benchmark, use `study/run.js` and then `study/analyse.js`.
+To record your own results, copy `.env.example` to `.env`, and add your Sarvam key and the ID of the model to test.
 
-Clips are saved in `out/`, so running it again does not pay for them twice.
+```sh
+node --env-file=.env bench.js typed              # shows the cost, and spends nothing
+node --env-file=.env bench.js typed --spend 240  # records, at most 240 requests
+node bench.js compare old.json new.json          # fails if a medicine or money line got worse
+```
 
-Run the tests with `npm test`. They need no key and use no credits.
+All the commands are in [bench/FORMAT.md](bench/FORMAT.md). Clips are saved, so nothing is paid for twice.
 
-## Also here
+## What it can't show
 
-`talk.js` is the day 1 voice loop: Saaras (`saaras:v4`) hears you, Sarvam 105B (`sarvam-105b-conversations`) replies and Bulbul (`bulbul:v4-flash`) speaks. It has only been tested with fake replies.
+One person listened, and that person made the project. We chose the lines, so the score describes this set, not all speech. The [report](REPORT.md#what-to-be-careful-about) lists every limit.
+
+## Thanks
+
+[vaani-bench](https://github.com/ATREAY/vaani-bench) and [Anomaly](https://github.com/srishtipandey1/Anomaly) found some of these bugs before us. The report says which.
+
+## Earlier in the week
+
+`longread.js` and `study/` hold our first test: does a voice stay steady through a 40-minute reading? In 180 clips, none were broken and none skipped a word. `talk.js` is the day 1 voice loop. `cut.js`, `episode.js`, `votes.js` and `api/` belong to a puppet comedy we dropped.

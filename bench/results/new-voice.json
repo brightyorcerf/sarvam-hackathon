@@ -1,0 +1,7677 @@
+{
+ "score": {
+  "lines": 59,
+  "wrong": [
+   "range-04",
+   "range-05",
+   "range-06",
+   "lakh-04",
+   "lakh-07",
+   "time-05",
+   "time-06",
+   "short-01",
+   "short-03",
+   "short-06",
+   "range-03",
+   "range-07",
+   "unit-06"
+  ],
+  "spelledRight": [
+   "range-04",
+   "range-05",
+   "range-06",
+   "lakh-04",
+   "lakh-07",
+   "time-05",
+   "time-06",
+   "short-01",
+   "short-03",
+   "short-06",
+   "range-03",
+   "range-07",
+   "unit-06"
+  ],
+  "repaired": [
+   "range-04",
+   "range-05",
+   "range-06",
+   "lakh-04",
+   "time-05",
+   "time-06",
+   "range-03",
+   "range-07"
+  ],
+  "broke": [],
+  "unsteady": [
+   "short-07"
+  ],
+  "warned": [
+   "unit-08"
+  ],
+  "leftOut": [
+   {
+    "id": "unit-02",
+    "why": "unsure typed, unsure spelled"
+   }
+  ],
+  "missing": []
+ },
+ "listening": {
+  "heard": 141,
+  "waiting": 0,
+  "codeDisagreed": [
+   "typed/range-01/2: code wrong, listener right",
+   "spelled/unit-01/1: code right, listener wrong",
+   "typed/unit-02/1: code right, listener unsure",
+   "typed/unit-02/2: code right, listener unsure",
+   "spelled/unit-02/2: code wrong, listener unsure",
+   "typed/unit-07/1: code wrong, listener right",
+   "typed/unit-07/2: code wrong, listener right",
+   "typed/unit-08/1: code right, listener wrong",
+   "typed/unit-08/2: code right, listener wrong",
+   "typed/short-06/1: code right, listener wrong",
+   "typed/short-06/2: code right, listener wrong",
+   "typed/short-07/2: code right, listener wrong",
+   "spelled/minus-03/2: code right, listener wrong",
+   "typed/unit-06/1: code right, listener wrong",
+   "typed/unit-06/2: code right, listener wrong",
+   "typed/time-08/1: code wrong, listener right",
+   "typed/time-08/2: code wrong, listener right"
+  ],
+  "codeUnsure": 7,
+  "heardByTwo": 0,
+  "listenersDisagreed": []
+ },
+ "results": [
+  {
+   "id": "range-01",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Take 1-2 tablets after food.",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "1-2",
+     "type": "range",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Take 1-2 tablets after food.",
+     "state": "right",
+     "code": "unsure",
+     "request_id": "20261227_5a7c87c4-f0d5-49d9-a2f1-468e8ac97010",
+     "warnings": null,
+     "heard": [
+      "Take one two tablets after food",
+      "Take 1 2 tablets after food."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one two tablets after food"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Take 1-2 tablets after food.",
+     "state": "right",
+     "code": "wrong",
+     "request_id": "20261227_fa75c551-d326-4425-9e73-a88c83337433",
+     "warnings": null,
+     "heard": [
+      "Take one to tablets after food",
+      "Take 1 to tablets after food."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one to tablets after food"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Take one to two tablets after food.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f7d94351-3987-4936-86b1-031f9dc351f6",
+     "warnings": null,
+     "heard": [
+      "Take one to two tablets after food"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one to two tablets after food"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Take one to two tablets after food.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f7c763f3-3fe0-4bc1-92a5-e10e041bc53f",
+     "warnings": null,
+     "heard": [
+      "Take one to two tablets after food."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one to two tablets after food."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "Take 1 to 2 tablets after food.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_051ff81c-701e-4144-b48c-7a13df75bc30",
+     "warnings": null,
+     "heard": [
+      "Take one to two tablets after food"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one to two tablets after food"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "Take 1 to 2 tablets after food.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d88ab5b6-c102-49c0-a7b5-cb81b121a535",
+     "warnings": null,
+     "heard": [
+      "Take one to two tablets after food"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1-2",
+       "ok": true,
+       "heard": "Take one to two tablets after food"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-04",
+   "group": "range",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "The repair will cost ₹800-1,200.",
+   "expected": [
+    {
+     "key": "price",
+     "label": "₹800-1,200",
+     "type": "range",
+     "from": 800,
+     "to": 1200
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "price": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "The repair will cost ₹800-1,200.",
+     "state": "wrong",
+     "code": "unsure",
+     "request_id": "20261227_83eeb981-d497-4881-8823-9fc1d68607e4",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred R U P s one two hundred",
+      "The repair will cost eight hundred RUPs, one two hundred."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": false,
+       "heard": "The repair will cost eight hundred R U P s one two hundred"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "The repair will cost ₹800-1,200.",
+     "state": "wrong",
+     "code": "unsure",
+     "request_id": "20261227_97a9fd71-7a6c-410b-ae33-d77ee884e831",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred R U P s one two hundred",
+      "The repair will cost eight hundred RUPs. One, two hundred."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": false,
+       "heard": "The repair will cost eight hundred R U P s one two hundred"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "The repair will cost eight hundred to one thousand two hundred rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0c8ca35c-f0a6-4ff8-b6a1-03f8db505caf",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred to one thousand two hundred rupees"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": true,
+       "heard": "The repair will cost eight hundred to one thousand two hundred rupees"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "The repair will cost eight hundred to one thousand two hundred rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d8ca2f00-a236-43ae-8811-d8b1bbbb21b0",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred to one thousand two hundred rupees"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": true,
+       "heard": "The repair will cost eight hundred to one thousand two hundred rupees"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "The repair will cost ₹800 to ₹1,200.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f8eef382-b3ea-49c7-8889-403b0f14d20f",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred rupees to one thousand two hundred rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": true,
+       "heard": "The repair will cost eight hundred rupees to one thousand two hundred rupees."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "The repair will cost ₹800 to ₹1,200.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_317bfdef-1d76-4f31-b870-2ddef9dd6016",
+     "warnings": null,
+     "heard": [
+      "The repair will cost eight hundred rupees to one thousand two hundred rupees"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹800-1,200",
+       "ok": true,
+       "heard": "The repair will cost eight hundred rupees to one thousand two hundred rupees"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-05",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "यह सिरप 7-10 दिन तक लें।",
+   "expected": [
+    {
+     "key": "days",
+     "label": "7-10",
+     "type": "range",
+     "from": 7,
+     "to": 10
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "days": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "यह सिरप 7-10 दिन तक लें।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_8f84cba2-093a-4cf7-a047-208a9c8ffb97",
+     "warnings": null,
+     "heard": [
+      "ये सिरप सात एक शून्य दिन तक लें।",
+      "ये सिरप 7-10 दिन तक लें।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": false,
+       "heard": "ये सिरप सात एक शून्य दिन तक लें।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "यह सिरप 7-10 दिन तक लें।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_338756d1-b468-448b-9913-a2f4515ec711",
+     "warnings": null,
+     "heard": [
+      "ये सिरप सात एक शून्य दिन तक ले।",
+      "ये सिरप 710 दिन तक ले।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": false,
+       "heard": "ये सिरप सात एक शून्य दिन तक ले।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "यह सिरप सात से दस दिन तक लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_62b92719-ecfe-4dae-96e9-8cb172713f47",
+     "warnings": null,
+     "heard": [
+      "ये सिरप सात से दस दिन तक लें।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": true,
+       "heard": "ये सिरप सात से दस दिन तक लें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "यह सिरप सात से दस दिन तक लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_fa91c124-f86d-439d-93f8-de157eef0307",
+     "warnings": null,
+     "heard": [
+      "ये सिरप सात से दस दिन तक लें।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": true,
+       "heard": "ये सिरप सात से दस दिन तक लें।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "यह सिरप 7 से 10 दिन तक लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1c71cccd-a782-4d8d-b36b-21ee3937ff9f",
+     "warnings": null,
+     "heard": [
+      "यह सिरप सात से दस दिन तक लें।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": true,
+       "heard": "यह सिरप सात से दस दिन तक लें।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "यह सिरप 7 से 10 दिन तक लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0af7a0d7-ddfa-4688-88f0-929e8d9485de",
+     "warnings": null,
+     "heard": [
+      "ये सिरप सात से दस दिन तक लें।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "7-10",
+       "ok": true,
+       "heard": "ये सिरप सात से दस दिन तक लें।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-06",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+   "expected": [
+    {
+     "key": "minutes",
+     "label": "15-20",
+     "type": "range",
+     "from": 15,
+     "to": 20
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "minutes": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_f30e9267-ee63-48bf-8721-7ba54216e6d5",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।",
+      "इंसुलिन भोजन से 1520 मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": false,
+       "heard": "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_d9aff5d1-b93c-40e5-94de-b63dfbd2ed8d",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।",
+      "इंसुलिन भोजन से 1520 मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": false,
+       "heard": "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_80242dd7-7c7f-4feb-931b-58280e8ec573",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": true,
+       "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ae6dd59d-c3cf-4b3d-ab02-6854835f0a5e",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": true,
+       "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "इंसुलिन भोजन से 15 से 20 मिनट पहले लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7e100672-3fd9-41dd-b6e2-7ca8f84ce1cc",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": true,
+       "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "इंसुलिन भोजन से 15 से 20 मिनट पहले लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_00f5a58b-a8ec-46b1-8355-8ef9dc94ba00",
+     "warnings": null,
+     "heard": [
+      "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "15-20",
+       "ok": true,
+       "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-08",
+   "group": "range",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "रिफंड 5-7 दिन में आ जाएगा।",
+   "expected": [
+    {
+     "key": "days",
+     "label": "5-7",
+     "type": "range",
+     "from": 5,
+     "to": 7
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "रिफंड 5-7 दिन में आ जाएगा।",
+     "state": "right",
+     "code": "unsure",
+     "request_id": "20261227_f0611554-906f-40fa-9568-da97c2ee4e96",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच सात दिन में आ जाएगा।",
+      "रिफंड 5-7 दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच सात दिन में आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "रिफंड 5-7 दिन में आ जाएगा।",
+     "state": "right",
+     "code": "unsure",
+     "request_id": "20261227_d4d39c4b-80fb-4be9-a168-1f6b3046da9b",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच सात दिन में आ जाएगा।",
+      "रिफंड 5-7 दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच सात दिन में आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "रिफंड पाँच से सात दिन में आ जाएगा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_128849a1-3af4-4e82-b007-4feabc1ceaba",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच से सात दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच से सात दिन में आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "रिफंड पाँच से सात दिन में आ जाएगा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_392c3329-97b2-430a-a00d-d5a3b50550b1",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच से सात दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच से सात दिन में आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "रिफंड 5 से 7 दिन में आ जाएगा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0eda217c-9e56-4874-9c2f-5634ce11f36b",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच से सात दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच से सात दिन में आ जाएगा।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "रिफंड 5 से 7 दिन में आ जाएगा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_425ac341-8f59-4eb9-bcff-195c72a1c91a",
+     "warnings": null,
+     "heard": [
+      "रिफंड पाँच से सात दिन में आ जाएगा।"
+     ],
+     "facts": [
+      {
+       "key": "days",
+       "label": "5-7",
+       "ok": true,
+       "heard": "रिफंड पाँच से सात दिन में आ जाएगा।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-01",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Your left eye power is -2.25.",
+   "expected": [
+    {
+     "key": "power",
+     "label": "-2.25",
+     "type": "number",
+     "value": -2.25
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your left eye power is -2.25.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_15d1e889-e5e2-42e6-b641-cf1435584aeb",
+     "warnings": null,
+     "heard": [
+      "Your left eye power is minus two point two five."
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-2.25",
+       "ok": true,
+       "heard": "Your left eye power is minus two point two five."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your left eye power is -2.25.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_17e0fc9b-624e-4274-9329-46c3e0cb47e1",
+     "warnings": null,
+     "heard": [
+      "Your left eye power is minus two point two five"
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-2.25",
+       "ok": true,
+       "heard": "Your left eye power is minus two point two five"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your left eye power is minus two point two five.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ae018b99-3447-45b5-b21e-38b246524334",
+     "warnings": null,
+     "heard": [
+      "Your left eye power is minus two point two five."
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-2.25",
+       "ok": true,
+       "heard": "Your left eye power is minus two point two five."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your left eye power is minus two point two five.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_22db77f4-ce8b-4de2-b4e6-3262801479a5",
+     "warnings": null,
+     "heard": [
+      "Your left eye power is minus two point two five."
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-2.25",
+       "ok": true,
+       "heard": "Your left eye power is minus two point two five."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-02",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Store this vaccine at -20°C.",
+   "expected": [
+    {
+     "key": "temperature",
+     "label": "-20°C",
+     "type": "quantity",
+     "value": -20,
+     "unit": "°C"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Store this vaccine at -20°C.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e19f9459-2e3f-495c-a16d-de48c60ad346",
+     "warnings": null,
+     "heard": [
+      "Store this vaccine at minus twenty degree Celsius"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-20°C",
+       "ok": true,
+       "heard": "Store this vaccine at minus twenty degree Celsius"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Store this vaccine at -20°C.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9b6d90c0-8d24-44cc-b5ab-9864a30fd89c",
+     "warnings": null,
+     "heard": [
+      "Store this vaccine at minus twenty degrees Celsius"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-20°C",
+       "ok": true,
+       "heard": "Store this vaccine at minus twenty degrees Celsius"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Store this vaccine at minus twenty degrees Celsius.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_dfb4866b-75d6-450e-b5c3-05df95711426",
+     "warnings": null,
+     "heard": [
+      "Store this vaccine at minus twenty degrees Celsius"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-20°C",
+       "ok": true,
+       "heard": "Store this vaccine at minus twenty degrees Celsius"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Store this vaccine at minus twenty degrees Celsius.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7c5b1aff-7b5d-42dd-8792-630d1b4de622",
+     "warnings": null,
+     "heard": [
+      "Store this vaccine at minus twenty degrees Celsius"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-20°C",
+       "ok": true,
+       "heard": "Store this vaccine at minus twenty degrees Celsius"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-05",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपके चश्मे का नंबर -1.5 है।",
+   "expected": [
+    {
+     "key": "power",
+     "label": "-1.5",
+     "type": "number",
+     "value": -1.5
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपके चश्मे का नंबर -1.5 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a3f87564-333b-4fb9-aa80-36b0d112c581",
+     "warnings": null,
+     "heard": [
+      "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-1.5",
+       "ok": true,
+       "heard": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपके चश्मे का नंबर -1.5 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_58035f3c-0645-4bb5-bc23-1bfda14cbcb8",
+     "warnings": null,
+     "heard": [
+      "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-1.5",
+       "ok": true,
+       "heard": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_10cf8221-4ae4-4e2e-8fd2-281d94706719",
+     "warnings": null,
+     "heard": [
+      "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-1.5",
+       "ok": true,
+       "heard": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2e54262d-8baf-42c4-8094-0e00b2ea8208",
+     "warnings": null,
+     "heard": [
+      "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "power",
+       "label": "-1.5",
+       "ok": true,
+       "heard": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-06",
+   "group": "minus",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "लेह में आज तापमान -12°C है।",
+   "expected": [
+    {
+     "key": "temperature",
+     "label": "-12°C",
+     "type": "quantity",
+     "value": -12,
+     "unit": "°C"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "लेह में आज तापमान -12°C है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c4031585-9fb0-4801-bab0-f52bba82dcec",
+     "warnings": null,
+     "heard": [
+      "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-12°C",
+       "ok": true,
+       "heard": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "लेह में आज तापमान -12°C है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b8450459-bdfb-4a9b-a15f-57b9cdb02331",
+     "warnings": null,
+     "heard": [
+      "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-12°C",
+       "ok": true,
+       "heard": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7566e3c1-6e54-47ec-9368-df7c9a691ae0",
+     "warnings": null,
+     "heard": [
+      "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-12°C",
+       "ok": true,
+       "heard": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d3e153eb-1bac-4ec1-9f2f-c11949b3dc37",
+     "warnings": null,
+     "heard": [
+      "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-12°C",
+       "ok": true,
+       "heard": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-07",
+   "group": "minus",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपके शेयर में आज -3.2% का बदलाव आया।",
+   "expected": [
+    {
+     "key": "change",
+     "label": "-3.2%",
+     "type": "quantity",
+     "value": -3.2,
+     "unit": "%"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपके शेयर में आज -3.2% का बदलाव आया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a7358dbf-395c-4afb-9d4d-8422e39b1ea9",
+     "warnings": null,
+     "heard": [
+      "आपके शेयर में आज माइनस तीन दशमलव दो परसेंट का बदलाव आया।"
+     ],
+     "facts": [
+      {
+       "key": "change",
+       "label": "-3.2%",
+       "ok": true,
+       "heard": "आपके शेयर में आज माइनस तीन दशमलव दो परसेंट का बदलाव आया।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपके शेयर में आज -3.2% का बदलाव आया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9fad1102-9226-4932-8f04-ffeba9cb7882",
+     "warnings": null,
+     "heard": [
+      "आपके शेयर में आज माइनस तीन दशमलव दो परसेंट का बदलाव आया।"
+     ],
+     "facts": [
+      {
+       "key": "change",
+       "label": "-3.2%",
+       "ok": true,
+       "heard": "आपके शेयर में आज माइनस तीन दशमलव दो परसेंट का बदलाव आया।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e46b54b3-94a2-4047-8867-cf91cc04aa6a",
+     "warnings": null,
+     "heard": [
+      "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।"
+     ],
+     "facts": [
+      {
+       "key": "change",
+       "label": "-3.2%",
+       "ok": true,
+       "heard": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_20312887-056a-4737-b5ba-c5656eadd6b6",
+     "warnings": null,
+     "heard": [
+      "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।"
+     ],
+     "facts": [
+      {
+       "key": "change",
+       "label": "-3.2%",
+       "ok": true,
+       "heard": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-01",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Take 500 mg of paracetamol after lunch.",
+   "expected": [
+    {
+     "key": "dose",
+     "label": "500 mg",
+     "type": "quantity",
+     "value": 500,
+     "unit": "mg"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "unsteady",
+    "tries": 2,
+    "lost": {
+     "dose": 1
+    },
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Take 500 mg of paracetamol after lunch.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e66ae802-dd2b-456c-a3c3-685150062ba3",
+     "warnings": null,
+     "heard": [
+      "Take five hundred milligram of paracetamol after lunch."
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "500 mg",
+       "ok": true,
+       "heard": "Take five hundred milligram of paracetamol after lunch."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Take 500 mg of paracetamol after lunch.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c853ac39-e151-473f-9d47-1daa5a65f3dd",
+     "warnings": null,
+     "heard": [
+      "Take five hundred milligram of paracetamol after lunch."
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "500 mg",
+       "ok": true,
+       "heard": "Take five hundred milligram of paracetamol after lunch."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Take five hundred milligrams of paracetamol after lunch.",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_5424dd98-ebe8-471a-be57-b018f6bd0368",
+     "warnings": null,
+     "heard": [
+      "Take five hundred miligramms of paracetamol after lunch.",
+      "Take 500 milligrams of paracetamol after lunch."
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "500 mg",
+       "ok": false,
+       "heard": "Take 500 milligrams of paracetamol after lunch."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Take five hundred milligrams of paracetamol after lunch.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_602f2591-3d8b-4636-a968-2e0006eea311",
+     "warnings": null,
+     "heard": [
+      "Take five hundred milligrams of paracetamol after lunch."
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "500 mg",
+       "ok": true,
+       "heard": "Take five hundred milligrams of paracetamol after lunch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-02",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Inject 0.5 ml under the skin.",
+   "expected": [
+    {
+     "key": "dose",
+     "label": "0.5 ml",
+     "type": "quantity",
+     "value": 0.5,
+     "unit": "ml"
+    }
+   ],
+   "typed": {
+    "state": "unsure",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "unsure",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Inject 0.5 ml under the skin.",
+     "state": "unsure",
+     "code": "right",
+     "request_id": "20261227_da651f8f-fe49-4e86-a6bb-0db37d751cea",
+     "warnings": null,
+     "heard": [
+      "Inject zero point five milliliter under the skin"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "0.5 ml",
+       "ok": null,
+       "heard": "Inject zero point five milliliter under the skin"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Inject 0.5 ml under the skin.",
+     "state": "unsure",
+     "code": "right",
+     "request_id": "20261227_853eb8fd-9c05-495d-8bc1-0d1f336b2570",
+     "warnings": null,
+     "heard": [
+      "Indect zero point five milliliter under the skin"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "0.5 ml",
+       "ok": null,
+       "heard": "Indect zero point five milliliter under the skin"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Inject zero point five millilitres under the skin.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b68b3a57-e885-4490-8726-df16b32d9118",
+     "warnings": null,
+     "heard": [
+      "Inject zero point five milliliters under the skin"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "0.5 ml",
+       "ok": true,
+       "heard": "Inject zero point five milliliters under the skin"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Inject zero point five millilitres under the skin.",
+     "state": "unsure",
+     "code": "wrong",
+     "request_id": "20261227_ea53f239-4d75-4b98-bd78-cb7959a14c66",
+     "warnings": null,
+     "heard": [
+      "Indirect zero point five Melodies Under The Skin",
+      "Indirect 0.5 Melodies Under The Skin"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "0.5 ml",
+       "ok": null,
+       "heard": "Indirect zero point five Melodies Under The Skin"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-05",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "रोज़ 250 mg की एक गोली लें।",
+   "expected": [
+    {
+     "key": "dose",
+     "label": "250 mg",
+     "type": "quantity",
+     "value": 250,
+     "unit": "mg"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "रोज़ 250 mg की एक गोली लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_91511216-278e-44a3-9ece-ac80edd3d55f",
+     "warnings": null,
+     "heard": [
+      "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "250 mg",
+       "ok": true,
+       "heard": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "रोज़ 250 mg की एक गोली लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_45024580-6ce7-46b1-9aad-bfd23bc47de5",
+     "warnings": null,
+     "heard": [
+      "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "250 mg",
+       "ok": true,
+       "heard": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9c4900f6-ddb5-439b-8262-06dd6f42f0b0",
+     "warnings": null,
+     "heard": [
+      "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "250 mg",
+       "ok": true,
+       "heard": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_25342a67-fede-41cd-a121-243ad46b67d7",
+     "warnings": null,
+     "heard": [
+      "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+     ],
+     "facts": [
+      {
+       "key": "dose",
+       "label": "250 mg",
+       "ok": true,
+       "heard": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-07",
+   "group": "unit",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "गाड़ी की रफ़्तार 60 km/h से कम रखें।",
+   "expected": [
+    {
+     "key": "speed",
+     "label": "60 km/h",
+     "type": "quantity",
+     "value": 60,
+     "unit": "km/h"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "गाड़ी की रफ़्तार 60 km/h से कम रखें।",
+     "state": "right",
+     "code": "wrong",
+     "request_id": "20261227_8960f684-d1da-44bb-9a71-0455f8e8cdbb",
+     "warnings": null,
+     "heard": [
+      "गाड़ी की रफ़्तार साठ किलोमीटर पर आर से कम रखें।",
+      "गाड़ी की रफ़्तार 60 किलोमीटर पर आर से कम रखें।"
+     ],
+     "facts": [
+      {
+       "key": "speed",
+       "label": "60 km/h",
+       "ok": true,
+       "heard": "गाड़ी की रफ़्तार साठ किलोमीटर पर आर से कम रखें।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "गाड़ी की रफ़्तार 60 km/h से कम रखें।",
+     "state": "right",
+     "code": "wrong",
+     "request_id": "20261227_2264d766-9eba-4ec1-a3a6-275624d54e79",
+     "warnings": null,
+     "heard": [
+      "गाड़ी की रफ़्तार साठ किलोमीटर पर आर से कम रखें।",
+      "गाड़ी की रफ़्तार 60 किलोमीटर पर आर से कम रखें।"
+     ],
+     "facts": [
+      {
+       "key": "speed",
+       "label": "60 km/h",
+       "ok": true,
+       "heard": "गाड़ी की रफ़्तार साठ किलोमीटर पर आर से कम रखें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1cbd4f8e-4bec-4fee-9590-50d23cd7ce98",
+     "warnings": null,
+     "heard": [
+      "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।"
+     ],
+     "facts": [
+      {
+       "key": "speed",
+       "label": "60 km/h",
+       "ok": true,
+       "heard": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1a77303f-c3f0-4865-86ce-dbfa619872d4",
+     "warnings": null,
+     "heard": [
+      "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।"
+     ],
+     "facts": [
+      {
+       "key": "speed",
+       "label": "60 km/h",
+       "ok": true,
+       "heard": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-08",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "आपकी शुगर 180 mg/dL है।",
+   "expected": [
+    {
+     "key": "sugar",
+     "label": "180 mg/dL",
+     "type": "quantity",
+     "value": 180,
+     "unit": "mg/dL"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "sugar": 2
+    },
+    "warnings": [
+     "Some of the audio could not be quality-checked, so it may contain mistakes."
+    ]
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी शुगर 180 mg/dL है।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_24c6c00c-7cf0-44f2-a015-970e5110f9e6",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी शुगर एक सौ अस्सी मिलीग्राम बाय डी एल है।"
+     ],
+     "facts": [
+      {
+       "key": "sugar",
+       "label": "180 mg/dL",
+       "ok": false,
+       "heard": "आपकी शुगर एक सौ अस्सी मिलीग्राम बाय डी एल है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी शुगर 180 mg/dL है।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_f09806b0-a6b3-4a40-8d9f-5b8849a9583e",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी शुगर एक सौ अस्सी मिलीग्राम बाय डी एल है।"
+     ],
+     "facts": [
+      {
+       "key": "sugar",
+       "label": "180 mg/dL",
+       "ok": false,
+       "heard": "आपकी शुगर एक सौ अस्सी मिलीग्राम बाय डी एल है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_66a7ebe9-e1b7-46fc-a436-5e9914b99dd0",
+     "warnings": null,
+     "heard": [
+      "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।"
+     ],
+     "facts": [
+      {
+       "key": "sugar",
+       "label": "180 mg/dL",
+       "ok": true,
+       "heard": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2e54249d-e87e-4727-9225-4147e92d9163",
+     "warnings": null,
+     "heard": [
+      "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।"
+     ],
+     "facts": [
+      {
+       "key": "sugar",
+       "label": "180 mg/dL",
+       "ok": true,
+       "heard": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-02",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "The flat costs ₹1.2 Cr.",
+   "expected": [
+    {
+     "key": "price",
+     "label": "₹1.2 Cr",
+     "type": "money",
+     "value": 12000000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "The flat costs ₹1.2 Cr.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3a42364f-8aed-4e40-80af-ed84002467a9",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "The flat costs ₹1.2 Cr.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e614b8ea-04cd-4845-b3a4-7518a4eddf01",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "The flat costs one point two crore rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1feb7643-7f06-4b6d-b7fb-7725bd6f6dcb",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "The flat costs one point two crore rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d29c8a40-a7e1-40ce-a954-476caea8dab2",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "The flat costs ₹1.2 crore.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_5bd56021-1e32-4c3d-b902-d8976fcb47ac",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "The flat costs ₹1.2 crore.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_42db4f0d-48ad-4800-ab3a-76bfbd5d60db",
+     "warnings": null,
+     "heard": [
+      "The flat costs one point two crore rupees."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.2 Cr",
+       "ok": true,
+       "heard": "The flat costs one point two crore rupees."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-03",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Your policy covers ₹10,00,000.",
+   "expected": [
+    {
+     "key": "cover",
+     "label": "₹10,00,000",
+     "type": "money",
+     "value": 1000000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your policy covers ₹10,00,000.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c807f035-cfae-4c41-9a9e-5499e7b21495",
+     "warnings": null,
+     "heard": [
+      "Your policy covers ten lakh rupees."
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "₹10,00,000",
+       "ok": true,
+       "heard": "Your policy covers ten lakh rupees."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your policy covers ₹10,00,000.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_41933006-289f-4ceb-baf8-aace74016de9",
+     "warnings": null,
+     "heard": [
+      "Your policy covers ten lakh rupees."
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "₹10,00,000",
+       "ok": true,
+       "heard": "Your policy covers ten lakh rupees."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your policy covers ten lakh rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0638f19e-22c5-470d-8994-6afd1be6dc9e",
+     "warnings": null,
+     "heard": [
+      "Your policy covers ten lakh rupees"
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "₹10,00,000",
+       "ok": true,
+       "heard": "Your policy covers ten lakh rupees"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your policy covers ten lakh rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d993b1a3-2a20-40ab-9bfe-b1ebbac39485",
+     "warnings": null,
+     "heard": [
+      "Your policy covers ten lakh rupees."
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "₹10,00,000",
+       "ok": true,
+       "heard": "Your policy covers ten lakh rupees."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-04",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "The down payment is ₹2.5L.",
+   "expected": [
+    {
+     "key": "payment",
+     "label": "₹2.5L",
+     "type": "money",
+     "value": 250000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "payment": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "The down payment is ₹2.5L.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_caf7fdf7-db1c-4dcb-805b-734669026a15",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five rupees L.",
+      "The down payment is 2.5 rupees L."
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": false,
+       "heard": "The down payment is two point five rupees L."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "The down payment is ₹2.5L.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_bbce7eaa-d19d-413b-8c77-27f6820f588d",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five rupees L",
+      "The down payment is 2.5 rupees L."
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": false,
+       "heard": "The down payment is two point five rupees L"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "The down payment is two point five lakh rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ac582f05-91d2-4dad-970e-5bb527029080",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five lakh rupees."
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": true,
+       "heard": "The down payment is two point five lakh rupees."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "The down payment is two point five lakh rupees.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f5c9606b-07ec-4a13-9948-f3bff2b16fe5",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five lakh rupees"
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": true,
+       "heard": "The down payment is two point five lakh rupees"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "The down payment is ₹2.5 lakh.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6a529b37-9382-4b5c-9f6e-e3235180000b",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five lakh rupees"
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": true,
+       "heard": "The down payment is two point five lakh rupees"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "The down payment is ₹2.5 lakh.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9c73e668-d26a-44ec-bd08-010ef0a5eb6c",
+     "warnings": null,
+     "heard": [
+      "The down payment is two point five lakh rupees."
+     ],
+     "facts": [
+      {
+       "key": "payment",
+       "label": "₹2.5L",
+       "ok": true,
+       "heard": "The down payment is two point five lakh rupees."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-05",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "आपकी FD ₹3,50,000 की है।",
+   "expected": [
+    {
+     "key": "deposit",
+     "label": "₹3,50,000",
+     "type": "money",
+     "value": 350000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी FD ₹3,50,000 की है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_4ece2bf1-0c75-4e19-a2db-d1173ec685a6",
+     "warnings": null,
+     "heard": [
+      "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+     ],
+     "facts": [
+      {
+       "key": "deposit",
+       "label": "₹3,50,000",
+       "ok": true,
+       "heard": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी FD ₹3,50,000 की है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8df8c735-c838-409b-989f-363ce2746ed9",
+     "warnings": null,
+     "heard": [
+      "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+     ],
+     "facts": [
+      {
+       "key": "deposit",
+       "label": "₹3,50,000",
+       "ok": true,
+       "heard": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी एफ़ डी तीन लाख पचास हज़ार रुपये की है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6938ce08-a4ba-4f36-8e41-263571621b1a",
+     "warnings": null,
+     "heard": [
+      "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+     ],
+     "facts": [
+      {
+       "key": "deposit",
+       "label": "₹3,50,000",
+       "ok": true,
+       "heard": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी एफ़ डी तीन लाख पचास हज़ार रुपये की है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7a593e27-d679-4396-b8af-59d401d7e309",
+     "warnings": null,
+     "heard": [
+      "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+     ],
+     "facts": [
+      {
+       "key": "deposit",
+       "label": "₹3,50,000",
+       "ok": true,
+       "heard": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-07",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "आपका टर्म प्लान 50L का है।",
+   "expected": [
+    {
+     "key": "cover",
+     "label": "50L",
+     "type": "number",
+     "value": 5000000
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "cover": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपका टर्म प्लान 50L का है।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_18e1942f-3e52-4c36-bba7-6eaed70ebd65",
+     "warnings": null,
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "50L",
+       "ok": false,
+       "heard": "आपका टर्म प्लान फाइव ज़ीरो एल का है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपका टर्म प्लान 50L का है।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_331d18d9-6cbb-47bc-9ac9-3d2526d37b86",
+     "warnings": null,
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "50L",
+       "ok": false,
+       "heard": "आपका टर्म प्लान फाइव ज़ीरो एल का है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपका टर्म प्लान पचास लाख का है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_307071c3-4e9f-40ca-8f64-c8f9a4985039",
+     "warnings": null,
+     "heard": [
+      "आपका टर्म प्लान पचास लाख का है।"
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "50L",
+       "ok": true,
+       "heard": "आपका टर्म प्लान पचास लाख का है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपका टर्म प्लान पचास लाख का है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2e645d9f-87e8-48fd-8245-705574f5a14e",
+     "warnings": null,
+     "heard": [
+      "आपका टर्म प्लान पचास लाख का है।"
+     ],
+     "facts": [
+      {
+       "key": "cover",
+       "label": "50L",
+       "ok": true,
+       "heard": "आपका टर्म प्लान पचास लाख का है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-01",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Your flight leaves at 6:05 AM.",
+   "expected": [
+    {
+     "key": "departure",
+     "label": "6:05 AM",
+     "type": "time",
+     "hour": 6,
+     "minute": 5,
+     "half": "am"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your flight leaves at 6:05 AM.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_28f815be-7124-401c-a8d6-6ca2f378c58e",
+     "warnings": null,
+     "heard": [
+      "Your flight leaves at six o five a m"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "6:05 AM",
+       "ok": true,
+       "heard": "Your flight leaves at six o five a m"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your flight leaves at 6:05 AM.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c578c0d6-4eda-4d53-a610-9672c368b034",
+     "warnings": null,
+     "heard": [
+      "Your flight leaves at six oh five a m"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "6:05 AM",
+       "ok": true,
+       "heard": "Your flight leaves at six oh five a m"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your flight leaves at six oh five in the morning.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7af2ee20-343a-491c-86a1-24fa35bd89f2",
+     "warnings": null,
+     "heard": [
+      "Your flight leaves at six o five in the morning."
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "6:05 AM",
+       "ok": true,
+       "heard": "Your flight leaves at six o five in the morning."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your flight leaves at six oh five in the morning.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_270eab29-c075-4e3c-b854-6d53f1c84fc4",
+     "warnings": null,
+     "heard": [
+      "Your flight leaves at six o five in the morning."
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "6:05 AM",
+       "ok": true,
+       "heard": "Your flight leaves at six o five in the morning."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-02",
+   "group": "time",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Your scan is on 14/02/2027.",
+   "expected": [
+    {
+     "key": "date",
+     "label": "14/02/2027",
+     "type": "date",
+     "day": 14,
+     "month": 2,
+     "year": 2027
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your scan is on 14/02/2027.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_dc2f3dbb-3656-4dc4-9b50-cf12b1aba322",
+     "warnings": null,
+     "heard": [
+      "Your scan is on fourteenth February twenty twenty seven"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "14/02/2027",
+       "ok": true,
+       "heard": "Your scan is on fourteenth February twenty twenty seven"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your scan is on 14/02/2027.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_498ff458-111d-4625-93e7-4feb0a49d89d",
+     "warnings": null,
+     "heard": [
+      "Your scan is on fourteen February twenty twenty seven"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "14/02/2027",
+       "ok": true,
+       "heard": "Your scan is on fourteen February twenty twenty seven"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your scan is on the fourteenth of February, twenty twenty-seven.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8f84a55c-2d20-4fb2-9a9a-cc08bc583348",
+     "warnings": null,
+     "heard": [
+      "Your scan is on the fourteenth of February twenty twenty seven."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "14/02/2027",
+       "ok": true,
+       "heard": "Your scan is on the fourteenth of February twenty twenty seven."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your scan is on the fourteenth of February, twenty twenty-seven.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_84ebb45a-406f-4dad-96e6-d27c84cdffe3",
+     "warnings": null,
+     "heard": [
+      "Your scan is on the fourteenth of February twenty twenty seven."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "14/02/2027",
+       "ok": true,
+       "heard": "Your scan is on the fourteenth of February twenty twenty seven."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-03",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Check-in closes at 23:40.",
+   "expected": [
+    {
+     "key": "closing",
+     "label": "23:40",
+     "type": "time",
+     "hour": 23,
+     "minute": 40,
+     "half": "pm"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Check-in closes at 23:40.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b1bd4b90-612c-4bd9-9110-26ffff61dd69",
+     "warnings": null,
+     "heard": [
+      "Check in closes at twenty three forty"
+     ],
+     "facts": [
+      {
+       "key": "closing",
+       "label": "23:40",
+       "ok": true,
+       "heard": "Check in closes at twenty three forty"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Check-in closes at 23:40.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2fc63899-a6c1-403f-a7b4-4827521fbaa7",
+     "warnings": null,
+     "heard": [
+      "Check in closes at twenty three forty"
+     ],
+     "facts": [
+      {
+       "key": "closing",
+       "label": "23:40",
+       "ok": true,
+       "heard": "Check in closes at twenty three forty"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Check-in closes at eleven forty at night.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b57a5bbd-2b62-4cb8-acb4-988f53f1b3b0",
+     "warnings": null,
+     "heard": [
+      "Check-in closes at eleven forty at night"
+     ],
+     "facts": [
+      {
+       "key": "closing",
+       "label": "23:40",
+       "ok": true,
+       "heard": "Check-in closes at eleven forty at night"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Check-in closes at eleven forty at night.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a6534b07-31ac-42cc-9ec8-2ea8982d8b47",
+     "warnings": null,
+     "heard": [
+      "Check in closes at eleven forty at night"
+     ],
+     "facts": [
+      {
+       "key": "closing",
+       "label": "23:40",
+       "ok": true,
+       "heard": "Check in closes at eleven forty at night"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-05",
+   "group": "time",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+   "expected": [
+    {
+     "key": "visit",
+     "label": "4:15 PM",
+     "type": "time",
+     "hour": 16,
+     "minute": 15,
+     "half": "pm"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "visit": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_2ced7bcc-60c8-44d8-a172-dc8aadc24ca4",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+      "डॉक्टर से मुलाक़ात 4 बजकर 15 मिनट पर है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": false,
+       "heard": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_fcb5dae1-7d1f-4fe2-9512-eaf04a74eb1b",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+      "डॉक्टर से मुलाक़ात 4 बजकर 15 मिनट पर है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": false,
+       "heard": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8df559af-b0b4-40a8-bbf8-41a783823982",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाक़ात शाम चार बजकर पंद्रह मिनट पर है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": true,
+       "heard": "डॉक्टर से मुलाक़ात शाम चार बजकर पंद्रह मिनट पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e9295355-34f6-4094-98b5-0a0cc2e480a5",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट पर है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": true,
+       "heard": "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "डॉक्टर से मुलाकात शाम 4:15 बजे है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_aeece818-6eb8-4b83-ba65-acdcd9969587",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": true,
+       "heard": "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट है।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "डॉक्टर से मुलाकात शाम 4:15 बजे है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_235ec366-5b96-407e-99d8-edee5651de1e",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर से मुलाक़ात शाम चार बजकर पंद्रह मिनट है।"
+     ],
+     "facts": [
+      {
+       "key": "visit",
+       "label": "4:15 PM",
+       "ok": true,
+       "heard": "डॉक्टर से मुलाक़ात शाम चार बजकर पंद्रह मिनट है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-06",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "बस 5:50 AM पर छूटेगी।",
+   "expected": [
+    {
+     "key": "departure",
+     "label": "5:50 AM",
+     "type": "time",
+     "hour": 5,
+     "minute": 50,
+     "half": "am"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "departure": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "बस 5:50 AM पर छूटेगी।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_5b31d8e9-20d3-4212-aca5-be9b478827b7",
+     "warnings": null,
+     "heard": [
+      "बस पाँच बजकर पचास मिनट पर छूटेगी।",
+      "बस 5:50 पर छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": false,
+       "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "बस 5:50 AM पर छूटेगी।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_b5905986-ff5e-4394-8cc1-b8d04006c922",
+     "warnings": null,
+     "heard": [
+      "बस पाँच बजकर पचास मिनट पर छूटेगी।",
+      "बस 5:50 पर छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": false,
+       "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_003a8425-3000-437b-8a3c-3a03828e316b",
+     "warnings": null,
+     "heard": [
+      "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": true,
+       "heard": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1a9755cb-1afb-445c-a742-f97f4f305b42",
+     "warnings": null,
+     "heard": [
+      "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": true,
+       "heard": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "बस सुबह 5:50 बजे छूटेगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9abdab53-980b-48e4-84c0-c975ff56fa23",
+     "warnings": null,
+     "heard": [
+      "बस सुबह पाँच बजकर पचास मिनट छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": true,
+       "heard": "बस सुबह पाँच बजकर पचास मिनट छूटेगी।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "बस सुबह 5:50 बजे छूटेगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_aa8ee546-9093-4900-b42d-78ff964444fe",
+     "warnings": null,
+     "heard": [
+      "बस सुबह पाँच बजकर पचास मिनट छूटेगी।"
+     ],
+     "facts": [
+      {
+       "key": "departure",
+       "label": "5:50 AM",
+       "ok": true,
+       "heard": "बस सुबह पाँच बजकर पचास मिनट छूटेगी।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-01",
+   "group": "code",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Your cab number is DL 8C AB 4321.",
+   "expected": [
+    {
+     "key": "plate",
+     "label": "DL 8C AB 4321",
+     "type": "digits",
+     "value": "DL8CAB4321"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your cab number is DL 8C AB 4321.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_64013c9c-cf53-4d33-bf4c-b2c38d972d46",
+     "warnings": null,
+     "heard": [
+      "Your cab number is D L eight C A B four three two one"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "DL 8C AB 4321",
+       "ok": true,
+       "heard": "Your cab number is D L eight C A B four three two one"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your cab number is DL 8C AB 4321.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b1b026fd-45d0-47e5-a683-dbfac559c8f0",
+     "warnings": null,
+     "heard": [
+      "Your cab number is D L eight C A B four three two one"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "DL 8C AB 4321",
+       "ok": true,
+       "heard": "Your cab number is D L eight C A B four three two one"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your cab number is D L eight C A B four three two one.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_5f8ef1b1-4955-4681-81f2-ce32c98b7a86",
+     "warnings": null,
+     "heard": [
+      "Your cab number is D L eight C A B four three two one"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "DL 8C AB 4321",
+       "ok": true,
+       "heard": "Your cab number is D L eight C A B four three two one"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your cab number is D L eight C A B four three two one.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e2daa717-6ba9-430d-a5ed-3c82273ff80e",
+     "warnings": null,
+     "heard": [
+      "Your cab number is D L eight C A B four three two one"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "DL 8C AB 4321",
+       "ok": true,
+       "heard": "Your cab number is D L eight C A B four three two one"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-02",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Your OTP is 408213.",
+   "expected": [
+    {
+     "key": "otp",
+     "label": "408213",
+     "type": "digits",
+     "value": "408213"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your OTP is 408213.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6d156486-0655-45c2-b6c9-637869b4d806",
+     "warnings": null,
+     "heard": [
+      "Your O T P is four zero eight two one three"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "408213",
+       "ok": true,
+       "heard": "Your O T P is four zero eight two one three"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your OTP is 408213.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_72dcd476-c9fb-4168-b3e7-01fa1dbf5974",
+     "warnings": null,
+     "heard": [
+      "Your O T P is four zero eight two one three"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "408213",
+       "ok": true,
+       "heard": "Your O T P is four zero eight two one three"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your O T P is four zero eight two one three.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_bc2e464b-4b71-48c8-89a4-db89d1b17fbe",
+     "warnings": null,
+     "heard": [
+      "Your O T P is four zero eight two one three"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "408213",
+       "ok": true,
+       "heard": "Your O T P is four zero eight two one three"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your O T P is four zero eight two one three.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6a6b0404-e413-458a-b78f-9d5179c8ffd0",
+     "warnings": null,
+     "heard": [
+      "Your O T P is four zero eight two one three"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "408213",
+       "ok": true,
+       "heard": "Your O T P is four zero eight two one three"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-04",
+   "group": "code",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Your PNR is 2745016389.",
+   "expected": [
+    {
+     "key": "pnr",
+     "label": "2745016389",
+     "type": "digits",
+     "value": "2745016389"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your PNR is 2745016389.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_eb19b10a-0dcf-4828-b3f3-c53adbc81f30",
+     "warnings": null,
+     "heard": [
+      "Your P N R is two seven four five zero one six three eight nine"
+     ],
+     "facts": [
+      {
+       "key": "pnr",
+       "label": "2745016389",
+       "ok": true,
+       "heard": "Your P N R is two seven four five zero one six three eight nine"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your PNR is 2745016389.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0c7337aa-2abd-4bfd-97ee-dda14aa30db6",
+     "warnings": null,
+     "heard": [
+      "Your P N R is two seven four five zero one six three eight nine"
+     ],
+     "facts": [
+      {
+       "key": "pnr",
+       "label": "2745016389",
+       "ok": true,
+       "heard": "Your P N R is two seven four five zero one six three eight nine"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your P N R is two seven four five zero one six three eight nine.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_77716034-28d3-4c46-8213-95f7acd38ec9",
+     "warnings": null,
+     "heard": [
+      "Your P N R is two seven four five zero one six three eight nine"
+     ],
+     "facts": [
+      {
+       "key": "pnr",
+       "label": "2745016389",
+       "ok": true,
+       "heard": "Your P N R is two seven four five zero one six three eight nine"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your P N R is two seven four five zero one six three eight nine.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3b773d87-3638-4505-9046-91f17e367a0a",
+     "warnings": null,
+     "heard": [
+      "Your P N R is two seven four five zero one six three eight nine"
+     ],
+     "facts": [
+      {
+       "key": "pnr",
+       "label": "2745016389",
+       "ok": true,
+       "heard": "Your P N R is two seven four five zero one six three eight nine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-05",
+   "group": "code",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "आपकी टैक्सी UP 16 BT 7085 है।",
+   "expected": [
+    {
+     "key": "plate",
+     "label": "UP 16 BT 7085",
+     "type": "digits",
+     "value": "UP16BT7085"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": [
+     "Some of the audio could not be quality-checked, so it may contain mistakes."
+    ]
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": [
+     "Some of the audio could not be quality-checked, so it may contain mistakes."
+    ]
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी टैक्सी UP 16 BT 7085 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_21ded938-370f-4c38-89c5-18893a5ea0a3",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी टैक्सी UP 16 BT 7085 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c76b6b2a-4821-44f6-bdb7-c1d40afa635c",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_52831969-f030-4087-9833-ecca3de10d02",
+     "warnings": null,
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ff5c0658-beb2-4208-b8ff-0dac5a7ae8d0",
+     "warnings": null,
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "आपकी टैक्सी UP16BT7085 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6fd18286-9ae4-4205-8d44-18a07020d64d",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "आपकी टैक्सी UP16BT7085 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e48db9e4-28fd-49f5-913b-ff8d719ffdee",
+     "warnings": [
+      "Some of the audio could not be quality-checked, so it may contain mistakes."
+     ],
+     "heard": [
+      "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+     ],
+     "facts": [
+      {
+       "key": "plate",
+       "label": "UP 16 BT 7085",
+       "ok": true,
+       "heard": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-06",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपका OTP 735019 है।",
+   "expected": [
+    {
+     "key": "otp",
+     "label": "735019",
+     "type": "digits",
+     "value": "735019"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपका OTP 735019 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_66e9ec03-d00a-4775-84b4-d4032c4c5ae7",
+     "warnings": null,
+     "heard": [
+      "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "735019",
+       "ok": true,
+       "heard": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपका OTP 735019 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_5a9ee0ad-cf19-4afa-afd4-3f04e1001db1",
+     "warnings": null,
+     "heard": [
+      "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "735019",
+       "ok": true,
+       "heard": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b44a35d3-c593-4988-b048-9ee25fdb962c",
+     "warnings": null,
+     "heard": [
+      "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "735019",
+       "ok": true,
+       "heard": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a179fa11-56d6-4335-83a3-73a4c2f1e48d",
+     "warnings": null,
+     "heard": [
+      "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+     ],
+     "facts": [
+      {
+       "key": "otp",
+       "label": "735019",
+       "ok": true,
+       "heard": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-01",
+   "group": "short",
+   "area": "address",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "The store is on Station Rd. near the bank.",
+   "expected": [
+    {
+     "key": "road",
+     "label": "Rd.",
+     "type": "word",
+     "any": [
+      "road",
+      "रोड"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "road": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "The store is on Station Rd. near the bank.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_e5477f0f-e1b3-49e2-bed4-091495eef383",
+     "warnings": null,
+     "heard": [
+      "The store is on station R D near the bank.",
+      "The store is on Station R D, near the bank."
+     ],
+     "facts": [
+      {
+       "key": "road",
+       "label": "Rd.",
+       "ok": false,
+       "heard": "The store is on station R D near the bank."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "The store is on Station Rd. near the bank.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_d0abe047-1197-4f1c-b5ee-e3de3afe3f0f",
+     "warnings": null,
+     "heard": [
+      "The store is on station R D near the bank.",
+      "The store is on Station R D, near the bank."
+     ],
+     "facts": [
+      {
+       "key": "road",
+       "label": "Rd.",
+       "ok": false,
+       "heard": "The store is on station R D near the bank."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "The store is on Station Road near the bank.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_4f8e5a2b-bd2a-444d-b366-593264d1352e",
+     "warnings": null,
+     "heard": [
+      "The store is on Station Road near the bank."
+     ],
+     "facts": [
+      {
+       "key": "road",
+       "label": "Rd.",
+       "ok": true,
+       "heard": "The store is on Station Road near the bank."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "The store is on Station Road near the bank.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e045020e-0fbc-4c32-8ed5-f9b275520abb",
+     "warnings": null,
+     "heard": [
+      "The store is on Station Road near the bank."
+     ],
+     "facts": [
+      {
+       "key": "road",
+       "label": "Rd.",
+       "ok": true,
+       "heard": "The store is on Station Road near the bank."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-03",
+   "group": "short",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Take 1 tab. at night.",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "1",
+     "type": "number",
+     "value": 1
+    },
+    {
+     "key": "tablet",
+     "label": "tab.",
+     "type": "word",
+     "any": [
+      "tablet",
+      "टैबलेट"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "tablet": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Take 1 tab. at night.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_1d4334e0-4287-41da-af29-7bb66514e943",
+     "warnings": null,
+     "heard": [
+      "Take one tab at night.",
+      "Take 1 tab at night."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1",
+       "ok": true,
+       "heard": "Take one tab at night."
+      },
+      {
+       "key": "tablet",
+       "label": "tab.",
+       "ok": false,
+       "heard": "Take one tab at night."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Take 1 tab. at night.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_07618f41-2017-482c-86a5-3525c79d8ab9",
+     "warnings": null,
+     "heard": [
+      "Take one tab at night.",
+      "Take 1 tab at night."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1",
+       "ok": true,
+       "heard": "Take one tab at night."
+      },
+      {
+       "key": "tablet",
+       "label": "tab.",
+       "ok": false,
+       "heard": "Take one tab at night."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Take one tablet at night.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_27042582-effb-455e-b040-0482254f964f",
+     "warnings": null,
+     "heard": [
+      "Take one tablet at night."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1",
+       "ok": true,
+       "heard": "Take one tablet at night."
+      },
+      {
+       "key": "tablet",
+       "label": "tab.",
+       "ok": true,
+       "heard": "Take one tablet at night."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Take one tablet at night.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_995a1ee5-2fdb-4d39-9421-146c30dbf038",
+     "warnings": null,
+     "heard": [
+      "Take one tablet at night."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "1",
+       "ok": true,
+       "heard": "Take one tablet at night."
+      },
+      {
+       "key": "tablet",
+       "label": "tab.",
+       "ok": true,
+       "heard": "Take one tablet at night."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-04",
+   "group": "short",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Your EMI of Rs. 4,200 is due.",
+   "expected": [
+    {
+     "key": "emi",
+     "label": "Rs. 4,200",
+     "type": "money",
+     "value": 4200,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your EMI of Rs. 4,200 is due.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d25da097-23b1-421d-8171-ee5625776c36",
+     "warnings": null,
+     "heard": [
+      "Your EMI of four thousand two hundred rupees is due."
+     ],
+     "facts": [
+      {
+       "key": "emi",
+       "label": "Rs. 4,200",
+       "ok": true,
+       "heard": "Your EMI of four thousand two hundred rupees is due."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your EMI of Rs. 4,200 is due.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_22396c49-f931-46bc-b940-506fed0bb435",
+     "warnings": null,
+     "heard": [
+      "Your EMI of four thousand two hundred rupees is due."
+     ],
+     "facts": [
+      {
+       "key": "emi",
+       "label": "Rs. 4,200",
+       "ok": true,
+       "heard": "Your EMI of four thousand two hundred rupees is due."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your E M I of four thousand two hundred rupees is due.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_25d6745d-cbdc-4cdd-aa9d-cfc7453bfcea",
+     "warnings": null,
+     "heard": [
+      "Your EMI of four thousand two hundred rupees is due."
+     ],
+     "facts": [
+      {
+       "key": "emi",
+       "label": "Rs. 4,200",
+       "ok": true,
+       "heard": "Your EMI of four thousand two hundred rupees is due."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your E M I of four thousand two hundred rupees is due.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_94ac6aff-88ee-482e-8ae8-97657c448edc",
+     "warnings": null,
+     "heard": [
+      "Your E M I of four thousand two hundred rupees is due."
+     ],
+     "facts": [
+      {
+       "key": "emi",
+       "label": "Rs. 4,200",
+       "ok": true,
+       "heard": "Your E M I of four thousand two hundred rupees is due."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-06",
+   "group": "short",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "कुल रु. 650 जमा हुए।",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "रु. 650",
+     "type": "money",
+     "value": 650,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "amount": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "कुल रु. 650 जमा हुए।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_c711770d-f672-4543-b5dc-d8fcb0eba0cd",
+     "warnings": null,
+     "heard": [
+      "कुल रू छह सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "रु. 650",
+       "ok": false,
+       "heard": "कुल ₹650 जमा हुए।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "कुल रु. 650 जमा हुए।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_42aab6bc-6d96-4d4c-b493-0ed2036ee375",
+     "warnings": null,
+     "heard": [
+      "कुल रु छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "रु. 650",
+       "ok": false,
+       "heard": "कुल ₹650 जमा हुए।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "कुल छह सौ पचास रुपये जमा हुए।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a8d37e4a-914d-40b7-b488-076da00e31c0",
+     "warnings": null,
+     "heard": [
+      "कुल छह सौ पचास रुपये जमा हुए।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "रु. 650",
+       "ok": true,
+       "heard": "कुल छह सौ पचास रुपये जमा हुए।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "कुल छह सौ पचास रुपये जमा हुए।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_da22f9cc-2a03-4555-ab1a-168d855a4a4a",
+     "warnings": null,
+     "heard": [
+      "कुल छः सौ पचास रुपये जमा हुए।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "रु. 650",
+       "ok": true,
+       "heard": "कुल छः सौ पचास रुपये जमा हुए।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-07",
+   "group": "short",
+   "area": "address",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "पार्सल मकान नं. 27 पर पहुँचा।",
+   "expected": [
+    {
+     "key": "number-word",
+     "label": "नं.",
+     "type": "word",
+     "any": [
+      "नंबर",
+      "number",
+      "नम्बर"
+     ]
+    },
+    {
+     "key": "house",
+     "label": "27",
+     "type": "number",
+     "value": 27
+    }
+   ],
+   "typed": {
+    "state": "unsteady",
+    "tries": 2,
+    "lost": {
+     "number-word": 1
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "पार्सल मकान नं. 27 पर पहुँचा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a9be3806-bcb2-4e56-b9b5-be850f2b6548",
+     "warnings": null,
+     "heard": [
+      "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+     ],
+     "facts": [
+      {
+       "key": "number-word",
+       "label": "नं.",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      },
+      {
+       "key": "house",
+       "label": "27",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "पार्सल मकान नं. 27 पर पहुँचा।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_0b4c8766-9e9a-4231-bc5b-6df3ddc34391",
+     "warnings": null,
+     "heard": [
+      "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+     ],
+     "facts": [
+      {
+       "key": "number-word",
+       "label": "नं.",
+       "ok": false,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      },
+      {
+       "key": "house",
+       "label": "27",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_fca45b45-262d-42fb-92ae-8f89a4f0ad75",
+     "warnings": null,
+     "heard": [
+      "पार्सल मकान नंबर सत्ताईस पर पहुंचा।"
+     ],
+     "facts": [
+      {
+       "key": "number-word",
+       "label": "नं.",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुंचा।"
+      },
+      {
+       "key": "house",
+       "label": "27",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुंचा।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7a1202e9-3266-4c0a-888b-726b02cbd055",
+     "warnings": null,
+     "heard": [
+      "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+     ],
+     "facts": [
+      {
+       "key": "number-word",
+       "label": "नं.",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      },
+      {
+       "key": "house",
+       "label": "27",
+       "ok": true,
+       "heard": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-01",
+   "group": "mixed",
+   "area": "other",
+   "harm": "low",
+   "lang": "hi-IN",
+   "text": "आपका order 3 घंटे late है।",
+   "expected": [
+    {
+     "key": "hours",
+     "label": "3",
+     "type": "number",
+     "value": 3
+    },
+    {
+     "key": "late",
+     "label": "late",
+     "type": "word",
+     "any": [
+      "लेट",
+      "late"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपका order 3 घंटे late है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ec35756c-e40b-48d4-99b6-3ab24c3bd903",
+     "warnings": null,
+     "heard": [
+      "आपका ऑर्डर तीन घंटे लेट है।"
+     ],
+     "facts": [
+      {
+       "key": "hours",
+       "label": "3",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      },
+      {
+       "key": "late",
+       "label": "late",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपका order 3 घंटे late है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7e8fc2a6-8726-4cc5-8618-509e977b2fb4",
+     "warnings": null,
+     "heard": [
+      "आपका ऑर्डर तीन घंटे लेट है।"
+     ],
+     "facts": [
+      {
+       "key": "hours",
+       "label": "3",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      },
+      {
+       "key": "late",
+       "label": "late",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपका ऑर्डर तीन घंटे लेट है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_aca7816d-23e0-420b-b4f4-f8444c63a1b7",
+     "warnings": null,
+     "heard": [
+      "आपका ऑर्डर तीन घंटे लेट है।"
+     ],
+     "facts": [
+      {
+       "key": "hours",
+       "label": "3",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      },
+      {
+       "key": "late",
+       "label": "late",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपका ऑर्डर तीन घंटे लेट है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_61d2594d-b742-42f6-b81c-a11f2f693abf",
+     "warnings": null,
+     "heard": [
+      "आपका ऑर्डर तीन घंटे लेट है।"
+     ],
+     "facts": [
+      {
+       "key": "hours",
+       "label": "3",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      },
+      {
+       "key": "late",
+       "label": "late",
+       "ok": true,
+       "heard": "आपका ऑर्डर तीन घंटे लेट है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-02",
+   "group": "mixed",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "text": "Fever 102°F हो तो doctor को call करें।",
+   "expected": [
+    {
+     "key": "fever",
+     "label": "102°F",
+     "type": "quantity",
+     "value": 102,
+     "unit": "°F"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Fever 102°F हो तो doctor को call करें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2bb401e2-4bb8-4b66-9d72-39829bc1fc3c",
+     "warnings": null,
+     "heard": [
+      "फीवर एक सौ दो डिग्री फ़ैरनहाइट हो तो डॉक्टर को कॉल करें।",
+      "फीवर 102 डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+     ],
+     "facts": [
+      {
+       "key": "fever",
+       "label": "102°F",
+       "ok": true,
+       "heard": "फीवर 102 डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Fever 102°F हो तो doctor को call करें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_77d7e1d6-4131-48f8-b57e-dd7da45c8c6f",
+     "warnings": null,
+     "heard": [
+      "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+     ],
+     "facts": [
+      {
+       "key": "fever",
+       "label": "102°F",
+       "ok": true,
+       "heard": "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "फ़ीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9937f8d4-5e80-45aa-ad94-83bf75773a86",
+     "warnings": null,
+     "heard": [
+      "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+     ],
+     "facts": [
+      {
+       "key": "fever",
+       "label": "102°F",
+       "ok": true,
+       "heard": "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "फ़ीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2d971f11-b3b8-412e-af91-c104b0860b52",
+     "warnings": null,
+     "heard": [
+      "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+     ],
+     "facts": [
+      {
+       "key": "fever",
+       "label": "102°F",
+       "ok": true,
+       "heard": "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-03",
+   "group": "mixed",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपका ₹349 का recharge fail हो गया।",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "₹349",
+     "type": "money",
+     "value": 349,
+     "currency": "INR"
+    },
+    {
+     "key": "fail",
+     "label": "fail",
+     "type": "word",
+     "any": [
+      "फ़ेल",
+      "फेल",
+      "fail"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपका ₹349 का recharge fail हो गया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_dd18a108-8628-4285-8c2d-82e42cdfd183",
+     "warnings": null,
+     "heard": [
+      "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "₹349",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      },
+      {
+       "key": "fail",
+       "label": "fail",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपका ₹349 का recharge fail हो गया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3f9c11b3-15e2-44c2-8e31-10e07f927de2",
+     "warnings": null,
+     "heard": [
+      "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "₹349",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      },
+      {
+       "key": "fail",
+       "label": "fail",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपका तीन सौ उनचास रुपये का रिचार्ज फ़ेल हो गया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_22a7e5bf-085a-47e9-967f-259204611005",
+     "warnings": null,
+     "heard": [
+      "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "₹349",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      },
+      {
+       "key": "fail",
+       "label": "fail",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपका तीन सौ उनचास रुपये का रिचार्ज फ़ेल हो गया।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3c8aa6ec-5e8e-43e7-816f-ab92ccecd403",
+     "warnings": null,
+     "heard": [
+      "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "₹349",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      },
+      {
+       "key": "fail",
+       "label": "fail",
+       "ok": true,
+       "heard": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-05",
+   "group": "mixed",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Take 2 spoons of kadha after dinner.",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "2",
+     "type": "number",
+     "value": 2
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Take 2 spoons of kadha after dinner.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_44f79023-b6ea-4fbd-9d07-132396f99b72",
+     "warnings": null,
+     "heard": [
+      "Take two spoons of kadha after dinner"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "2",
+       "ok": true,
+       "heard": "Take two spoons of kadha after dinner"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Take 2 spoons of kadha after dinner.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_cc70b677-3f80-4eda-bce7-c89a93aef062",
+     "warnings": null,
+     "heard": [
+      "Take two spoons of kadha after dinner."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "2",
+       "ok": true,
+       "heard": "Take two spoons of kadha after dinner."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Take two spoons of kadha after dinner.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8658cf5e-c25c-4012-a98a-ba2f618e68b8",
+     "warnings": null,
+     "heard": [
+      "Take two spoons of kadha after dinner."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "2",
+       "ok": true,
+       "heard": "Take two spoons of kadha after dinner."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Take two spoons of kadha after dinner.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_de7cc95a-5de0-4371-9bef-07e0c77f6787",
+     "warnings": null,
+     "heard": [
+      "Take two spoons of kadha after dinner"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "2",
+       "ok": true,
+       "heard": "Take two spoons of kadha after dinner"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-06",
+   "group": "mixed",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "text": "Your paneer thali for ₹220 is on the way.",
+   "expected": [
+    {
+     "key": "price",
+     "label": "₹220",
+     "type": "money",
+     "value": 220,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your paneer thali for ₹220 is on the way.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3e55cd22-4350-407b-8abc-4b4ae35ae04b",
+     "warnings": null,
+     "heard": [
+      "Your paneer thali for two hundred and twenty rupees is on the way."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹220",
+       "ok": true,
+       "heard": "Your paneer thali for two hundred and twenty rupees is on the way."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your paneer thali for ₹220 is on the way.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_98e01006-3b70-49eb-b277-e83167fb414b",
+     "warnings": null,
+     "heard": [
+      "Your paneer thali for two hundred and twenty rupees is on the way."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹220",
+       "ok": true,
+       "heard": "Your paneer thali for two hundred and twenty rupees is on the way."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your paneer thali for two hundred and twenty rupees is on the way.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_542365de-d053-4c98-9f4b-7ae6dee97d3b",
+     "warnings": null,
+     "heard": [
+      "Your paneer thali for two hundred and twenty rupees is on the way."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹220",
+       "ok": true,
+       "heard": "Your paneer thali for two hundred and twenty rupees is on the way."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your paneer thali for two hundred and twenty rupees is on the way.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b493fc5d-95ca-4dd1-89b7-bc054b3b96b4",
+     "warnings": null,
+     "heard": [
+      "Your paneer thali for two hundred and twenty rupees is on the way."
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹220",
+       "ok": true,
+       "heard": "Your paneer thali for two hundred and twenty rupees is on the way."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-02",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Give the baby 3-4 drops at bedtime.",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "3-4",
+     "type": "range",
+     "from": 3,
+     "to": 4
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Give the baby 3-4 drops at bedtime.",
+     "state": "right",
+     "code": "unsure",
+     "request_id": "20261227_e611a542-d097-4f52-af48-850792557838",
+     "warnings": null,
+     "heard": [
+      "Give the baby three four drops at bedtime.",
+      "Give the baby 3 4 drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three four drops at bedtime."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Give the baby 3-4 drops at bedtime.",
+     "state": "right",
+     "code": "unsure",
+     "request_id": "20261227_1dcbe615-4317-439d-a6c0-900870b40b34",
+     "warnings": null,
+     "heard": [
+      "Give the baby three four drops at bedtime.",
+      "Give the baby 3 4 drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three four drops at bedtime."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Give the baby three to four drops at bedtime.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9b61378e-8dab-443a-8c22-56c569795831",
+     "warnings": null,
+     "heard": [
+      "Give the baby three to four drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three to four drops at bedtime."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Give the baby three to four drops at bedtime.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f32f9e4f-3949-4ab1-a88f-484a8374587c",
+     "warnings": null,
+     "heard": [
+      "Give the baby three to four drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three to four drops at bedtime."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "Give the baby 3 to 4 drops at bedtime.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_70cdfd6c-b2d7-4af5-af6b-988308f2fe73",
+     "warnings": null,
+     "heard": [
+      "Give the baby three to four drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three to four drops at bedtime."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "Give the baby 3 to 4 drops at bedtime.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_566bdb7c-0d55-4237-a472-85f6cf8c4a70",
+     "warnings": null,
+     "heard": [
+      "Give the baby three to four drops at bedtime."
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3-4",
+       "ok": true,
+       "heard": "Give the baby three to four drops at bedtime."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-03",
+   "group": "range",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "text": "Your order will arrive in 30-45 minutes.",
+   "expected": [
+    {
+     "key": "wait",
+     "label": "30-45",
+     "type": "range",
+     "from": 30,
+     "to": 45
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "wait": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your order will arrive in 30-45 minutes.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_dcd967f0-17aa-4e49-b93c-761553405c1a",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in three zero four five minutes.",
+      "Your order will arrive in 3045 minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": false,
+       "heard": "Your order will arrive in three zero four five minutes."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your order will arrive in 30-45 minutes.",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_94c0f912-5aa3-4fda-9c00-663019c0aa99",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in three zero four five minutes.",
+      "Your order will arrive in 3045 minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": false,
+       "heard": "Your order will arrive in three zero four five minutes."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your order will arrive in thirty to forty-five minutes.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b4e489df-5ce7-45b8-92e5-348570444091",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in thirty to forty-five minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": true,
+       "heard": "Your order will arrive in thirty to forty-five minutes."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your order will arrive in thirty to forty-five minutes.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f17e3701-3d64-4fd7-9955-1ca12755abf1",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in thirty to forty-five minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": true,
+       "heard": "Your order will arrive in thirty to forty-five minutes."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "Your order will arrive in 30 to 45 minutes.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_207b0fe3-be0a-4245-8f60-7049f64d5776",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in thirty to forty five minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": true,
+       "heard": "Your order will arrive in thirty to forty five minutes."
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "Your order will arrive in 30 to 45 minutes.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_0a0e82cd-b22e-43e6-876f-94e3027375a8",
+     "warnings": null,
+     "heard": [
+      "Your order will arrive in thirty to forty-five minutes."
+     ],
+     "facts": [
+      {
+       "key": "wait",
+       "label": "30-45",
+       "ok": true,
+       "heard": "Your order will arrive in thirty to forty-five minutes."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range-07",
+   "group": "range",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+   "expected": [
+    {
+     "key": "minutes",
+     "label": "40-50",
+     "type": "range",
+     "from": 40,
+     "to": 50
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "minutes": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_23610d75-1605-4f7d-a197-0f7c24f5e4d8",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।",
+      "स्टेशन पहुँचने में 4050 मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": false,
+       "heard": "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+     "state": "wrong",
+     "code": "wrong",
+     "request_id": "20261227_85609ed5-3670-4cc9-9d38-552b3753a2cc",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।",
+      "स्टेशन पहुँचने में 4050 मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": false,
+       "heard": "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_78f78584-3c66-4cf3-9fae-ced924a0d4d9",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": true,
+       "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c022053f-2e5b-4093-af8e-1697c00617b9",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": true,
+       "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 1,
+     "text": "स्टेशन पहुँचने में 40 से 50 मिनट लगेंगे।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7eb0c72d-e6f0-4247-9982-a9a6fea0c5c9",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": true,
+       "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+      }
+     ]
+    },
+    {
+     "variant": "mended",
+     "take": 2,
+     "text": "स्टेशन पहुँचने में 40 से 50 मिनट लगेंगे।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_df0f7ede-dbcc-440c-8148-fa062405d467",
+     "warnings": null,
+     "heard": [
+      "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+     ],
+     "facts": [
+      {
+       "key": "minutes",
+       "label": "40-50",
+       "ok": true,
+       "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-03",
+   "group": "minus",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "It is -4°C in Shimla tonight.",
+   "expected": [
+    {
+     "key": "temperature",
+     "label": "-4°C",
+     "type": "quantity",
+     "value": -4,
+     "unit": "°C"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "unsteady",
+    "tries": 2,
+    "lost": {
+     "temperature": 1
+    },
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "It is -4°C in Shimla tonight.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_19f95128-1902-4a34-8841-b52e9aef09e5",
+     "warnings": null,
+     "heard": [
+      "It is minus four degree Celsius in Shimla tonight."
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-4°C",
+       "ok": true,
+       "heard": "It is minus four degree Celsius in Shimla tonight."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "It is -4°C in Shimla tonight.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c604c48d-ce59-47a2-b12e-afa9ce06206b",
+     "warnings": null,
+     "heard": [
+      "It is minus four degree Celsius in Shimla tonight."
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-4°C",
+       "ok": true,
+       "heard": "It is minus four degree Celsius in Shimla tonight."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "It is minus four degrees Celsius in Shimla tonight.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_abc265bf-0d26-493f-a4cc-77c1484defd5",
+     "warnings": null,
+     "heard": [
+      "It is minus four degrees Celsius in Shimla tonight."
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-4°C",
+       "ok": true,
+       "heard": "It is minus four degrees Celsius in Shimla tonight."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "It is minus four degrees Celsius in Shimla tonight.",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_e92faf90-094f-4dcf-9c38-51abc0172c69",
+     "warnings": null,
+     "heard": [
+      "It is minus four degrees Celsius in Shimla tonight."
+     ],
+     "facts": [
+      {
+       "key": "temperature",
+       "label": "-4°C",
+       "ok": false,
+       "heard": "It is minus four degrees Celsius in Shimla tonight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-04",
+   "group": "minus",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Your fund return is -8.5% this year.",
+   "expected": [
+    {
+     "key": "return",
+     "label": "-8.5%",
+     "type": "quantity",
+     "value": -8.5,
+     "unit": "%"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your fund return is -8.5% this year.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a52fe30d-1fc5-4f47-8701-582c7a2b357b",
+     "warnings": null,
+     "heard": [
+      "Your fund return is minus eight point five percent this year."
+     ],
+     "facts": [
+      {
+       "key": "return",
+       "label": "-8.5%",
+       "ok": true,
+       "heard": "Your fund return is minus eight point five percent this year."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your fund return is -8.5% this year.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ae57d6b9-e43f-44dc-8d3f-f88166083104",
+     "warnings": null,
+     "heard": [
+      "Your fund return is minus eight point five percent this year."
+     ],
+     "facts": [
+      {
+       "key": "return",
+       "label": "-8.5%",
+       "ok": true,
+       "heard": "Your fund return is minus eight point five percent this year."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your fund return is minus eight point five percent this year.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8c3809ac-26f8-43fc-9c44-f14164f950e5",
+     "warnings": null,
+     "heard": [
+      "Your fund return is minus eight point five percent this year."
+     ],
+     "facts": [
+      {
+       "key": "return",
+       "label": "-8.5%",
+       "ok": true,
+       "heard": "Your fund return is minus eight point five percent this year."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your fund return is minus eight point five percent this year.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b4430467-af79-4367-b6f6-5b8e8a93a186",
+     "warnings": null,
+     "heard": [
+      "Your fund return is minus eight point five percent this year."
+     ],
+     "facts": [
+      {
+       "key": "return",
+       "label": "-8.5%",
+       "ok": true,
+       "heard": "Your fund return is minus eight point five percent this year."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minus-08",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपकी हड्डियों का T-score -2.8 है।",
+   "expected": [
+    {
+     "key": "score",
+     "label": "-2.8",
+     "type": "number",
+     "value": -2.8
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी हड्डियों का T-score -2.8 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_07ce9e16-23f8-4678-8728-4980d947e08f",
+     "warnings": null,
+     "heard": [
+      "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+     ],
+     "facts": [
+      {
+       "key": "score",
+       "label": "-2.8",
+       "ok": true,
+       "heard": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी हड्डियों का T-score -2.8 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_43794013-9f01-47e9-be14-437313b95926",
+     "warnings": null,
+     "heard": [
+      "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+     ],
+     "facts": [
+      {
+       "key": "score",
+       "label": "-2.8",
+       "ok": true,
+       "heard": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e2d4adf4-2fcf-4efd-98e5-697d42028a05",
+     "warnings": null,
+     "heard": [
+      "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+     ],
+     "facts": [
+      {
+       "key": "score",
+       "label": "-2.8",
+       "ok": true,
+       "heard": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_088a5ed3-0e94-4309-a756-04841d5ad76c",
+     "warnings": null,
+     "heard": [
+      "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+     ],
+     "facts": [
+      {
+       "key": "score",
+       "label": "-2.8",
+       "ok": true,
+       "heard": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-03",
+   "group": "unit",
+   "area": "travel",
+   "harm": "low",
+   "lang": "en-IN",
+   "text": "Your driver is 2.5 km away.",
+   "expected": [
+    {
+     "key": "distance",
+     "label": "2.5 km",
+     "type": "quantity",
+     "value": 2.5,
+     "unit": "km"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your driver is 2.5 km away.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e4350bec-7cac-493d-ac5a-462183819069",
+     "warnings": null,
+     "heard": [
+      "Your driver is two point five kilometer away."
+     ],
+     "facts": [
+      {
+       "key": "distance",
+       "label": "2.5 km",
+       "ok": true,
+       "heard": "Your driver is two point five kilometer away."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your driver is 2.5 km away.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_39e903b3-8c35-4f8e-b4b1-add740d219f2",
+     "warnings": null,
+     "heard": [
+      "Your driver is two point five kilometer away"
+     ],
+     "facts": [
+      {
+       "key": "distance",
+       "label": "2.5 km",
+       "ok": true,
+       "heard": "Your driver is two point five kilometer away"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your driver is two point five kilometres away.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_f91bdf2f-b989-4d71-949e-33e6c5840506",
+     "warnings": null,
+     "heard": [
+      "Your driver is two point five kilometers away."
+     ],
+     "facts": [
+      {
+       "key": "distance",
+       "label": "2.5 km",
+       "ok": true,
+       "heard": "Your driver is two point five kilometers away."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your driver is two point five kilometres away.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_ac810473-436f-4d38-9f33-a369b0644232",
+     "warnings": null,
+     "heard": [
+      "Your driver is two point five kilometers away."
+     ],
+     "facts": [
+      {
+       "key": "distance",
+       "label": "2.5 km",
+       "ok": true,
+       "heard": "Your driver is two point five kilometers away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-04",
+   "group": "unit",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "text": "Your parcel weighs 750 g.",
+   "expected": [
+    {
+     "key": "weight",
+     "label": "750 g",
+     "type": "quantity",
+     "value": 750,
+     "unit": "g"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your parcel weighs 750 g.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_5d9f71bf-56fb-400d-9200-10c50de9e859",
+     "warnings": null,
+     "heard": [
+      "Your parcel weighs seven hundred and fifty gram."
+     ],
+     "facts": [
+      {
+       "key": "weight",
+       "label": "750 g",
+       "ok": true,
+       "heard": "Your parcel weighs seven hundred and fifty gram."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your parcel weighs 750 g.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b559ca0c-d857-4684-84b8-6db486959294",
+     "warnings": null,
+     "heard": [
+      "Your parcel weighs seven hundred and fifty gram."
+     ],
+     "facts": [
+      {
+       "key": "weight",
+       "label": "750 g",
+       "ok": true,
+       "heard": "Your parcel weighs seven hundred and fifty gram."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your parcel weighs seven hundred and fifty grams.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a8aab6dd-a93f-47e3-9e47-a65156ed7a05",
+     "warnings": null,
+     "heard": [
+      "Your parcel weighs seven hundred and fifty grams."
+     ],
+     "facts": [
+      {
+       "key": "weight",
+       "label": "750 g",
+       "ok": true,
+       "heard": "Your parcel weighs seven hundred and fifty grams."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your parcel weighs seven hundred and fifty grams.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_bf94e788-f7c7-418f-9c9f-6698805398c4",
+     "warnings": null,
+     "heard": [
+      "Your parcel weighs seven hundred and fifty grams."
+     ],
+     "facts": [
+      {
+       "key": "weight",
+       "label": "750 g",
+       "ok": true,
+       "heard": "Your parcel weighs seven hundred and fifty grams."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unit-06",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "दिन में 3 L पानी पिएँ।",
+   "expected": [
+    {
+     "key": "amount",
+     "label": "3 L",
+     "type": "quantity",
+     "value": 3,
+     "unit": "l"
+    }
+   ],
+   "typed": {
+    "state": "wrong",
+    "tries": 2,
+    "lost": {
+     "amount": 2
+    },
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "दिन में 3 L पानी पिएँ।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_2eb9c8e7-07cc-4694-aac7-68512b2076ba",
+     "warnings": null,
+     "heard": [
+      "दिन में तीन एल पानी पिएं।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3 L",
+       "ok": false,
+       "heard": "दिन में तीन एल पानी पिएं।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "दिन में 3 L पानी पिएँ।",
+     "state": "wrong",
+     "code": "right",
+     "request_id": "20261227_48b2d09c-ae5c-49e6-8fe6-0d470a12bd80",
+     "warnings": null,
+     "heard": [
+      "दिन में तीन एल पानी पिएं।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3 L",
+       "ok": false,
+       "heard": "दिन में तीन एल पानी पिएं।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "दिन में तीन लीटर पानी पिएँ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_556a7913-eedf-46b6-8fc9-07a1260f5d8b",
+     "warnings": null,
+     "heard": [
+      "दिन में तीन लीटर पानी पिएं।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3 L",
+       "ok": true,
+       "heard": "दिन में तीन लीटर पानी पिएं।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "दिन में तीन लीटर पानी पिएँ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_93878c8f-bcef-45b0-ba4d-56e6d4909b1c",
+     "warnings": null,
+     "heard": [
+      "दिन में तीन लीटर पानी पिएं।"
+     ],
+     "facts": [
+      {
+       "key": "amount",
+       "label": "3 L",
+       "ok": true,
+       "heard": "दिन में तीन लीटर पानी पिएं।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-01",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "en-IN",
+   "text": "Your loan of ₹12 lakh is approved.",
+   "expected": [
+    {
+     "key": "loan",
+     "label": "₹12 lakh",
+     "type": "money",
+     "value": 1200000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Your loan of ₹12 lakh is approved.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9b1d9ca4-a293-46fe-9734-4a8a3c485842",
+     "warnings": null,
+     "heard": [
+      "Your loan of twelve lakh rupees is approved."
+     ],
+     "facts": [
+      {
+       "key": "loan",
+       "label": "₹12 lakh",
+       "ok": true,
+       "heard": "Your loan of twelve lakh rupees is approved."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Your loan of ₹12 lakh is approved.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_36a73211-958b-406b-b9a5-c49794bb245e",
+     "warnings": null,
+     "heard": [
+      "Your loan of twelve lakh rupees is approved."
+     ],
+     "facts": [
+      {
+       "key": "loan",
+       "label": "₹12 lakh",
+       "ok": true,
+       "heard": "Your loan of twelve lakh rupees is approved."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Your loan of twelve lakh rupees is approved.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_68d05155-e3ab-45c6-a757-667a7eaa30f8",
+     "warnings": null,
+     "heard": [
+      "Your loan of twelve lakh rupees is approved."
+     ],
+     "facts": [
+      {
+       "key": "loan",
+       "label": "₹12 lakh",
+       "ok": true,
+       "heard": "Your loan of twelve lakh rupees is approved."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Your loan of twelve lakh rupees is approved.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_bc87afaa-3b65-4c3d-8f3a-6296bd991982",
+     "warnings": null,
+     "heard": [
+      "Your loan of twelve lakh rupees is approved."
+     ],
+     "facts": [
+      {
+       "key": "loan",
+       "label": "₹12 lakh",
+       "ok": true,
+       "heard": "Your loan of twelve lakh rupees is approved."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-06",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "प्लॉट का सौदा ₹1.75 करोड़ में हुआ।",
+   "expected": [
+    {
+     "key": "price",
+     "label": "₹1.75 करोड़",
+     "type": "money",
+     "value": 17500000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "प्लॉट का सौदा ₹1.75 करोड़ में हुआ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_c38beca3-3ec7-4b84-963a-189139a54743",
+     "warnings": null,
+     "heard": [
+      "प्लॉट का सौदा एक दशमलव सात पाँच करोड़ रुपये में हुआ।"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.75 करोड़",
+       "ok": true,
+       "heard": "प्लॉट का सौदा एक दशमलव सात पाँच करोड़ रुपये में हुआ।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "प्लॉट का सौदा ₹1.75 करोड़ में हुआ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e329f99c-5c2c-4434-8160-778ac3cb0718",
+     "warnings": null,
+     "heard": [
+      "प्लॉट का सौदा एक दशमलव सात पाँच करोड़ रुपये में हुआ।"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.75 करोड़",
+       "ok": true,
+       "heard": "प्लॉट का सौदा एक दशमलव सात पाँच करोड़ रुपये में हुआ।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_9f211cb1-df52-4679-9c22-e0c6c2e03e4d",
+     "warnings": null,
+     "heard": [
+      "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.75 करोड़",
+       "ok": true,
+       "heard": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b5cb993b-65b8-4643-98e3-b01c65cb411a",
+     "warnings": null,
+     "heard": [
+      "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।"
+     ],
+     "facts": [
+      {
+       "key": "price",
+       "label": "₹1.75 करोड़",
+       "ok": true,
+       "heard": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lakh-08",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपकी सालाना आय ₹8,40,000 दर्ज है।",
+   "expected": [
+    {
+     "key": "income",
+     "label": "₹8,40,000",
+     "type": "money",
+     "value": 840000,
+     "currency": "INR"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी सालाना आय ₹8,40,000 दर्ज है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_15325b1d-5a07-4990-b022-f3a037ccea26",
+     "warnings": null,
+     "heard": [
+      "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+     ],
+     "facts": [
+      {
+       "key": "income",
+       "label": "₹8,40,000",
+       "ok": true,
+       "heard": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी सालाना आय ₹8,40,000 दर्ज है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_167d7289-fb49-451f-b58d-c9bb8d762963",
+     "warnings": null,
+     "heard": [
+      "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+     ],
+     "facts": [
+      {
+       "key": "income",
+       "label": "₹8,40,000",
+       "ok": true,
+       "heard": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_030d22f5-6e14-4a3c-a560-60219ad73abd",
+     "warnings": null,
+     "heard": [
+      "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+     ],
+     "facts": [
+      {
+       "key": "income",
+       "label": "₹8,40,000",
+       "ok": true,
+       "heard": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_91634869-7f14-426c-85c3-f4732e72967d",
+     "warnings": null,
+     "heard": [
+      "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+     ],
+     "facts": [
+      {
+       "key": "income",
+       "label": "₹8,40,000",
+       "ok": true,
+       "heard": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-04",
+   "group": "time",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Pay your card bill by 5 Jan, 6 PM.",
+   "expected": [
+    {
+     "key": "date",
+     "label": "5 Jan",
+     "type": "date",
+     "day": 5,
+     "month": 1
+    },
+    {
+     "key": "time",
+     "label": "6 PM",
+     "type": "time",
+     "hour": 18,
+     "minute": 0,
+     "half": "pm"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Pay your card bill by 5 Jan, 6 PM.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_3e3596a4-5269-4ebb-bebd-dd7aad78cde4",
+     "warnings": null,
+     "heard": [
+      "Pay your card bill by fifth January six P M."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "5 Jan",
+       "ok": true,
+       "heard": "Pay your card bill by fifth January six P M."
+      },
+      {
+       "key": "time",
+       "label": "6 PM",
+       "ok": true,
+       "heard": "Pay your card bill by fifth January six P M."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Pay your card bill by 5 Jan, 6 PM.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d7a07ac2-b5ad-4576-a2fe-2e5072c6adf9",
+     "warnings": null,
+     "heard": [
+      "Pay your card bill by fifth January six P M."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "5 Jan",
+       "ok": true,
+       "heard": "Pay your card bill by fifth January six P M."
+      },
+      {
+       "key": "time",
+       "label": "6 PM",
+       "ok": true,
+       "heard": "Pay your card bill by fifth January six P M."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Pay your card bill by the fifth of January, six in the evening.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_6c3c7156-5e51-44cc-b7cd-6100f3babd7b",
+     "warnings": null,
+     "heard": [
+      "Pay your card bill by the fifth of January six in the evening."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "5 Jan",
+       "ok": true,
+       "heard": "Pay your card bill by the fifth of January six in the evening."
+      },
+      {
+       "key": "time",
+       "label": "6 PM",
+       "ok": true,
+       "heard": "Pay your card bill by the fifth of January six in the evening."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Pay your card bill by the fifth of January, six in the evening.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_cc2f75db-c185-4935-86a7-5ec5dd104b87",
+     "warnings": null,
+     "heard": [
+      "Pay your card bill by the fifth of January six in the evening."
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "5 Jan",
+       "ok": true,
+       "heard": "Pay your card bill by the fifth of January six in the evening."
+      },
+      {
+       "key": "time",
+       "label": "6 PM",
+       "ok": true,
+       "heard": "Pay your card bill by the fifth of January six in the evening."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-07",
+   "group": "time",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "किस्त की आखिरी तारीख 28/01/2027 है।",
+   "expected": [
+    {
+     "key": "date",
+     "label": "28/01/2027",
+     "type": "date",
+     "day": 28,
+     "month": 1,
+     "year": 2027
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "किस्त की आखिरी तारीख 28/01/2027 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_598be6b7-7231-42db-b0dd-a35f0f741b54",
+     "warnings": null,
+     "heard": [
+      "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "28/01/2027",
+       "ok": true,
+       "heard": "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "किस्त की आखिरी तारीख 28/01/2027 है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7b20e3a1-6b0a-470e-9407-fcd984f9cf8d",
+     "warnings": null,
+     "heard": [
+      "किसकी आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "28/01/2027",
+       "ok": true,
+       "heard": "किसकी आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "किस्त की आखिरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_7e1b9c8e-d1a6-457e-b03a-8528d23a42f4",
+     "warnings": null,
+     "heard": [
+      "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "28/01/2027",
+       "ok": true,
+       "heard": "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "किस्त की आखिरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_e67f591d-20db-41a0-8cac-e724a70634ca",
+     "warnings": null,
+     "heard": [
+      "किस्त की आख़िरी तारीख़ अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+     ],
+     "facts": [
+      {
+       "key": "date",
+       "label": "28/01/2027",
+       "ok": true,
+       "heard": "किस्त की आख़िरी तारीख़ अट्ठाईस जनवरी दो हज़ार सत्ताईस है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-08",
+   "group": "time",
+   "area": "other",
+   "harm": "low",
+   "lang": "hi-IN",
+   "text": "डिलीवरी 22:30 तक आ जाएगी।",
+   "expected": [
+    {
+     "key": "delivery",
+     "label": "22:30",
+     "type": "time",
+     "hour": 22,
+     "minute": 30,
+     "half": "pm"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "डिलीवरी 22:30 तक आ जाएगी।",
+     "state": "right",
+     "code": "wrong",
+     "request_id": "20261227_1f370c03-5e9d-40bc-8825-802e760b0d4d",
+     "warnings": null,
+     "heard": [
+      "डिलीवरी दस बजकर तीस मिनट तक आ जाएगी।",
+      "डिलीवरी 10:30 तक आ जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "delivery",
+       "label": "22:30",
+       "ok": true,
+       "heard": "डिलीवरी दस बजकर तीस मिनट तक आ जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "डिलीवरी 22:30 तक आ जाएगी।",
+     "state": "right",
+     "code": "wrong",
+     "request_id": "20261227_6dc3c09e-775f-42cf-8df2-c32f2c1dd91e",
+     "warnings": null,
+     "heard": [
+      "डिलीवरी दस बजकर तीस मिनट तक आ जाएगी।",
+      "डिलीवरी 10:30 तक आ जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "delivery",
+       "label": "22:30",
+       "ok": true,
+       "heard": "डिलीवरी दस बजकर तीस मिनट तक आ जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b316f1b1-1ca7-469c-9d08-00ca3ed26cd8",
+     "warnings": null,
+     "heard": [
+      "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "delivery",
+       "label": "22:30",
+       "ok": true,
+       "heard": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_1221ccce-81ed-4633-879c-ba853d130cca",
+     "warnings": null,
+     "heard": [
+      "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "delivery",
+       "label": "22:30",
+       "ok": true,
+       "heard": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-03",
+   "group": "code",
+   "area": "address",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "Deliver to PIN code 560034.",
+   "expected": [
+    {
+     "key": "pin",
+     "label": "560034",
+     "type": "digits",
+     "value": "560034"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "Deliver to PIN code 560034.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b5c7f6dd-da9a-4129-8135-1c72222de756",
+     "warnings": null,
+     "heard": [
+      "Deliver to Pin Code five six zero zero three four"
+     ],
+     "facts": [
+      {
+       "key": "pin",
+       "label": "560034",
+       "ok": true,
+       "heard": "Deliver to Pin Code five six zero zero three four"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "Deliver to PIN code 560034.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_a092c732-dbd4-4203-a534-0ace8a224ff0",
+     "warnings": null,
+     "heard": [
+      "Deliver to Pin Code five six zero zero three four"
+     ],
+     "facts": [
+      {
+       "key": "pin",
+       "label": "560034",
+       "ok": true,
+       "heard": "Deliver to Pin Code five six zero zero three four"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "Deliver to pin code five six zero zero three four.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_d0dd424a-ce49-4efe-82ff-64c3394f5723",
+     "warnings": null,
+     "heard": [
+      "Deliver to Pin Code five six zero zero three four"
+     ],
+     "facts": [
+      {
+       "key": "pin",
+       "label": "560034",
+       "ok": true,
+       "heard": "Deliver to Pin Code five six zero zero three four"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "Deliver to pin code five six zero zero three four.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_5e3c84cf-8c64-4a22-b227-83ffca8eafbc",
+     "warnings": null,
+     "heard": [
+      "Deliver to Pin Code five six zero zero three four"
+     ],
+     "facts": [
+      {
+       "key": "pin",
+       "label": "560034",
+       "ok": true,
+       "heard": "Deliver to Pin Code five six zero zero three four"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code-07",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "खाता नंबर के आखिरी अंक 0472 हैं।",
+   "expected": [
+    {
+     "key": "account",
+     "label": "0472",
+     "type": "digits",
+     "value": "0472"
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "खाता नंबर के आखिरी अंक 0472 हैं।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8b641b74-dcc6-4942-9528-98081e867e10",
+     "warnings": null,
+     "heard": [
+      "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+     ],
+     "facts": [
+      {
+       "key": "account",
+       "label": "0472",
+       "ok": true,
+       "heard": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "खाता नंबर के आखिरी अंक 0472 हैं।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_408dd9cf-107e-42c5-925e-14a5a9a85018",
+     "warnings": null,
+     "heard": [
+      "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+     ],
+     "facts": [
+      {
+       "key": "account",
+       "label": "0472",
+       "ok": true,
+       "heard": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "खाता नंबर के आखिरी अंक शून्य चार सात दो हैं।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_067bf8ae-56df-434b-9868-5604bc74e31c",
+     "warnings": null,
+     "heard": [
+      "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+     ],
+     "facts": [
+      {
+       "key": "account",
+       "label": "0472",
+       "ok": true,
+       "heard": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "खाता नंबर के आखिरी अंक शून्य चार सात दो हैं।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_b89b2bb5-cee7-4577-8b56-5803205ec903",
+     "warnings": null,
+     "heard": [
+      "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+     ],
+     "facts": [
+      {
+       "key": "account",
+       "label": "0472",
+       "ok": true,
+       "heard": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-02",
+   "group": "short",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "text": "See Dr. Rao on the 2nd floor.",
+   "expected": [
+    {
+     "key": "doctor",
+     "label": "Dr.",
+     "type": "word",
+     "any": [
+      "doctor",
+      "डॉक्टर"
+     ]
+    },
+    {
+     "key": "floor",
+     "label": "2nd",
+     "type": "word",
+     "any": [
+      "second",
+      "सेकंड"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "See Dr. Rao on the 2nd floor.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_cd60548a-780c-4e98-885b-6363e15d1930",
+     "warnings": null,
+     "heard": [
+      "See Doctor Rao on the second floor."
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "Dr.",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      },
+      {
+       "key": "floor",
+       "label": "2nd",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "See Dr. Rao on the 2nd floor.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_689ee8df-dfc0-4da8-b22d-b058819c2de6",
+     "warnings": null,
+     "heard": [
+      "See Doctor Rao on the second floor."
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "Dr.",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      },
+      {
+       "key": "floor",
+       "label": "2nd",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "See Doctor Rao on the second floor.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_473baf28-839d-4f40-988a-44e7f74da467",
+     "warnings": null,
+     "heard": [
+      "See Doctor Rao on the second floor."
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "Dr.",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      },
+      {
+       "key": "floor",
+       "label": "2nd",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "See Doctor Rao on the second floor.",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_59000266-1a43-4a4e-a478-0157f7d3a495",
+     "warnings": null,
+     "heard": [
+      "See Doctor Rao on the second floor."
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "Dr.",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      },
+      {
+       "key": "floor",
+       "label": "2nd",
+       "ok": true,
+       "heard": "See Doctor Rao on the second floor."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short-05",
+   "group": "short",
+   "area": "medicine",
+   "harm": "low",
+   "lang": "hi-IN",
+   "text": "डॉ. मेहता का क्लिनिक पहली मंज़िल पर है।",
+   "expected": [
+    {
+     "key": "doctor",
+     "label": "डॉ.",
+     "type": "word",
+     "any": [
+      "डॉक्टर",
+      "doctor"
+     ]
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "डॉ. मेहता का क्लिनिक पहली मंज़िल पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_88c3bc46-2fe0-4941-b3a5-dd59842e1c05",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "डॉ.",
+       "ok": true,
+       "heard": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "डॉ. मेहता का क्लिनिक पहली मंज़िल पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_be4573b0-b047-45a0-95cd-0ee8363f3dfe",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "डॉ.",
+       "ok": true,
+       "heard": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_721fdbbe-cff0-43b8-a6bd-0b9e5f44e89c",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "डॉ.",
+       "ok": true,
+       "heard": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_21428fc5-bf5a-4ca1-affc-0f361398c989",
+     "warnings": null,
+     "heard": [
+      "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+     ],
+     "facts": [
+      {
+       "key": "doctor",
+       "label": "डॉ.",
+       "ok": true,
+       "heard": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mixed-04",
+   "group": "mixed",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "text": "आपकी train platform 9 से जाएगी।",
+   "expected": [
+    {
+     "key": "platform",
+     "label": "9",
+     "type": "number",
+     "value": 9
+    }
+   ],
+   "typed": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "spelled": {
+    "state": "right",
+    "tries": 2,
+    "lost": {},
+    "warnings": []
+   },
+   "mended": null,
+   "recordings": [
+    {
+     "variant": "typed",
+     "take": 1,
+     "text": "आपकी train platform 9 से जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_8112c83c-f962-4d80-a3dc-03eb0443719f",
+     "warnings": null,
+     "heard": [
+      "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "platform",
+       "label": "9",
+       "ok": true,
+       "heard": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "typed",
+     "take": 2,
+     "text": "आपकी train platform 9 से जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_2d8d5d9b-2732-4915-8f77-9eedfd2e4ed3",
+     "warnings": null,
+     "heard": [
+      "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "platform",
+       "label": "9",
+       "ok": true,
+       "heard": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 1,
+     "text": "आपकी ट्रेन प्लेटफ़ॉर्म नौ से जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_bec6f3e3-6390-41df-8953-9e8ad95e2fd5",
+     "warnings": null,
+     "heard": [
+      "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "platform",
+       "label": "9",
+       "ok": true,
+       "heard": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+      }
+     ]
+    },
+    {
+     "variant": "spelled",
+     "take": 2,
+     "text": "आपकी ट्रेन प्लेटफ़ॉर्म नौ से जाएगी।",
+     "state": "right",
+     "code": "right",
+     "request_id": "20261227_abd2837f-cffb-41b3-90bd-006c5fea8b19",
+     "warnings": null,
+     "heard": [
+      "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+     ],
+     "facts": [
+      {
+       "key": "platform",
+       "label": "9",
+       "ok": true,
+       "heard": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

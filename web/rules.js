@@ -58,7 +58,7 @@ export function shrinking(act) {
 
 // The score card, or null unless every number was really counted.
 export function scoreCard(score) {
-  const { lines, wrong, mended, broken } = score ?? {};
-  if (![lines, wrong, mended, broken].every(n => Number.isInteger(n) && n >= 0) || !lines) return null;
-  return [[`${wrong} of ${lines}`, 'lines changed meaning'], [`${mended}`, 'repaired by our fixer'], [`${broken}`, 'broken by our fixer']];
+  const { lines, wrong, spelled, mended, broken } = score ?? {};
+  if (![lines, wrong, spelled, mended, broken].every(n => Number.isInteger(n) && n >= 0) || !lines) return null;
+  return [[`${wrong} of ${lines}`, 'test lines changed meaning'], [`${spelled} of ${wrong}`, 'right when spelled out'], [`${mended} of ${wrong}`, `fixed by our text rules, ${broken || 'none'} broken`]];
 }
