@@ -171,7 +171,8 @@ function joined(items) { // "nineteen oh five", "twenty twenty six", "one one tw
 }
 
 const NUMBER_NAMES = [...NUMBERS.keys()].filter((name) => name.length > 4);
-const unsureNumber = ({ tokens }) => tokens.some(({ w }) => w.length > 4 && !NUMBERS.has(w) && !unitNames.has(w) && NUMBER_NAMES.some((name) => near(w, name)));
+const NOT_NUMBERS = set('night right light might sight fight weight height'); // one letter from "eight"
+const unsureNumber = ({ tokens }) => tokens.some(({ w }) => w.length > 4 && !NOT_NUMBERS.has(w) && !NUMBERS.has(w) && !unitNames.has(w) && NUMBER_NAMES.some((name) => near(w, name)));
 
 // Every place where this number is heard with the right sign, and the answer.
 function findNumber(want, heard, extra = [], longestRow = 1) {

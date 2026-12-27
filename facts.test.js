@@ -86,3 +86,8 @@ test('words, silence and what decides between two transcripts', () => {
   const line = { lang: HI, facts: [{ key: 'a', label: '-₹500', ...money(-500) }] };
   assert.deepEqual(checkFacts(line, ['पाँच सौ रुपये', '₹500']), [{ key: 'a', label: '-₹500', ok: false, heard: 'पाँच सौ रुपये' }]);
 });
+
+test('"at night" is not a misheard eight', () => {
+  const line = { facts: [{ key: 'amount', label: '50 mg', type: 'quantity', value: 50, unit: 'mg' }] };
+  assert.equal(checkFacts(line, ['Take fifteen mg at night.'], 'en-IN')[0].ok, false);
+});

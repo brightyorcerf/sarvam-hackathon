@@ -65,7 +65,7 @@ test('stops at the limit, the 40 lines go first, and carrying on pays for nothin
 });
 
 test('the caps of hunt.js hold for this script too', async () => {
-  await writeFile('out/hunt/requests.log', 'words x\n'.repeat(250) + 'acting x\n'.repeat(248));
+  await writeFile('out/hunt/requests.log', 'words x\n'.repeat(450) + 'acting x\n'.repeat(348));
   assert.equal(await main(['typed', '--spend', '1000'], tools), 1);
   assert.equal(speeches(), 2);
   assert.match(printed.join('\n'), /Room left: 2 speech/);

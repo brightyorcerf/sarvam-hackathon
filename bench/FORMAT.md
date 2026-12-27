@@ -22,7 +22,7 @@ Run them from the repo's main folder, in this order. Add `--first40` to **every*
 
 - **Nothing is paid without `--spend <number>`.** Without it, a command only prints the clips, characters and requests it would use. The number is the most requests this one command may send, retries included.
 - Recording and listening are separate requests, and both cost credits. Prices aren't in the code, so check the balance after a small first run.
-- Speech requests also count against the caps in `hunt.js`: 250 for this script and 500 for everything together. Listening has its own cap of 600.
+- Speech requests also count against the caps in `hunt.js`: 450 for this script and 800 for everything together. Listening has its own cap of 600.
 - If the credits or a limit run out, the command stops and keeps what it has. Run the same command again later: saved clips and transcripts are never paid for twice.
 - A failed request is sent again up to three times, over all runs together. After that the line is left out and named. Refusals because the account is out of credits don't count as failures. A request that timed out may still have been billed, and we can't see that.
 - The model's name comes from `TTS_MODEL` and `PUBLIC_MODEL`, or from `--model`. It is never written to a file or printed.
