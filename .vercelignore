@@ -1,15 +1,11 @@
-# Only the site, the API and the files the API imports are uploaded. This also replaces .gitignore for uploads.
+# Only the show and the bug page go online. This also replaces .gitignore for uploads.
 /*
 !/web
-!/api
-!/cut.js
-!/episode.js
-!/longread.js
-!/words.js
-!/talk.js
-!/package.json
-!/.npmrc
 !/vercel.json
+/web/listen
+/web/stage-demo.html
+/web/episode.json
+/web/audio/*.flac
 *.test.js
 *.md
 .env*

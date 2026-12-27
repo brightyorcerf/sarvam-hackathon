@@ -1,10 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "",
   "buildCommand": null,
   "outputDirectory": "web",
-  "functions": {
-    "api/secret.js": { "maxDuration": 120 },
-    "api/vote.js": { "maxDuration": 15 }
-  }
+  "trailingSlash": true
 }

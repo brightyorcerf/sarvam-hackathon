@@ -2,6 +2,8 @@
 
 **An AI voice can sound perfect and still say the wrong thing.** Kathputli finds the moment it happens, shows it to you, and tells Sarvam what to fix.
 
+**[Watch the show](https://kathputli.vercel.app)** (90 seconds, with sound) · [Hear all eight bugs](https://kathputli.vercel.app/bugs/) · [Report for Sarvam](REPORT.md) · [Video](docs/checkpoint3.mp4)
+
 A *kathputli* is a string puppet. Here the voice is the puppet, and every fact in your message is a string: the dose, the amount, the minus, the time. When the voice loses a fact, its string snaps.
 
 > An app sends: "Take **5-10 ml** twice a day."
@@ -65,4 +67,4 @@ One person listened, and that person made the project. We chose the lines, so th
 
 ## Earlier in the week
 
-`longread.js` and `study/` hold our first test: does a voice stay steady through a 40-minute reading? In 180 clips, none were broken and none skipped a word. `talk.js` is the day 1 voice loop. `cut.js`, `episode.js`, `votes.js` and `api/` belong to a puppet comedy we dropped.
+`longread.js` and `study/` hold our first test: does a voice stay steady through a 40-minute reading? In 180 clips, none were broken and none skipped a word. `talk.js` is the day 1 voice loop. `cut.js`, `episode.js`, `votes.js` and `api/` belong to a puppet comedy we dropped, and are not online.
