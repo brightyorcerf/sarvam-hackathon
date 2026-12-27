@@ -1,0 +1,389 @@
+{
+ "title": "Kyunki Packet Bhi Kabhi Full Tha",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "mummy",
+   "hindi": "कल रात पूरा एक लीटर दूध था! किसने पिया?!",
+   "roman": "Kal raat poora ek litre doodh tha! Kisne piya?!",
+   "english": "There was a full litre of milk last night! Who drank it?!",
+   "takes": {
+    "furious": {
+     "file": "audio/d815d9ac9b43.flac",
+     "cut": 4.94,
+     "end": 8.8,
+     "mood": "angry",
+     "secret": {
+      "hindi": "आज जिसने पिया है ना, उसको चाय नहीं, सिर्फ़ गरम पानी मिलेगा!",
+      "roman": "Aaj jisne piya hai na, usko chai nahi, sirf garam paani milega!",
+      "english": "Whoever drank it gets no tea today. Only hot water!"
+     }
+    },
+    "guilty": {
+     "file": "audio/920e3d388d38.flac",
+     "cut": 5.18,
+     "end": 8.64,
+     "mood": "fear",
+     "secret": {
+      "hindi": "हे भगवान, गिलास अभी भी मेरे पीछे रखा है। कोई मुड़ के ना देख ले।",
+      "roman": "Hey bhagwan, glass abhi bhi mere peeche rakha hai. Koi mud ke na dekh le.",
+      "english": "Oh God, the glass is still right behind me. Nobody turn around."
+     }
+    },
+    "base": {
+     "file": "audio/b28258debf71.flac",
+     "cut": 6.4,
+     "end": 10.42,
+     "mood": "angry",
+     "secret": {
+      "hindi": "मैंने ही पिया है। पहले मैं चिल्लाऊँगी, तो शक मुझ पर नहीं आएगा।",
+      "roman": "Maine hi piya hai. Pehle main chillaungi, toh shak mujh par nahi aayega.",
+      "english": "I drank it. If I shout first, nobody will suspect me."
+     }
+    },
+    "heartbroken": {
+     "file": "audio/b35f19433dfa.flac",
+     "cut": 4.94,
+     "end": 8.4,
+     "mood": "sad",
+     "secret": {
+      "hindi": "मैंने उस दूध से खीर का सपना देखा था। अब सब ख़त्म हो गया।",
+      "roman": "Maine us doodh se kheer ka sapna dekha tha. Ab sab khatam ho gaya.",
+      "english": "I had dreamed of making kheer with that milk. Now it is all over."
+     }
+    },
+    "innocent": {
+     "file": "audio/46eb070a194f.flac",
+     "cut": 5.56,
+     "end": 9.44,
+     "mood": "proud",
+     "secret": {
+      "hindi": "मैं तो बस पूछ रही हूँ। मेरा इससे कोई लेना देना नहीं है। बिल्कुल नहीं।",
+      "roman": "Main toh bas pooch rahi hoon. Mera isse koi lena dena nahi hai. Bilkul nahi.",
+      "english": "I am only asking. It has nothing to do with me. Nothing at all."
+     }
+    }
+   }
+  },
+  {
+   "id": "l2",
+   "who": "papa",
+   "hindi": "मैं तो दूध पीता ही नहीं।",
+   "roman": "Main toh doodh peeta hi nahi.",
+   "english": "I don't even drink milk.",
+   "takes": {
+    "base": {
+     "file": "audio/3522ebcfac87.flac",
+     "cut": 6.5,
+     "end": 8.74,
+     "mood": "plain",
+     "secret": {
+      "hindi": "पैकेट धोकर, सुखाकर, तह करके रख दिया है। कोई सबूत नहीं बचा।",
+      "roman": "Packet dhokar, sukhakar, tah karke rakh diya hai. Koi saboot nahi bacha.",
+      "english": "I washed the packet, dried it and folded it. No evidence left."
+     }
+    },
+    "furious": {
+     "file": "audio/bbea1b7ab3b0.flac",
+     "cut": 3.48,
+     "end": 5.12,
+     "mood": "angry",
+     "secret": {
+      "hindi": "इस घर में शक हमेशा मुझ पर ही क्यों जाता है!",
+      "roman": "Is ghar mein shak hamesha mujh par hi kyun jaata hai!",
+      "english": "Why am I always the suspect in this house!"
+     }
+    },
+    "guilty": {
+     "file": "audio/fef5cc5fda34.flac",
+     "cut": 5.44,
+     "end": 7.2,
+     "mood": "fear",
+     "secret": {
+      "hindi": "डकार मत आना, डकार मत आना, प्लीज़ अभी डकार मत आना।",
+      "roman": "Dakaar mat aana, dakaar mat aana, please abhi dakaar mat aana.",
+      "english": "Don't burp. Don't burp. Please don't burp now."
+     }
+    },
+    "heartbroken": {
+     "file": "audio/e3478c351924.flac",
+     "cut": 5.24,
+     "end": 7.92,
+     "mood": "sad",
+     "secret": {
+      "hindi": "बचपन में माँ मुझे दो गिलास देती थी। अब एक घूँट के लिए छुपना पड़ता है।",
+      "roman": "Bachpan mein Maa mujhe do glass deti thi. Ab ek ghoont ke liye chhupna padta hai.",
+      "english": "Maa used to give me two glasses. Now I have to hide for one sip."
+     }
+    },
+    "innocent": {
+     "file": "audio/403dd02dd090.flac",
+     "cut": 4.36,
+     "end": 7.68,
+     "mood": "proud",
+     "secret": {
+      "hindi": "दूध? ये दूध क्या होता है? मैंने तो नाम भी पहली बार सुना है।",
+      "roman": "Doodh? Ye doodh kya hota hai? Maine toh naam bhi pehli baar suna hai.",
+      "english": "Milk? What is milk? I have never even heard the word."
+     }
+    }
+   }
+  },
+  {
+   "id": "l3",
+   "who": "dadi",
+   "hindi": "बेटा, मेरी उमर में दूध कहाँ हज़म होता है।",
+   "roman": "Beta, meri umar mein doodh kahan hazam hota hai.",
+   "english": "Dear, who can digest milk at my age?",
+   "takes": {
+    "base": {
+     "file": "audio/21ccbde065c9.flac",
+     "cut": 4.32,
+     "end": 7.825,
+     "mood": "sad",
+     "secret": {
+      "hindi": "तीन गिलास पिए। मलाई के साथ।",
+      "roman": "Teen glass piye. Malai ke saath.",
+      "english": "I had three glasses. With the cream."
+     }
+    },
+    "guilty": {
+     "file": "audio/f7eda67181cd.flac",
+     "cut": 3.94,
+     "end": 7.282,
+     "mood": "fear",
+     "secret": {
+      "hindi": "पेट में गुड़गुड़ हो रही है। कहीं आवाज़ बाहर ना आ जाए।",
+      "roman": "Pet mein gudgud ho rahi hai. Kahin aawaaz bahar na aa jaaye.",
+      "english": "My stomach is gurgling. I hope nobody hears it."
+     }
+    },
+    "furious": {
+     "file": "audio/1b269a029913.flac",
+     "cut": 4.56,
+     "end": 8.152,
+     "mood": "angry",
+     "secret": {
+      "hindi": "मैंने इसे पाल पोस के बड़ा किया, और ये मेरे गिलास गिन रहा है!",
+      "roman": "Maine ise paal pos ke bada kiya, aur ye mere glass gin raha hai!",
+      "english": "I raised this boy, and now he counts my glasses!"
+     }
+    },
+    "heartbroken": {
+     "file": "audio/a83b47ce9f24.flac",
+     "cut": 4.82,
+     "end": 8.76,
+     "mood": "sad",
+     "secret": {
+      "hindi": "इसके दादाजी होते, तो मेरे लिए पूरी भैंस ला देते।",
+      "roman": "Iske Dadaji hote, toh mere liye poori bhains la dete.",
+      "english": "If his grandfather were here, he would have bought me the whole buffalo."
+     }
+    },
+    "innocent": {
+     "file": "audio/a69b1c68d663.flac",
+     "cut": 5.24,
+     "end": 8.5,
+     "mood": "proud",
+     "secret": {
+      "hindi": "मैं तो बेचारी बूढ़ी औरत हूँ। मुझे तो ये भी नहीं पता कि फ्रिज कहाँ है।",
+      "roman": "Main toh bechari boodhi aurat hoon. Mujhe toh ye bhi nahi pata ki fridge kahan hai.",
+      "english": "I am just a poor old woman. I don't even know where the fridge is."
+     }
+    }
+   }
+  },
+  {
+   "id": "l4",
+   "who": "mummy",
+   "hindi": "इस घर में कोई सच नहीं बोलता!",
+   "roman": "Is ghar mein koi sach nahi bolta!",
+   "english": "Nobody in this house tells the truth!",
+   "takes": {
+    "base": {
+     "file": "audio/9de0fcdd4470.flac",
+     "cut": 1.98,
+     "end": 4.1,
+     "mood": "angry",
+     "secret": {
+      "hindi": "मैं भी नहीं।",
+      "roman": "Main bhi nahi.",
+      "english": "Me neither."
+     }
+    },
+    "guilty": {
+     "file": "audio/64fac491066e.flac",
+     "cut": 3.16,
+     "end": 5.12,
+     "mood": "fear",
+     "secret": {
+      "hindi": "अगर इन्होंने डस्टबिन देख लिया, तो मैं गई।",
+      "roman": "Agar inhone dustbin dekh liya, toh main gayi.",
+      "english": "If they look in the dustbin, I am finished."
+     }
+    },
+    "furious": {
+     "file": "audio/795b62e64acf.flac",
+     "cut": 5.08,
+     "end": 7.44,
+     "mood": "angry",
+     "secret": {
+      "hindi": "बीस साल से सबको झेल रही हूँ, एक गिलास पी लिया तो क्या हो गया!",
+      "roman": "Bees saal se sabko jhel rahi hoon, ek glass pi liya toh kya ho gaya!",
+      "english": "Twenty years I have put up with them. So what if I drank one glass!"
+     }
+    },
+    "heartbroken": {
+     "file": "audio/b3d67eb6ae98.flac",
+     "cut": 3.32,
+     "end": 5.68,
+     "mood": "sad",
+     "secret": {
+      "hindi": "आज मैंने सबसे झूठ बोला। दूध से भी।",
+      "roman": "Aaj maine sabse jhooth bola. Doodh se bhi.",
+      "english": "I lied to everyone today. Even to the milk."
+     }
+    },
+    "innocent": {
+     "file": "audio/551ed671fc3e.flac",
+     "cut": 4.38,
+     "end": 8.32,
+     "mood": "proud",
+     "secret": {
+      "hindi": "सिर्फ़ मैं सच बोलती हूँ। मुझे तो झूठ बोलना आता ही नहीं।",
+      "roman": "Sirf main sach bolti hoon. Mujhe toh jhooth bolna aata hi nahi.",
+      "english": "Only I tell the truth. I wouldn't even know how to lie."
+     }
+    }
+   }
+  },
+  {
+   "id": "l5",
+   "who": "papa",
+   "hindi": "माँ, आपकी मूँछ सफ़ेद क्यों है?",
+   "roman": "Maa, aapki moochh safed kyun hai?",
+   "english": "Maa, why is your moustache white?",
+   "takes": {
+    "guilty": {
+     "file": "audio/f90f18175e26.flac",
+     "cut": 3.32,
+     "end": 6.72,
+     "mood": "fear",
+     "secret": {
+      "hindi": "माँ पकड़ी गई, तो अगला नंबर मेरा है।",
+      "roman": "Maa pakdi gayi, toh agla number mera hai.",
+      "english": "If Maa gets caught, I am next."
+     }
+    },
+    "base": {
+     "file": "audio/1492d693c372.flac",
+     "cut": 3.74,
+     "end": 6.1,
+     "mood": "fear",
+     "secret": {
+      "hindi": "शुक्र है, मैंने अपनी मूँछ पोंछ ली थी।",
+      "roman": "Shukr hai, maine apni moochh ponchh li thi.",
+      "english": "Thank God I wiped mine."
+     }
+    },
+    "furious": {
+     "file": "audio/be8254f232a8.flac",
+     "cut": 2.86,
+     "end": 5.68,
+     "mood": "angry",
+     "secret": {
+      "hindi": "मुझे एक घूँट मिला, और माँ पूरी बाल्टी पी गई!",
+      "roman": "Mujhe ek ghoont mila, aur Maa poori baalti pi gayi!",
+      "english": "I got one sip, and Maa drank the whole bucket!"
+     }
+    },
+    "heartbroken": {
+     "file": "audio/7210e5b8324f.flac",
+     "cut": 3.88,
+     "end": 6.64,
+     "mood": "sad",
+     "secret": {
+      "hindi": "मेरी अपनी माँ। और मुझे एक बार पूछा तक नहीं।",
+      "roman": "Meri apni Maa. Aur mujhe ek baar poochha tak nahi.",
+      "english": "My own mother. And she didn't even offer me any."
+     }
+    },
+    "innocent": {
+     "file": "audio/5ae2016bc63a.flac",
+     "cut": 6.28,
+     "end": 9.44,
+     "mood": "proud",
+     "secret": {
+      "hindi": "शायद बर्फ़ गिरी होगी। घर के अंदर।",
+      "roman": "Shaayad barf giri hogi. Ghar ke andar.",
+      "english": "Maybe it snowed. Inside the house."
+     }
+    }
+   }
+  },
+  {
+   "id": "l6",
+   "who": "dadi",
+   "hindi": "बेटा, ये मूँछ मैंने धूप में सफ़ेद नहीं की!",
+   "roman": "Beta, ye moochh maine dhoop mein safed nahi ki!",
+   "english": "Dear, I didn't get this white moustache by sitting in the sun!",
+   "takes": {
+    "base": {
+     "file": "audio/eb5238d2ad62.flac",
+     "cut": 5.1,
+     "end": 8.695,
+     "mood": "proud",
+     "secret": {
+      "hindi": "कल सारा इल्ज़ाम बिल्ली पर डाल दूँगी।",
+      "roman": "Kal saara ilzaam billi par daal dungi.",
+      "english": "Tomorrow I will blame it all on the cat."
+     }
+    },
+    "guilty": {
+     "file": "audio/b7d439b2d4ef.flac",
+     "cut": 5.5,
+     "end": 9.369,
+     "mood": "fear",
+     "secret": {
+      "hindi": "पोंछना भूल गई। इतनी सी ग़लती, और सारा खेल ख़त्म।",
+      "roman": "Ponchhna bhool gayi. Itni si galti, aur saara khel khatam.",
+      "english": "I forgot to wipe it. One tiny mistake, and the game is over."
+     }
+    },
+    "furious": {
+     "file": "audio/52190219f25f.flac",
+     "cut": 4.98,
+     "end": 8.413,
+     "mood": "angry",
+     "secret": {
+      "hindi": "अपनी माँ से सवाल? आज से इसका दूध, चाय, लस्सी, सब बंद!",
+      "roman": "Apni Maa se sawaal? Aaj se iska doodh, chai, lassi, sab band!",
+      "english": "He questions his own mother? No more milk, tea or lassi for him!"
+     }
+    },
+    "heartbroken": {
+     "file": "audio/fa259065a77f.flac",
+     "cut": 5.08,
+     "end": 8.847,
+     "mood": "sad",
+     "secret": {
+      "hindi": "आज मूँछ पर सवाल उठा है। कल मेरे लड्डुओं पर उठेगा।",
+      "roman": "Aaj moochh par sawaal utha hai. Kal mere ladduon par uthega.",
+      "english": "Today they question my moustache. Tomorrow it will be my laddus."
+     }
+    },
+    "innocent": {
+     "file": "audio/20f830adc6ff.flac",
+     "cut": 5,
+     "end": 8.586,
+     "mood": "proud",
+     "secret": {
+      "hindi": "मूँछ? कौन सी मूँछ? ये तो बस उमर का असर है।",
+      "roman": "Moochh? Kaun si moochh? Ye toh bas umar ka asar hai.",
+      "english": "Moustache? What moustache? This is just old age."
+     }
+    }
+   }
+  }
+ ]
+}

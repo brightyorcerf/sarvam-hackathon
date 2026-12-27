@@ -136,8 +136,8 @@ async function requestSpeech(settings, onRequest) {
   }
 }
 
-export async function speak(text, { model, speaker, language, take = 1, dir = 'out', onRequest }) {
-  const settings = { model, text, language_code: language, speaker, output_audio_codec: 'wav' };
+export async function speak(text, { model, speaker, language, pace, pitch, take = 1, dir = 'out', onRequest }) {
+  const settings = { model, text, language_code: language, speaker, output_audio_codec: 'wav', pace, pitch }; // unset ones vanish from the JSON, so old clips are still found
   // Take 1 keeps the name used before takes existed, so clips already paid for are found.
   const named = take > 1 ? { ...settings, take } : settings;
   const file = `${createHash('sha256').update(JSON.stringify(named)).digest('hex').slice(0, 16)}.wav`;
