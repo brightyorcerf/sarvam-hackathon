@@ -71,4 +71,4 @@ For the benchmark, one person listened, and that person made the project. The la
 
 ## Earlier in the week
 
-`web/index.html` is our first version of the show: three bugs, played by puppets. `longread.js` and `study/` hold our first test: does a voice stay steady through a 40-minute reading? In 180 clips, none were broken and none skipped a word. `talk.js` is the day 1 voice loop. `cut.js`, `episode.js`, `votes.js`, `api/secret.js` and `api/vote.js` belong to a puppet comedy we dropped, and are not online.
+`web/index.html` is our first version of the show: three bugs, played by puppets. `longread.js` and `study/` hold our first test: does a voice stay steady through a 40-minute reading? In 180 clips, none were broken and none skipped a word. `talk.js` is the day 1 voice loop.

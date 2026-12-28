@@ -124,7 +124,7 @@ if (test) notes('Test mode: nothing is saved.');
 fetch(API).then(reply => reply.ok && reply.json()).then(found => {
   if (!found?.lines) return;
   stats = found;
-  if (test) return;
+  if (test || !found.open) return;
   saving = true;
   notes('We save your answers, language, replays and the time. No names.');
 }).catch(() => {});

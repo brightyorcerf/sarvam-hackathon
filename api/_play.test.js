@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playApi, sortPlays } from './_play.js';
+import { CLOSES, playApi, sortPlays } from './_play.js';
 
-function fakeStore() {
+function fakeStore(now) {
   const files = [];
-  return { files, lists: 0, save: async (pathname) => { files.push({ pathname, uploadedAt: new Date().toISOString() }); }, async list() { this.lists++; return files; } };
+  return { files, lists: 0, save: async (pathname) => { files.push({ pathname, uploadedAt: new Date(now()).toISOString() }); }, async list() { this.lists++; return files; } };
 }
-const start = (now) => { const store = fakeStore(); return { store, api: playApi({ store, ready: () => true, ...(now && { now }) }) }; };
+const CLOSED = Date.parse(CLOSES), start = (now = () => 0) => { const store = fakeStore(now); return { store, api: playApi({ store, ready: () => true, now }) }; };
 const post = (body, ip = '1.1.1.1', type = 'application/json') => new Request('http://x/api/play/', {
   method: 'POST', headers: { 'content-type': type, 'x-real-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body),
 });
@@ -72,7 +72,7 @@ test('one visitor and everyone together have a limit, and counting asks the stor
 
 test('without a working store everything is a plain 503', async () => {
   const off = playApi({ store: {}, ready: () => false });
-  const dead = playApi({ store: { save: async () => { throw new Error('token abc'); }, list: async () => { throw new Error('token abc'); } }, ready: () => true });
+  const dead = playApi({ now: () => 0, store: { save: async () => { throw new Error('token abc'); }, list: async () => { throw new Error('token abc'); } }, ready: () => true });
   for (const api of [off, dead]) {
     for (const res of [await api.GET(), await api.POST(post(english()))]) {
       assert.equal(res.status, 503);
@@ -82,9 +82,22 @@ test('without a working store everything is a plain 503', async () => {
   }
 });
 
-test('counts wrong, not sure and clock answers', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-29T09:30:00Z') }); // the last moment that counts
-  const { store, api } = start();
+test('when voting is over nothing is saved, and the last counts are read once a day', async () => {
+  let clock = CLOSED - 60_000;
+  const { store, api } = start(() => clock);
+  assert.equal((await (await api.GET()).json()).open, true);
+  await api.POST(post(english()));
+  clock = CLOSED + 1;
+  assert.equal((await api.POST(post(english(2)))).status, 410);
+  assert.equal(store.files.length, 1);
+  const { people, open } = await (await api.GET()).json();
+  assert.deepEqual([people, open], [1, false]);
+  clock += 3_600_000; await api.GET();
+  assert.equal(store.lists, 2);
+});
+
+test('counts wrong, not sure and clock answers', async () => {
+  const { store, api } = start(() => CLOSED); // the last moment that counts
   for (const vote of [english(1), first({ answer: null }), hindi(3, 350), hindi(4, 1070), hindi(5, null)].map((v, i) => ({ ...v, id: id(i) }))) assert.equal((await api.POST(post(vote))).status, 200);
   store.files.push({ pathname: store.files[0].pathname.replace(id(0), id(9)), uploadedAt: '2026-12-29T09:30:01.000Z' }); // one second late
   const res = await api.GET(), { people, lines } = await res.json();

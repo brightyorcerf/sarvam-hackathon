@@ -1,12 +1,21 @@
 import rounds from '../web/play/rounds.json' with { type: 'json' };
-import { readBody, reply } from './_redis.js';
 
 // The free store allows 2,000 saves and lists a month, and locks us out for 30 days after that.
 const PER_VISITOR = 30, MOST = 700; // saves. Friends on one wifi, or one phone company, can share an address
-const FRESH = 5 * 60_000; // counts are read from the store this often at most, whatever is asked
+const FRESH = 5 * 60, DAY = 86_400; // seconds. Counts are read from the store this often at most, and once a day when voting is over
 const FOLDER = 'play/';
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const CLOSES = '2026-12-29T15:00:00+05:30'; // also written in web/play/RULES.md
+
+// Small JSON only. Asking for this type also stops other websites from posting through a visitor's browser.
+async function readBody(request) {
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return null;
+  const text = await request.text();
+  if (text.length > 2000) return null;
+  try { return JSON.parse(text); } catch { return null; }
+}
+
+const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 const lines = new Map(rounds.map((r) => [r.id, r]));
 export const isFooled = ({ line, answer }) => answer === null || answer < lines.get(line).low || answer > lines.get(line).high;
@@ -64,21 +73,25 @@ export function playApi({ store, ready, now = Date.now }) {
   // shortcut: these live in one server's memory, so another server starts from zero. Fine for hundreds of players, use a database for more.
   const saves = new Map();
   let all = 0, counts = null, readAt = -Infinity;
+  const closes = Date.parse(CLOSES);
   return {
     async GET() {
       if (!ready()) return reply(503, { error: 'No counts here' });
       try {
-        if (now() - readAt > FRESH) {
+        const open = now() <= closes, fresh = open ? FRESH : DAY;
+        // The first read after closing is always new, so the last votes are in it.
+        if (now() - readAt > fresh * 1000 || (!open && readAt <= closes)) {
           readAt = now(); // before the request, so a failing store is not asked again and again
           counts = store.list(FOLDER).then((files) => countPlays(sortPlays(files).games));
         }
-        return Response.json(await counts, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300' } });
+        return Response.json({ ...await counts, open }, { headers: { 'Cache-Control': `public, max-age=0, s-maxage=${fresh}` } });
       } catch {
         return reply(503, { error: 'No counts right now' });
       }
     },
     async POST(request) {
       if (!ready()) return reply(503, { error: 'Votes are not being saved here' });
+      if (now() > closes) return reply(410, { error: 'Voting is over' });
       try {
         const play = readPlay(await readBody(request));
         if (!play) return reply(400, { error: 'That is not a finished game' });

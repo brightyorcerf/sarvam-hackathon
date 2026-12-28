@@ -2,19 +2,14 @@
 /*
 !/web
 !/vercel.json
-# These say that the api files are modules, and stop npm from running our "prepare" script.
+# This says that the api files are modules.
 !/package.json
-!/.npmrc
 !/api
 /api/*
 !/api/play.js
 !/api/_play.js
-!/api/_redis.js
 !/api/_store.js
-/web/listen
 /web/stage-demo.html
-/web/episode.json
-/web/audio/*.flac
 *.test.js
 *.md
 .env*
