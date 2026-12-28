@@ -1,12 +1,33 @@
 # Report for Sarvam: where the voice misreads text
 
-**Tested:** Sarvam's latest TTS model, December 27, 2026. **By:** one person, for the Year-End Hackathon.
+**Tested:** Sarvam's latest TTS model, December 27 and 28, 2026. **By:** one person, for the Year-End Hackathon.
 
 > **13 of 59 everyday lines were read wrong, with no warning from the API. All 13 were right when we spelled them out.**
 
 So the voice can say every one of these facts. The trouble starts earlier, when symbols and short forms are turned into words.
 
-**`bulbul:v3`, your older voice, already reads 7 of these 13 lines right**, including all 5 number ranges. So our main request is: bring that reading to the new voice.
+**It happens in every language we tried.** Six common patterns in 11 languages: **65 of 66 came out wrong**, and all 65 were right when spelled out.
+
+**So our main request is: turn symbols and short forms into words before the voice speaks, in all 11 languages.**
+
+## The same mistakes in 11 languages
+
+| The text | Wrong in | What the new voice says | `bulbul:v3` on the ones that failed |
+|---|---|---|---|
+| `5-10 ml` | 11 of 11 | "five one zero ml" | right in Hindi and English, wrong in 7, unsure in 2 |
+| `₹5L` | 11 of 11 | "five rupees L" | wrong in all 11 |
+| `-₹500` | 11 of 11 | "five hundred rupees" | wrong in all 11 |
+| `O-` blood | 11 of 11 | "O blood" | wrong in 8, unsure in 2, one not recorded |
+| `8:30 PM` | 10 of 11 | "eight thirty", with no morning or evening. English is right | wrong in all 10 |
+| `1/2 tablet` | 11 of 11 | "one by two tablet" | right in Hindi and English, wrong in 8, one not recorded |
+
+**What works:** `25%`, a 4-digit OTP and `500 mg` were right in all 11 languages. `₹1,250` was right in 10. In Kannada it lost the fifty in both recordings, which is a lead and not yet a proven bug.
+
+A cell is wrong only if two recordings were both wrong, and both of Saaras's transcripts showed it. **Code judged all of this. We wrote the sentences ourselves, and no native speaker has checked them.** Three cells moved from unsure to wrong when we changed a rule after seeing transcripts: Kannada `₹1,250`, Punjabi `O-` and Odia `1/2`. "One by two" can mean a half in casual speech, so it is the weakest of the six. In 12 cells the API sent a general quality notice, which didn't name the problem. Everything is in [`langs.json`](bench/results/langs.json).
+
+## What the older voices do
+
+`bulbul:v3` reads 7 of the 13 lines right, including all 5 number ranges. Those lines are Hindi and English. The table above shows that its reading doesn't carry over to the other nine languages, so copying it would not be enough.
 
 | The same 13 lines, as typed | Right | Wrong | Unsure |
 |---|---|---|---|
@@ -16,7 +37,7 @@ So the voice can say every one of these facts. The trouble starts earlier, when 
 
 **A correction.** The first version of this report compared the new voice with `bulbul:v4-flash`, but we had left off its text clean-up switch, `enable_preprocessing`. It is off by default. We ran the 13 lines again with it on, once each. It said the same words on every line, with 10 clear mistakes. The switch changed no result on `bulbul:v3` either. Your docs say it has no effect on the new voice. We also said the two voices seemed to share a step. We can't show that, so we took it out.
 
-These are one recording per line and setting, judged by code from transcripts. **Nobody has listened to them.** We ran only the 13 lines the new voice got wrong, so this doesn't show that `bulbul:v3` is better overall.
+These are one recording per line and setting, judged by code from transcripts. **Nobody has listened to them.** We ran only the 13 lines the new voice got wrong, so this doesn't show that `bulbul:v3` is better overall. In the language test, `bulbul:v4-flash` with the switch on did read `5-10 ml` right in Hindi and English, so its result depends on the line.
 
 ## What to fix, most useful first
 
@@ -29,7 +50,16 @@ These are one recording per line and setting, judged by code from transcripts. *
 
 `15-20 मिनट` was a line about taking insulin before a meal. `7-10 दिन` was how long to take a syrup.
 
-**Two more, from our bug hunt, not in the 59:** the minus is dropped in `O-` (10 of 10 tries) and in `-₹500` (10 of 10).
+**The worst from our bug hunt, not in the 59.** We have [26 distinct bugs](https://bulbul-says.vercel.app/bugs/), each repeated 5 to 10 times:
+
+| The text | What the new voice says | Tries | Checked by |
+|---|---|---|---|
+| `.5 mg` | "five milligram", ten times the dose | 10 of 10 | code |
+| `½ tablet` | "tablet", with no half | 10 of 10 | code |
+| `O-` blood | "O blood" | 10 of 10 | a person |
+| `-₹500` | "five hundred rupees" | 10 of 10 | a person |
+| `−5°C`, with a real minus sign | "five degree Celsius" | 10 of 10 | code |
+| `₹500 Dr.` on a statement | "five hundred rupees, Doctor" | 10 of 10 | code |
 
 **The smallest piece that breaks it.** We removed words until only the trigger was left. `5-10`, `O-` and `-₹500` each fail completely on their own, so you can repeat these bugs with one tiny request.
 
@@ -46,7 +76,7 @@ We wrote a small fixer from bugs we already knew, and froze it before recording 
 
 ## Repeat it
 
-- The [bug page](https://bulbul-says.vercel.app/bugs/) has 8 bugs with clips, exact requests and request IDs.
+- The [bug page](https://bulbul-says.vercel.app/bugs/) has 26 bugs with clips, exact requests and request IDs. A person has heard 12 of them, and code checked the rest. [`bugs.json`](bench/results/bugs.json) has every take of the 18 newest.
 - [`bench/results/new-voice.json`](bench/results/new-voice.json) has the request ID, the transcript and the verdict for all 266 recordings.
 - [`bench/results/fair.json`](bench/results/fair.json) has the same for the 39 recordings of the two public voices, with the exact settings. `fair.js` makes them.
 - `node bench.js compare <old results> <new results>` checks a new model, and fails if any medicine or money line got worse.
@@ -72,4 +102,4 @@ We wrote a small fixer from bugs we already knew, and froze it before recording 
 
 ## Others who found some of these first
 
-[vaani-bench](https://github.com/ATREAY/vaani-bench) reported the dropped AM and PM, the lost minus on money and the lost dash in ranges. [Anomaly](https://github.com/srishtipandey1/Anomaly) reported "5-10" in Hindi, and that `bulbul:v3` reads ranges like `10-15 mg` correctly. We tested each one ourselves.
+[vaani-bench](https://github.com/ATREAY/vaani-bench) reported the dropped AM and PM, the lost minus on money and the lost dash in ranges. [Anomaly](https://github.com/srishtipandey1/Anomaly) reported "5-10" in Hindi, and that `bulbul:v3` reads ranges like `10-15 mg` correctly. [vox-trace](https://github.com/kBrutal/vox-trace) reported several of the newer ones, such as the hidden character in an amount and `/-` after a price. The bug page names who was first on each. We tested each one ourselves.

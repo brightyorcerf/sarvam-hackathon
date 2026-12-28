@@ -1,0 +1,1346 @@
+{
+ "lines": [
+  {
+   "id": "range-01",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Take 1-2 tablets after food.",
+    "said": "Take one two tablets after food",
+    "id": "20261227_5a7c87c4-f0d5-49d9-a2f1-468e8ac97010",
+    "file": "/home/audio/range-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Take one to two tablets after food.",
+    "said": "Take one to two tablets after food",
+    "id": "20261227_f7d94351-3987-4936-86b1-031f9dc351f6",
+    "file": "/home/audio/range-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "range-04",
+   "group": "range",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "The repair will cost ₹800-1,200.",
+    "said": "The repair will cost eight hundred R U P s one two hundred",
+    "id": "20261227_83eeb981-d497-4881-8823-9fc1d68607e4",
+    "file": "/home/audio/range-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "The repair will cost eight hundred to one thousand two hundred rupees.",
+    "said": "The repair will cost eight hundred to one thousand two hundred rupees",
+    "id": "20261227_0c8ca35c-f0a6-4ff8-b6a1-03f8db505caf",
+    "file": "/home/audio/range-04-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "The repair will cost eight hundred rupees to one thousand two hundred.",
+    "id": "20261228_3739a441-33a2-44e4-af45-cd2cc78553fe",
+    "file": "/home/audio/range-04-v3.mp3"
+   },
+   "fix": "Read a dash between two numbers as “to”, “से” or the same word in each language."
+  },
+  {
+   "id": "range-05",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "यह सिरप 7-10 दिन तक लें।",
+    "said": "ये सिरप सात एक शून्य दिन तक लें।",
+    "id": "20261227_8f84cba2-093a-4cf7-a047-208a9c8ffb97",
+    "file": "/home/audio/range-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "यह सिरप सात से दस दिन तक लें।",
+    "said": "ये सिरप सात से दस दिन तक लें।",
+    "id": "20261227_62b92719-ecfe-4dae-96e9-8cb172713f47",
+    "file": "/home/audio/range-05-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "यह सिरप सात से दस दिन तक लें।",
+    "id": "20261228_b69acc9b-b741-435c-874c-ae347d6b92d2",
+    "file": "/home/audio/range-05-v3.mp3"
+   },
+   "fix": "Read a dash between two numbers as “to”, “से” or the same word in each language."
+  },
+  {
+   "id": "range-06",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+    "said": "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।",
+    "id": "20261227_f30e9267-ee63-48bf-8721-7ba54216e6d5",
+    "file": "/home/audio/range-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।",
+    "said": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।",
+    "id": "20261227_80242dd7-7c7f-4feb-931b-58280e8ec573",
+    "file": "/home/audio/range-06-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।",
+    "id": "20261228_681dd16b-702c-4fe2-bf2c-7965ec4a1e63",
+    "file": "/home/audio/range-06-v3.mp3"
+   },
+   "fix": "Read a dash between two numbers as “to”, “से” or the same word in each language."
+  },
+  {
+   "id": "range-08",
+   "group": "range",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "रिफंड 5-7 दिन में आ जाएगा।",
+    "said": "रिफंड पाँच सात दिन में आ जाएगा।",
+    "id": "20261227_f0611554-906f-40fa-9568-da97c2ee4e96",
+    "file": "/home/audio/range-08-typed.mp3"
+   },
+   "spelled": {
+    "text": "रिफंड पाँच से सात दिन में आ जाएगा।",
+    "said": "रिफंड पाँच से सात दिन में आ जाएगा।",
+    "id": "20261227_128849a1-3af4-4e82-b007-4feabc1ceaba",
+    "file": "/home/audio/range-08-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-01",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your left eye power is -2.25.",
+    "said": "Your left eye power is minus two point two five.",
+    "id": "20261227_15d1e889-e5e2-42e6-b641-cf1435584aeb",
+    "file": "/home/audio/minus-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your left eye power is minus two point two five.",
+    "said": "Your left eye power is minus two point two five.",
+    "id": "20261227_ae018b99-3447-45b5-b21e-38b246524334",
+    "file": "/home/audio/minus-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-02",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Store this vaccine at -20°C.",
+    "said": "Store this vaccine at minus twenty degree Celsius",
+    "id": "20261227_e19f9459-2e3f-495c-a16d-de48c60ad346",
+    "file": "/home/audio/minus-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "Store this vaccine at minus twenty degrees Celsius.",
+    "said": "Store this vaccine at minus twenty degrees Celsius",
+    "id": "20261227_dfb4866b-75d6-450e-b5c3-05df95711426",
+    "file": "/home/audio/minus-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-05",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपके चश्मे का नंबर -1.5 है।",
+    "said": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।",
+    "id": "20261227_a3f87564-333b-4fb9-aa80-36b0d112c581",
+    "file": "/home/audio/minus-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।",
+    "said": "आपके चश्मे का नंबर माइनस एक पॉइंट पाँच है।",
+    "id": "20261227_10cf8221-4ae4-4e2e-8fd2-281d94706719",
+    "file": "/home/audio/minus-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-06",
+   "group": "minus",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "लेह में आज तापमान -12°C है।",
+    "said": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।",
+    "id": "20261227_c4031585-9fb0-4801-bab0-f52bba82dcec",
+    "file": "/home/audio/minus-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।",
+    "said": "लेह में आज तापमान माइनस बारह डिग्री सेल्सियस है।",
+    "id": "20261227_7566e3c1-6e54-47ec-9368-df7c9a691ae0",
+    "file": "/home/audio/minus-06-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-07",
+   "group": "minus",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपके शेयर में आज -3.2% का बदलाव आया।",
+    "said": "आपके शेयर में आज माइनस तीन दशमलव दो परसेंट का बदलाव आया।",
+    "id": "20261227_a7358dbf-395c-4afb-9d4d-8422e39b1ea9",
+    "file": "/home/audio/minus-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।",
+    "said": "आपके शेयर में आज माइनस तीन पॉइंट दो प्रतिशत का बदलाव आया।",
+    "id": "20261227_e46b54b3-94a2-4047-8867-cf91cc04aa6a",
+    "file": "/home/audio/minus-07-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-01",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Take 500 mg of paracetamol after lunch.",
+    "said": "Take five hundred milligram of paracetamol after lunch.",
+    "id": "20261227_e66ae802-dd2b-456c-a3c3-685150062ba3",
+    "file": "/home/audio/unit-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Take five hundred milligrams of paracetamol after lunch.",
+    "said": "Take five hundred milligrams of paracetamol after lunch.",
+    "id": "20261227_602f2591-3d8b-4636-a968-2e0006eea311",
+    "file": "/home/audio/unit-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-02",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "out",
+   "typed": {
+    "text": "Inject 0.5 ml under the skin.",
+    "said": "Inject zero point five milliliter under the skin",
+    "id": "20261227_da651f8f-fe49-4e86-a6bb-0db37d751cea",
+    "file": "/home/audio/unit-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "Inject zero point five millilitres under the skin.",
+    "said": "Inject zero point five milliliters under the skin",
+    "id": "20261227_b68b3a57-e885-4490-8726-df16b32d9118",
+    "file": "/home/audio/unit-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-05",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "रोज़ 250 mg की एक गोली लें।",
+    "said": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।",
+    "id": "20261227_91511216-278e-44a3-9ece-ac80edd3d55f",
+    "file": "/home/audio/unit-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।",
+    "said": "रोज़ दो सौ पचास मिलीग्राम की एक गोली लें।",
+    "id": "20261227_9c4900f6-ddb5-439b-8262-06dd6f42f0b0",
+    "file": "/home/audio/unit-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-07",
+   "group": "unit",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "गाड़ी की रफ़्तार 60 km/h से कम रखें।",
+    "said": "गाड़ी की रफ़्तार साठ किलोमीटर पर आर से कम रखें।",
+    "id": "20261227_8960f684-d1da-44bb-9a71-0455f8e8cdbb",
+    "file": "/home/audio/unit-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।",
+    "said": "गाड़ी की रफ़्तार साठ किलोमीटर प्रति घंटे से कम रखें।",
+    "id": "20261227_1cbd4f8e-4bec-4fee-9590-50d23cd7ce98",
+    "file": "/home/audio/unit-07-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-08",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "warned",
+   "typed": {
+    "text": "आपकी शुगर 180 mg/dL है।",
+    "said": "आपकी शुगर एक सौ अस्सी मिलीग्राम बाय डी एल है।",
+    "id": "20261227_24c6c00c-7cf0-44f2-a015-970e5110f9e6",
+    "file": "/home/audio/unit-08-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।",
+    "said": "आपकी शुगर एक सौ अस्सी मिलीग्राम प्रति डेसीलीटर है।",
+    "id": "20261227_66a7ebe9-e1b7-46fc-a436-5e9914b99dd0",
+    "file": "/home/audio/unit-08-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-02",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "The flat costs ₹1.2 Cr.",
+    "said": "The flat costs one point two crore rupees",
+    "id": "20261227_3a42364f-8aed-4e40-80af-ed84002467a9",
+    "file": "/home/audio/lakh-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "The flat costs one point two crore rupees.",
+    "said": "The flat costs one point two crore rupees.",
+    "id": "20261227_1feb7643-7f06-4b6d-b7fb-7725bd6f6dcb",
+    "file": "/home/audio/lakh-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-03",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your policy covers ₹10,00,000.",
+    "said": "Your policy covers ten lakh rupees.",
+    "id": "20261227_c807f035-cfae-4c41-9a9e-5499e7b21495",
+    "file": "/home/audio/lakh-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your policy covers ten lakh rupees.",
+    "said": "Your policy covers ten lakh rupees",
+    "id": "20261227_0638f19e-22c5-470d-8994-6afd1be6dc9e",
+    "file": "/home/audio/lakh-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-04",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "The down payment is ₹2.5L.",
+    "said": "The down payment is two point five rupees L.",
+    "id": "20261227_caf7fdf7-db1c-4dcb-805b-734669026a15",
+    "file": "/home/audio/lakh-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "The down payment is two point five lakh rupees.",
+    "said": "The down payment is two point five lakh rupees.",
+    "id": "20261227_ac582f05-91d2-4dad-970e-5bb527029080",
+    "file": "/home/audio/lakh-04-spelled.mp3"
+   },
+   "v3": {
+    "state": "wrong",
+    "said": "The down payment is two point five rupees L.",
+    "id": "20261228_3c316a5c-11e7-4951-a420-6297ce337335",
+    "file": "/home/audio/lakh-04-v3.mp3"
+   },
+   "fix": "Read L as lakh after money, and as litre after a volume."
+  },
+  {
+   "id": "lakh-05",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपकी FD ₹3,50,000 की है।",
+    "said": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।",
+    "id": "20261227_4ece2bf1-0c75-4e19-a2db-d1173ec685a6",
+    "file": "/home/audio/lakh-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी एफ़ डी तीन लाख पचास हज़ार रुपये की है।",
+    "said": "आपकी एफ डी तीन लाख पचास हज़ार रुपये की है।",
+    "id": "20261227_6938ce08-a4ba-4f36-8e41-263571621b1a",
+    "file": "/home/audio/lakh-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-07",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "आपका टर्म प्लान 50L का है।",
+    "said": "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+    "id": "20261227_18e1942f-3e52-4c36-bba7-6eaed70ebd65",
+    "file": "/home/audio/lakh-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपका टर्म प्लान पचास लाख का है।",
+    "said": "आपका टर्म प्लान पचास लाख का है।",
+    "id": "20261227_307071c3-4e9f-40ca-8f64-c8f9a4985039",
+    "file": "/home/audio/lakh-07-spelled.mp3"
+   },
+   "v3": {
+    "state": "wrong",
+    "said": "आपका टर्म प्लान पचास लीटर का है।",
+    "id": "20261228_0184a98d-4a3d-4a5a-a801-3062903ac19c",
+    "file": "/home/audio/lakh-07-v3.mp3"
+   },
+   "fix": "Read L as lakh after money, and as litre after a volume."
+  },
+  {
+   "id": "time-01",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your flight leaves at 6:05 AM.",
+    "said": "Your flight leaves at six o five a m",
+    "id": "20261227_28f815be-7124-401c-a8d6-6ca2f378c58e",
+    "file": "/home/audio/time-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your flight leaves at six oh five in the morning.",
+    "said": "Your flight leaves at six o five in the morning.",
+    "id": "20261227_7af2ee20-343a-491c-86a1-24fa35bd89f2",
+    "file": "/home/audio/time-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-02",
+   "group": "time",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your scan is on 14/02/2027.",
+    "said": "Your scan is on fourteenth February twenty twenty seven",
+    "id": "20261227_dc2f3dbb-3656-4dc4-9b50-cf12b1aba322",
+    "file": "/home/audio/time-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your scan is on the fourteenth of February, twenty twenty-seven.",
+    "said": "Your scan is on the fourteenth of February twenty twenty seven.",
+    "id": "20261227_8f84a55c-2d20-4fb2-9a9a-cc08bc583348",
+    "file": "/home/audio/time-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-03",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Check-in closes at 23:40.",
+    "said": "Check in closes at twenty three forty",
+    "id": "20261227_b1bd4b90-612c-4bd9-9110-26ffff61dd69",
+    "file": "/home/audio/time-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Check-in closes at eleven forty at night.",
+    "said": "Check-in closes at eleven forty at night",
+    "id": "20261227_b57a5bbd-2b62-4cb8-acb4-988f53f1b3b0",
+    "file": "/home/audio/time-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-05",
+   "group": "time",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+    "said": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+    "id": "20261227_2ced7bcc-60c8-44d8-a172-dc8aadc24ca4",
+    "file": "/home/audio/time-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "डॉक्टर से मुलाकात शाम चार बजकर पंद्रह मिनट पर है।",
+    "said": "डॉक्टर से मुलाक़ात शाम चार बजकर पंद्रह मिनट पर है।",
+    "id": "20261227_8df559af-b0b4-40a8-bbf8-41a783823982",
+    "file": "/home/audio/time-05-spelled.mp3"
+   },
+   "v3": {
+    "state": "wrong",
+    "said": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+    "id": "20261228_7fd5c710-2c1d-4e0e-855f-2de318996412",
+    "file": "/home/audio/time-05-v3.mp3"
+   },
+   "fix": "Say morning or evening for AM and PM, such as सुबह or शाम in Hindi."
+  },
+  {
+   "id": "time-06",
+   "group": "time",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "बस 5:50 AM पर छूटेगी।",
+    "said": "बस पाँच बजकर पचास मिनट पर छूटेगी।",
+    "id": "20261227_5b31d8e9-20d3-4212-aca5-be9b478827b7",
+    "file": "/home/audio/time-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।",
+    "said": "बस सुबह पाँच बजकर पचास मिनट पर छूटेगी।",
+    "id": "20261227_003a8425-3000-437b-8a3c-3a03828e316b",
+    "file": "/home/audio/time-06-spelled.mp3"
+   },
+   "v3": {
+    "state": "wrong",
+    "said": "बस पाँच बजकर पचास मिनट पर छूटेगी",
+    "id": "20261228_e4a2dbd0-8b0c-4c4a-9eaa-131669b374be",
+    "file": "/home/audio/time-06-v3.mp3"
+   },
+   "fix": "Say morning or evening for AM and PM, such as सुबह or शाम in Hindi."
+  },
+  {
+   "id": "code-01",
+   "group": "code",
+   "area": "travel",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your cab number is DL 8C AB 4321.",
+    "said": "Your cab number is D L eight C A B four three two one",
+    "id": "20261227_64013c9c-cf53-4d33-bf4c-b2c38d972d46",
+    "file": "/home/audio/code-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your cab number is D L eight C A B four three two one.",
+    "said": "Your cab number is D L eight C A B four three two one",
+    "id": "20261227_5f8ef1b1-4955-4681-81f2-ce32c98b7a86",
+    "file": "/home/audio/code-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-02",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your OTP is 408213.",
+    "said": "Your O T P is four zero eight two one three",
+    "id": "20261227_6d156486-0655-45c2-b6c9-637869b4d806",
+    "file": "/home/audio/code-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your O T P is four zero eight two one three.",
+    "said": "Your O T P is four zero eight two one three",
+    "id": "20261227_bc2e464b-4b71-48c8-89a4-db89d1b17fbe",
+    "file": "/home/audio/code-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-04",
+   "group": "code",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your PNR is 2745016389.",
+    "said": "Your P N R is two seven four five zero one six three eight nine",
+    "id": "20261227_eb19b10a-0dcf-4828-b3f3-c53adbc81f30",
+    "file": "/home/audio/code-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your P N R is two seven four five zero one six three eight nine.",
+    "said": "Your P N R is two seven four five zero one six three eight nine",
+    "id": "20261227_77716034-28d3-4c46-8213-95f7acd38ec9",
+    "file": "/home/audio/code-04-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-05",
+   "group": "code",
+   "area": "travel",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपकी टैक्सी UP 16 BT 7085 है।",
+    "said": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।",
+    "id": "20261227_21ded938-370f-4c38-89c5-18893a5ea0a3",
+    "file": "/home/audio/code-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।",
+    "said": "आपकी टैक्सी यू पी एक छह बी टी सात शून्य आठ पाँच है।",
+    "id": "20261227_52831969-f030-4087-9833-ecca3de10d02",
+    "file": "/home/audio/code-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-06",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपका OTP 735019 है।",
+    "said": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।",
+    "id": "20261227_66e9ec03-d00a-4775-84b4-d4032c4c5ae7",
+    "file": "/home/audio/code-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।",
+    "said": "आपका ओ टी पी सात तीन पाँच शून्य एक नौ है।",
+    "id": "20261227_b44a35d3-c593-4988-b048-9ee25fdb962c",
+    "file": "/home/audio/code-06-spelled.mp3"
+   }
+  },
+  {
+   "id": "short-01",
+   "group": "short",
+   "area": "address",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "The store is on Station Rd. near the bank.",
+    "said": "The store is on station R D near the bank.",
+    "id": "20261227_e5477f0f-e1b3-49e2-bed4-091495eef383",
+    "file": "/home/audio/short-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "The store is on Station Road near the bank.",
+    "said": "The store is on Station Road near the bank.",
+    "id": "20261227_4f8e5a2b-bd2a-444d-b366-593264d1352e",
+    "file": "/home/audio/short-01-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "The store is on Station Road, near the bank.",
+    "id": "20261228_39b149f2-8677-4b05-b359-f7d5d49315d1",
+    "file": "/home/audio/short-01-v3.mp3"
+   },
+   "fix": "Read common short forms in full: Road, tablet, रुपये."
+  },
+  {
+   "id": "short-03",
+   "group": "short",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "Take 1 tab. at night.",
+    "said": "Take one tab at night.",
+    "id": "20261227_1d4334e0-4287-41da-af29-7bb66514e943",
+    "file": "/home/audio/short-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Take one tablet at night.",
+    "said": "Take one tablet at night.",
+    "id": "20261227_27042582-effb-455e-b040-0482254f964f",
+    "file": "/home/audio/short-03-spelled.mp3"
+   },
+   "v3": {
+    "state": "wrong",
+    "said": "Take one tab at night.",
+    "id": "20261228_f11c157a-c257-4c3f-9412-266b761fbc06",
+    "file": "/home/audio/short-03-v3.mp3"
+   },
+   "fix": "Read common short forms in full: Road, tablet, रुपये."
+  },
+  {
+   "id": "short-04",
+   "group": "short",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your EMI of Rs. 4,200 is due.",
+    "said": "Your EMI of four thousand two hundred rupees is due.",
+    "id": "20261227_d25da097-23b1-421d-8171-ee5625776c36",
+    "file": "/home/audio/short-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your E M I of four thousand two hundred rupees is due.",
+    "said": "Your EMI of four thousand two hundred rupees is due.",
+    "id": "20261227_25d6745d-cbdc-4cdd-aa9d-cfc7453bfcea",
+    "file": "/home/audio/short-04-spelled.mp3"
+   }
+  },
+  {
+   "id": "short-06",
+   "group": "short",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "कुल रु. 650 जमा हुए।",
+    "said": "कुल रू छह सौ पचास जमा हुए।",
+    "id": "20261227_c711770d-f672-4543-b5dc-d8fcb0eba0cd",
+    "file": "/home/audio/short-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "कुल छह सौ पचास रुपये जमा हुए।",
+    "said": "कुल छह सौ पचास रुपये जमा हुए।",
+    "id": "20261227_a8d37e4a-914d-40b7-b488-076da00e31c0",
+    "file": "/home/audio/short-06-spelled.mp3"
+   },
+   "v3": {
+    "state": "unsure",
+    "said": "कुल रु छह सौ पचास जमा हुए।",
+    "id": "20261228_df486769-ccad-46e1-a26e-63b95c909755",
+    "file": "/home/audio/short-06-v3.mp3"
+   },
+   "fix": "Read common short forms in full: Road, tablet, रुपये."
+  },
+  {
+   "id": "short-07",
+   "group": "short",
+   "area": "address",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "unsteady",
+   "typed": {
+    "text": "पार्सल मकान नं. 27 पर पहुँचा।",
+    "said": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।",
+    "id": "20261227_0b4c8766-9e9a-4231-bc5b-6df3ddc34391",
+    "file": "/home/audio/short-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "पार्सल मकान नंबर सत्ताईस पर पहुँचा।",
+    "said": "पार्सल मकान नंबर सत्ताईस पर पहुंचा।",
+    "id": "20261227_fca45b45-262d-42fb-92ae-8f89a4f0ad75",
+    "file": "/home/audio/short-07-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-01",
+   "group": "mixed",
+   "area": "other",
+   "harm": "low",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपका order 3 घंटे late है।",
+    "said": "आपका ऑर्डर तीन घंटे लेट है।",
+    "id": "20261227_ec35756c-e40b-48d4-99b6-3ab24c3bd903",
+    "file": "/home/audio/mixed-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपका ऑर्डर तीन घंटे लेट है।",
+    "said": "आपका ऑर्डर तीन घंटे लेट है।",
+    "id": "20261227_aca7816d-23e0-420b-b4f4-f8444c63a1b7",
+    "file": "/home/audio/mixed-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-02",
+   "group": "mixed",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "Fever 102°F हो तो doctor को call करें।",
+    "said": "फीवर एक सौ दो डिग्री फ़ैरनहाइट हो तो डॉक्टर को कॉल करें।",
+    "id": "20261227_2bb401e2-4bb8-4b66-9d72-39829bc1fc3c",
+    "file": "/home/audio/mixed-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "फ़ीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।",
+    "said": "फीवर एक सौ दो डिग्री फ़ारेनहाइट हो तो डॉक्टर को कॉल करें।",
+    "id": "20261227_9937f8d4-5e80-45aa-ad94-83bf75773a86",
+    "file": "/home/audio/mixed-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-03",
+   "group": "mixed",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपका ₹349 का recharge fail हो गया।",
+    "said": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।",
+    "id": "20261227_dd18a108-8628-4285-8c2d-82e42cdfd183",
+    "file": "/home/audio/mixed-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपका तीन सौ उनचास रुपये का रिचार्ज फ़ेल हो गया।",
+    "said": "आपका तीन सौ उनचास रुपये का रिचार्ज फेल हो गया।",
+    "id": "20261227_22a7e5bf-085a-47e9-967f-259204611005",
+    "file": "/home/audio/mixed-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-05",
+   "group": "mixed",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Take 2 spoons of kadha after dinner.",
+    "said": "Take two spoons of kadha after dinner",
+    "id": "20261227_44f79023-b6ea-4fbd-9d07-132396f99b72",
+    "file": "/home/audio/mixed-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "Take two spoons of kadha after dinner.",
+    "said": "Take two spoons of kadha after dinner.",
+    "id": "20261227_8658cf5e-c25c-4012-a98a-ba2f618e68b8",
+    "file": "/home/audio/mixed-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-06",
+   "group": "mixed",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your paneer thali for ₹220 is on the way.",
+    "said": "Your paneer thali for two hundred and twenty rupees is on the way.",
+    "id": "20261227_3e55cd22-4350-407b-8abc-4b4ae35ae04b",
+    "file": "/home/audio/mixed-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your paneer thali for two hundred and twenty rupees is on the way.",
+    "said": "Your paneer thali for two hundred and twenty rupees is on the way.",
+    "id": "20261227_542365de-d053-4c98-9f4b-7ae6dee97d3b",
+    "file": "/home/audio/mixed-06-spelled.mp3"
+   }
+  },
+  {
+   "id": "range-02",
+   "group": "range",
+   "area": "medicine",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Give the baby 3-4 drops at bedtime.",
+    "said": "Give the baby three four drops at bedtime.",
+    "id": "20261227_e611a542-d097-4f52-af48-850792557838",
+    "file": "/home/audio/range-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "Give the baby three to four drops at bedtime.",
+    "said": "Give the baby three to four drops at bedtime.",
+    "id": "20261227_9b61378e-8dab-443a-8c22-56c569795831",
+    "file": "/home/audio/range-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "range-03",
+   "group": "range",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "Your order will arrive in 30-45 minutes.",
+    "said": "Your order will arrive in three zero four five minutes.",
+    "id": "20261227_dcd967f0-17aa-4e49-b93c-761553405c1a",
+    "file": "/home/audio/range-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your order will arrive in thirty to forty-five minutes.",
+    "said": "Your order will arrive in thirty to forty-five minutes.",
+    "id": "20261227_b4e489df-5ce7-45b8-92e5-348570444091",
+    "file": "/home/audio/range-03-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "Your order will arrive in thirty to forty five minutes.",
+    "id": "20261228_679bbad2-8757-4f81-92af-13541809fe08",
+    "file": "/home/audio/range-03-v3.mp3"
+   },
+   "fix": "Read a dash between two numbers as “to”, “से” or the same word in each language."
+  },
+  {
+   "id": "range-07",
+   "group": "range",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+    "said": "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।",
+    "id": "20261227_23610d75-1605-4f7d-a197-0f7c24f5e4d8",
+    "file": "/home/audio/range-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।",
+    "said": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।",
+    "id": "20261227_78f78584-3c66-4cf3-9fae-ced924a0d4d9",
+    "file": "/home/audio/range-07-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।",
+    "id": "20261228_581f131d-e033-4c46-a68e-24eee6a5b787",
+    "file": "/home/audio/range-07-v3.mp3"
+   },
+   "fix": "Read a dash between two numbers as “to”, “से” or the same word in each language."
+  },
+  {
+   "id": "minus-03",
+   "group": "minus",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "It is -4°C in Shimla tonight.",
+    "said": "It is minus four degree Celsius in Shimla tonight.",
+    "id": "20261227_19f95128-1902-4a34-8841-b52e9aef09e5",
+    "file": "/home/audio/minus-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "It is minus four degrees Celsius in Shimla tonight.",
+    "said": "It is minus four degrees Celsius in Shimla tonight.",
+    "id": "20261227_abc265bf-0d26-493f-a4cc-77c1484defd5",
+    "file": "/home/audio/minus-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-04",
+   "group": "minus",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your fund return is -8.5% this year.",
+    "said": "Your fund return is minus eight point five percent this year.",
+    "id": "20261227_a52fe30d-1fc5-4f47-8701-582c7a2b357b",
+    "file": "/home/audio/minus-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your fund return is minus eight point five percent this year.",
+    "said": "Your fund return is minus eight point five percent this year.",
+    "id": "20261227_8c3809ac-26f8-43fc-9c44-f14164f950e5",
+    "file": "/home/audio/minus-04-spelled.mp3"
+   }
+  },
+  {
+   "id": "minus-08",
+   "group": "minus",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपकी हड्डियों का T-score -2.8 है।",
+    "said": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।",
+    "id": "20261227_07ce9e16-23f8-4678-8728-4980d947e08f",
+    "file": "/home/audio/minus-08-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।",
+    "said": "आपकी हड्डियों का टी स्कोर माइनस दो पॉइंट आठ है।",
+    "id": "20261227_e2d4adf4-2fcf-4efd-98e5-697d42028a05",
+    "file": "/home/audio/minus-08-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-03",
+   "group": "unit",
+   "area": "travel",
+   "harm": "low",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your driver is 2.5 km away.",
+    "said": "Your driver is two point five kilometer away.",
+    "id": "20261227_e4350bec-7cac-493d-ac5a-462183819069",
+    "file": "/home/audio/unit-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your driver is two point five kilometres away.",
+    "said": "Your driver is two point five kilometers away.",
+    "id": "20261227_f91bdf2f-b989-4d71-949e-33e6c5840506",
+    "file": "/home/audio/unit-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-04",
+   "group": "unit",
+   "area": "other",
+   "harm": "low",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your parcel weighs 750 g.",
+    "said": "Your parcel weighs seven hundred and fifty gram.",
+    "id": "20261227_5d9f71bf-56fb-400d-9200-10c50de9e859",
+    "file": "/home/audio/unit-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your parcel weighs seven hundred and fifty grams.",
+    "said": "Your parcel weighs seven hundred and fifty grams.",
+    "id": "20261227_a8aab6dd-a93f-47e3-9e47-a65156ed7a05",
+    "file": "/home/audio/unit-04-spelled.mp3"
+   }
+  },
+  {
+   "id": "unit-06",
+   "group": "unit",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "wrong",
+   "typed": {
+    "text": "दिन में 3 L पानी पिएँ।",
+    "said": "दिन में तीन एल पानी पिएं।",
+    "id": "20261227_2eb9c8e7-07cc-4694-aac7-68512b2076ba",
+    "file": "/home/audio/unit-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "दिन में तीन लीटर पानी पिएँ।",
+    "said": "दिन में तीन लीटर पानी पिएं।",
+    "id": "20261227_556a7913-eedf-46b6-8fc9-07a1260f5d8b",
+    "file": "/home/audio/unit-06-spelled.mp3"
+   },
+   "v3": {
+    "state": "right",
+    "said": "दिन में तीन लीटर पानी पिएं",
+    "id": "20261228_0ad4c0f7-b82e-4075-8a5d-0214588d37a4",
+    "file": "/home/audio/unit-06-v3.mp3"
+   },
+   "fix": "Read L as lakh after money, and as litre after a volume."
+  },
+  {
+   "id": "lakh-01",
+   "group": "lakh",
+   "area": "money",
+   "harm": "high",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Your loan of ₹12 lakh is approved.",
+    "said": "Your loan of twelve lakh rupees is approved.",
+    "id": "20261227_9b1d9ca4-a293-46fe-9734-4a8a3c485842",
+    "file": "/home/audio/lakh-01-typed.mp3"
+   },
+   "spelled": {
+    "text": "Your loan of twelve lakh rupees is approved.",
+    "said": "Your loan of twelve lakh rupees is approved.",
+    "id": "20261227_68d05155-e3ab-45c6-a757-667a7eaa30f8",
+    "file": "/home/audio/lakh-01-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-06",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "प्लॉट का सौदा ₹1.75 करोड़ में हुआ।",
+    "said": "प्लॉट का सौदा एक दशमलव सात पाँच करोड़ रुपये में हुआ।",
+    "id": "20261227_c38beca3-3ec7-4b84-963a-189139a54743",
+    "file": "/home/audio/lakh-06-typed.mp3"
+   },
+   "spelled": {
+    "text": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।",
+    "said": "प्लॉट का सौदा एक करोड़ पचहत्तर लाख रुपये में हुआ।",
+    "id": "20261227_9f211cb1-df52-4679-9c22-e0c6c2e03e4d",
+    "file": "/home/audio/lakh-06-spelled.mp3"
+   }
+  },
+  {
+   "id": "lakh-08",
+   "group": "lakh",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपकी सालाना आय ₹8,40,000 दर्ज है।",
+    "said": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।",
+    "id": "20261227_15325b1d-5a07-4990-b022-f3a037ccea26",
+    "file": "/home/audio/lakh-08-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।",
+    "said": "आपकी सालाना आय आठ लाख चालीस हज़ार रुपये दर्ज है।",
+    "id": "20261227_030d22f5-6e14-4a3c-a560-60219ad73abd",
+    "file": "/home/audio/lakh-08-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-04",
+   "group": "time",
+   "area": "money",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Pay your card bill by 5 Jan, 6 PM.",
+    "said": "Pay your card bill by fifth January six P M.",
+    "id": "20261227_3e3596a4-5269-4ebb-bebd-dd7aad78cde4",
+    "file": "/home/audio/time-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "Pay your card bill by the fifth of January, six in the evening.",
+    "said": "Pay your card bill by the fifth of January six in the evening.",
+    "id": "20261227_6c3c7156-5e51-44cc-b7cd-6100f3babd7b",
+    "file": "/home/audio/time-04-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-07",
+   "group": "time",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "किस्त की आखिरी तारीख 28/01/2027 है।",
+    "said": "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।",
+    "id": "20261227_598be6b7-7231-42db-b0dd-a35f0f741b54",
+    "file": "/home/audio/time-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "किस्त की आखिरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।",
+    "said": "किस्त की आख़िरी तारीख अट्ठाईस जनवरी दो हज़ार सत्ताईस है।",
+    "id": "20261227_7e1b9c8e-d1a6-457e-b03a-8528d23a42f4",
+    "file": "/home/audio/time-07-spelled.mp3"
+   }
+  },
+  {
+   "id": "time-08",
+   "group": "time",
+   "area": "other",
+   "harm": "low",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "डिलीवरी 22:30 तक आ जाएगी।",
+    "said": "डिलीवरी दस बजकर तीस मिनट तक आ जाएगी।",
+    "id": "20261227_1f370c03-5e9d-40bc-8825-802e760b0d4d",
+    "file": "/home/audio/time-08-typed.mp3"
+   },
+   "spelled": {
+    "text": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।",
+    "said": "डिलीवरी रात साढ़े दस बजे तक आ जाएगी।",
+    "id": "20261227_b316f1b1-1ca7-469c-9d08-00ca3ed26cd8",
+    "file": "/home/audio/time-08-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-03",
+   "group": "code",
+   "area": "address",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "Deliver to PIN code 560034.",
+    "said": "Deliver to Pin Code five six zero zero three four",
+    "id": "20261227_b5c7f6dd-da9a-4129-8135-1c72222de756",
+    "file": "/home/audio/code-03-typed.mp3"
+   },
+   "spelled": {
+    "text": "Deliver to pin code five six zero zero three four.",
+    "said": "Deliver to Pin Code five six zero zero three four",
+    "id": "20261227_d0dd424a-ce49-4efe-82ff-64c3394f5723",
+    "file": "/home/audio/code-03-spelled.mp3"
+   }
+  },
+  {
+   "id": "code-07",
+   "group": "code",
+   "area": "money",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "खाता नंबर के आखिरी अंक 0472 हैं।",
+    "said": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।",
+    "id": "20261227_8b641b74-dcc6-4942-9528-98081e867e10",
+    "file": "/home/audio/code-07-typed.mp3"
+   },
+   "spelled": {
+    "text": "खाता नंबर के आखिरी अंक शून्य चार सात दो हैं।",
+    "said": "खाता नंबर के आख़िरी अंक शून्य चार सात दो है।",
+    "id": "20261227_067bf8ae-56df-434b-9868-5604bc74e31c",
+    "file": "/home/audio/code-07-spelled.mp3"
+   }
+  },
+  {
+   "id": "short-02",
+   "group": "short",
+   "area": "medicine",
+   "harm": "medium",
+   "lang": "en-IN",
+   "state": "right",
+   "typed": {
+    "text": "See Dr. Rao on the 2nd floor.",
+    "said": "See Doctor Rao on the second floor.",
+    "id": "20261227_cd60548a-780c-4e98-885b-6363e15d1930",
+    "file": "/home/audio/short-02-typed.mp3"
+   },
+   "spelled": {
+    "text": "See Doctor Rao on the second floor.",
+    "said": "See Doctor Rao on the second floor.",
+    "id": "20261227_473baf28-839d-4f40-988a-44e7f74da467",
+    "file": "/home/audio/short-02-spelled.mp3"
+   }
+  },
+  {
+   "id": "short-05",
+   "group": "short",
+   "area": "medicine",
+   "harm": "low",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "डॉ. मेहता का क्लिनिक पहली मंज़िल पर है।",
+    "said": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।",
+    "id": "20261227_88c3bc46-2fe0-4941-b3a5-dd59842e1c05",
+    "file": "/home/audio/short-05-typed.mp3"
+   },
+   "spelled": {
+    "text": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।",
+    "said": "डॉक्टर मेहता का क्लिनिक पहली मंज़िल पर है।",
+    "id": "20261227_721fdbbe-cff0-43b8-a6bd-0b9e5f44e89c",
+    "file": "/home/audio/short-05-spelled.mp3"
+   }
+  },
+  {
+   "id": "mixed-04",
+   "group": "mixed",
+   "area": "travel",
+   "harm": "medium",
+   "lang": "hi-IN",
+   "state": "right",
+   "typed": {
+    "text": "आपकी train platform 9 से जाएगी।",
+    "said": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।",
+    "id": "20261227_8112c83c-f962-4d80-a3dc-03eb0443719f",
+    "file": "/home/audio/mixed-04-typed.mp3"
+   },
+   "spelled": {
+    "text": "आपकी ट्रेन प्लेटफ़ॉर्म नौ से जाएगी।",
+    "said": "आपकी ट्रेन प्लेटफॉर्म नौ से जाएगी।",
+    "id": "20261227_bec6f3e3-6390-41df-8953-9e8ad95e2fd5",
+    "file": "/home/audio/mixed-04-spelled.mp3"
+   }
+  }
+ ],
+ "fixes": [
+  {
+   "id": "range",
+   "ask": "Read a dash between two numbers as “to”, “से” or the same word in each language.",
+   "lines": [
+    "range-03",
+    "range-04",
+    "range-05",
+    "range-06",
+    "range-07"
+   ]
+  },
+  {
+   "id": "lakh",
+   "ask": "Read L as lakh after money, and as litre after a volume.",
+   "lines": [
+    "lakh-04",
+    "lakh-07",
+    "unit-06"
+   ]
+  },
+  {
+   "id": "half",
+   "ask": "Say morning or evening for AM and PM, such as सुबह or शाम in Hindi.",
+   "lines": [
+    "time-05",
+    "time-06"
+   ]
+  },
+  {
+   "id": "short",
+   "ask": "Read common short forms in full: Road, tablet, रुपये.",
+   "lines": [
+    "short-01",
+    "short-03",
+    "short-06"
+   ]
+  }
+ ],
+ "counts": {
+  "lines": 59,
+  "out": 1,
+  "wrong": 13,
+  "spelled": 13,
+  "repaired": 8,
+  "broke": 0,
+  "v3": 7,
+  "recordings": 266,
+  "heard": 141,
+  "planted": 34
+ }
+}

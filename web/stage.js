@@ -333,6 +333,8 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       aimCamera(watching ?? focused, !!watching)
       for (const k in cam) if (!last) cam[k].snap(cam[k].to)
     },
+    /** Stops drawing while the stage is off screen. */
+    pause(on) { paused = on; wake() },
     dispose() {
       if (dead) return
       dead = true; cancelAnimationFrame(raf); clearInterval(idle); document.removeEventListener('visibilitychange', wake)
@@ -465,12 +467,12 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
   }
   // A hidden tab stops everything; coming back continues from the same moment.
   // But a promise may not wait for the tab: with something still to finish, time goes on without pictures.
-  let beat = 0
+  let beat = 0, paused = false
   const idle = setInterval(() => {
     const now = performance.now(), gone = Math.min((now - beat) / 1000, 5); beat = now
-    if (document.hidden || lost) for (let t = 0; t < gone && queue.length; t += STEP) simulate(STEP)
+    if (document.hidden || lost || paused) for (let t = 0; t < gone && queue.length; t += STEP) simulate(STEP)
   }, 250)
-  const wake = () => { cancelAnimationFrame(raf); if (!document.hidden && !dead && !lost) { last = 0; slow = []; crawl.pause(); raf = requestAnimationFrame(frame) } }
+  const wake = () => { cancelAnimationFrame(raf); if (!document.hidden && !dead && !lost && !paused) { last = 0; slow = []; crawl.pause(); raf = requestAnimationFrame(frame) } }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf) })
   canvas.addEventListener('webglcontextrestored', () => { lost = false; wake() })
   document.addEventListener('visibilitychange', wake)

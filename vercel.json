@@ -6,7 +6,7 @@
   "outputDirectory": "web",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "destination": "/play/", "permanent": false }
+    { "source": "/", "destination": "/home/", "permanent": false }
   ],
   "rewrites": [{ "source": "/api/play/", "destination": "/api/play" }]
 }
