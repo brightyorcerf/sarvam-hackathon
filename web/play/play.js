@@ -1,7 +1,7 @@
 import * as sound from '../sound.js';
 import { createStage as createFlat } from '../flat.js';
 import { parts } from '../rules.js';
-import { NAME, LANGS, deal, readNumber, readClock, fooled, amount, inLakh, tricky, verdict, buildVote, tally, others, summary, shareText } from './game.js';
+import { NAME, LANGS, deal, readNumber, readClock, fooled, amount, inWords, tricky, verdict, short, buildVote, tally, others, summary, shareText } from './game.js';
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(done => setTimeout(done, ms));
@@ -95,7 +95,7 @@ function step(name) {
 }
 
 // ---------- getting ready ----------
-document.title = `${NAME}: do exactly what the AI voice says`;
+document.title = `${NAME}: what would you do?`;
 document.querySelector('h1').ariaLabel = NAME;
 document.querySelector('h1').append(...[...NAME].map((letter, i, all) => {
   const span = document.createElement('span');
@@ -233,7 +233,7 @@ function answer(turn, who) {
     box.oninput = $('half').onchange = () => {
       box.removeAttribute('aria-invalid');
       $('hint').className = '';
-      $('hint').textContent = round.unit === 'rupees' ? inLakh(readNumber(box.value).value ?? 0) : '';
+      $('hint').textContent = round.unit === 'rupees' && readNumber(box.value).value !== undefined ? inWords(readNumber(box.value).value) : '';
     };
     $('unsure').onclick = () => finish(null, 'Not sure');
     $('more').onclick = async () => {
@@ -257,7 +257,7 @@ function reveal(turn, said, last) {
   $('sent').lang = $('heard').lang = round.lang;
   $('sent').replaceChildren(...parts(clip.text, [{ label: tricky(round, version), look: broken ? 'fact' : 'good' }]).map(({ text, look: mark }) => (mark ? Object.assign(document.createElement('mark'), { textContent: text, className: mark }) : text)));
   if (round.gloss && broken) $('sent').append(' ', Object.assign(document.createElement('small'), { textContent: round.gloss, lang: 'en' }));
-  if (!broken) $('sent').append(' ', Object.assign(document.createElement('small'), { textContent: 'Reworded for the voice', lang: 'en' }));
+  if (!broken) $('sent').append(' ', Object.assign(document.createElement('small'), { textContent: 'We rewrote this part', lang: 'en' }));
   $('heard').textContent = clip.heard;
   $('did').replaceChildren(Object.assign(document.createElement('mark'), { textContent: said, className: look }));
   $('next').textContent = last ? 'See your score' : 'Next';
@@ -279,7 +279,7 @@ async function playRound(turn, i, count) {
   const { value, said } = await answer(turn, who);
   turn.answer = value;
   part('act');
-  tell(value === null ? 'Nobody is sure.' : `Doing it: ${said}.`);
+  tell(value === null ? 'You’re not sure, so nothing happens.' : `Doing it: ${said}.`);
   $('tell').focus({ preventScroll: true });
   doing = { kind: round.kind, unit: round.unit, amount: value, low: round.low, high: round.high };
   await Promise.all([cue('act', doing), wait(1400)]);
@@ -321,14 +321,14 @@ async function game(lang) {
 function finish(lang, played) {
   const { all, broken, repaired } = tally(played), other = Object.keys(LANGS).find(key => key !== lang);
   $('total').textContent = summary(all);
-  $('split').textContent = `The voice as it is fooled you ${broken.fooled} of ${broken.n} times. Repaired, ${repaired.fooled} of ${repaired.n}.`;
+  $('split').textContent = `With the voice as it is: ${broken.fooled} of ${broken.n}. With repaired text: ${repaired.fooled} of ${repaired.n}.`;
   $('turns').replaceChildren(...played.map(turn => {
     const li = document.createElement('li'), mark = document.createElement('mark'), words = document.createElement('span'), bad = fooled(turn), rest = others(stats, turn);
     mark.textContent = tricky(turn.round, turn.version);
     mark.lang = lang;
     mark.className = bad ? 'bad' : 'good';
-    words.append(`${bad ? 'Fooled you' : 'You got it'}, ${turn.version === 'broken' ? 'voice as it is' : 'repaired'}`);
-    if (rest) words.append(' ', Object.assign(document.createElement('small'), { textContent: `Fooled ${rest.fooled} of ${rest.n} other plays` }));
+    words.append(`${short(turn)}, ${turn.version === 'broken' ? 'voice as it is' : 'repaired'}`);
+    if (rest) words.append(' ', Object.assign(document.createElement('small'), { textContent: `${rest.fooled} of ${rest.n} other plays went wrong` }));
     li.append(mark, words);
     return li;
   }));

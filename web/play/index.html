@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Do exactly what the AI voice says</title>
-<meta name="description" content="A one-minute listening game. Hear a line, do exactly what the AI voice says, then see what it was meant to say.">
+<title>An AI voice tells you what to do</title>
+<meta name="description" content="A short listening game that tests an AI voice. Hear a line, type what you would do, then see what it was meant to say.">
 <meta name="theme-color" content="#12132a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23bfcbfb' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23ff7a18'/><path d='M12 21h8' stroke='%23fff4e2' stroke-width='3'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,15 +26,15 @@
 <main>
 <section id="poster" class="card">
   <h1></h1>
-  <p class="line">Do exactly what the AI voice says.</p>
-  <p class="more">Listen to a line. Do what you heard. Then see what it was meant to say.</p>
+  <p class="line">An AI voice tells you what to do. What would you do?</p>
+  <p class="more">Listen to a line. Type what you would really do. Then see what it was meant to say.</p>
   <fieldset id="langs"><legend>Language of the voice</legend></fieldset>
   <div class="actions"><button id="play" class="big" type="button">Play</button></div>
   <p id="trouble" role="alert"></p>
   <ul class="small">
-    <li>About a minute. You need sound.</li>
-    <li>The voice is AI. The lines are made up, and are not medical advice.</li>
-    <li>Some clips are the voice as it is. Some are repaired.</li>
+    <li>About two minutes. Turn your sound up.</li>
+    <li>An AI voice, with made-up lines. Not medical advice.</li>
+    <li>A small test of Sarvam’s latest TTS model. <a href="https://github.com/brightyorcerf/sarvam-hackathon/blob/main/web/play/RULES.md">The rules</a></li>
     <li class="saved" hidden></li>
   </ul>
   <noscript>This game needs JavaScript.</noscript>
@@ -75,12 +75,14 @@
   <h2 id="total" tabindex="-1"></h2>
   <p id="split"></p>
   <ol id="turns"></ol>
+  <p id="finding"><b>It isn’t just these clips.</b> Sarvam’s latest voice read 13 of our 59 everyday lines wrong, and all 13 right when we spelled them out. Sarvam’s older voice already reads 7 of those 13 right.</p>
   <div class="actions">
-    <button id="again" class="big" type="button">Play again</button>
+    <a class="big" href="https://github.com/brightyorcerf/sarvam-hackathon/blob/main/REPORT.md">See what to fix</a>
+    <button id="again" class="quiet" type="button">Play again</button>
     <button id="other" class="quiet" type="button"></button>
     <button id="share" class="quiet" type="button">Share</button>
   </div>
-  <p id="links"><a href="../index.html">Watch why it happens</a><a href="../bugs/">See all the bugs</a></p>
+  <p id="links"><a href="../index.html">Watch why it slips</a><a href="../bugs/">See all the bugs</a></p>
   <p id="shared" class="unseen" role="status"></p>
   <p class="small saved" hidden></p>
 </section>

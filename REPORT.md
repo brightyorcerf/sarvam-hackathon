@@ -2,7 +2,7 @@
 
 **Tested:** Sarvam's latest TTS model, December 27, 2026. **By:** one person, for the Year-End Hackathon.
 
-> **13 of 59 everyday lines changed meaning, with no warning from the API. All 13 were right when we spelled them out.**
+> **13 of 59 everyday lines were read wrong, with no warning from the API. All 13 were right when we spelled them out.**
 
 So the voice can say every one of these facts. The trouble starts earlier, when symbols and short forms are turned into words.
 

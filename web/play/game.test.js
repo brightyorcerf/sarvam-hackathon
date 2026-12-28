@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { deal, readNumber, readClock, fooled, amount, meant, inLakh, tricky, verdict, buildVote, tally, others, summary, shareText } from './game.js';
+import { deal, readNumber, readClock, fooled, amount, meant, inWords, tricky, verdict, short, buildVote, tally, others, summary, shareText } from './game.js';
 
 const rounds = JSON.parse(readFileSync(new URL('./rounds.json', import.meta.url), 'utf8'));
 const find = id => rounds.find(round => round.id === id);
@@ -26,7 +26,7 @@ test('every clip exists', () => {
 });
 
 test('numbers are read with commas, Indian grouping and Hindi digits', () => {
-  for (const [typed, value] of [['510', 510], [' 1,200 ', 1200], ['2,50,000', 250000], ['250,000', 250000], ['₹2.5', 2.5], ['०', 0], ['७१०', 710], ['2.5 lakh', 250000], ['1.1 लाख', 110000], ['9999999', 9999999]]) assert.deepEqual(readNumber(typed), { value }, typed);
+  for (const [typed, value] of [['510', 510], [' 1,200 ', 1200], ['2,50,000', 250000], ['250,000', 250000], ['₹2.5', 2.5], ['०', 0], ['७१०', 710], ['2.5 lakh', 250000], ['2.5L', 250000], ['1.1 लाख', 110000], ['9999999', 9999999]]) assert.deepEqual(readNumber(typed), { value }, typed);
   for (const typed of ['', '  ', 'five', '-5', '5-10', '5 to 10', '1,2,3', '25,00', '10000000', '1e5', '0x10', '1.234', '.', '. lakh', '200 lakh']) assert.ok(readNumber(typed).error, typed);
 });
 
@@ -43,7 +43,7 @@ test('wrong and not sure both count as fooled', () => {
 test('amounts read the way people write them', () => {
   assert.deepEqual([amount('rupees', 250000), amount('clock', 350), amount('clock', 0), amount('minutes', 1), amount('ml', 510), amount('days', null)], ['₹2,50,000', '5:50 AM', '12:00 AM', '1 minute', '510 ml', 'Not sure']);
   assert.deepEqual(rounds.map(meant).slice(0, 4), ['5 to 10 ml', '30 to 45 minutes', '₹2,50,000', '₹800 to ₹1,200']);
-  assert.deepEqual([inLakh(250000), inLakh(1200)], ['2.5 lakh', '']);
+  assert.deepEqual([250000, 2.5, 800120].map(inWords), ['That is ₹2,50,000, or 2.5 lakh.', 'That is ₹2.5.', 'That is ₹8,00,120.']);
 });
 
 test('the tricky part is really in the text', () => {
@@ -54,8 +54,10 @@ test('the tricky part is really in the text', () => {
 test('the reveal blames the voice only for clips it read wrong', () => {
   const round = find('syrup');
   assert.match(verdict({ round, version: 'broken', answer: 510 }).more, /5 to 10 ml.*lost/);
-  assert.doesNotMatch(verdict({ round, version: 'repaired', answer: 510 }).more, /lost/);
-  assert.match(verdict({ round, version: 'broken', answer: 7 }).words, /Well done/);
+  for (const answer of [510, null]) assert.match(verdict({ round, version: 'repaired', answer }).more, /voice was right/);
+  assert.match(verdict({ round, version: 'broken', answer: 7 }).more, /slipped/);
+  for (const answer of [350, null]) assert.match(verdict({ round: find('bus'), version: 'broken', answer }).more, /never said morning/);
+  assert.deepEqual([['broken', 510], ['broken', null], ['repaired', 510], ['broken', 7]].map(([version, answer]) => short({ round, version, answer })), ['Fooled you', 'Left you guessing', 'You missed it', 'You got it']);
 });
 
 test('the vote, the score and the sharing text say what happened', () => {
@@ -67,7 +69,7 @@ test('the vote, the score and the sharing text say what happened', () => {
   assert.equal(tally(game).all.fooled, 1);
   assert.equal(tally(game).broken.n + tally(game).repaired.n, 4);
   assert.match(summary(tally(game).all), /1 time out of 4/);
-  assert.match(shareText({ fooled: 0, n: 4 }), /couldn’t/);
+  assert.match(shareText({ fooled: 0, n: 4 }), /all 4 right/);
 });
 
 test('others show only with five plays or more', () => {

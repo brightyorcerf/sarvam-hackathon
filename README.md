@@ -1,8 +1,8 @@
 # Bulbul Says
 
-**Do exactly what the AI voice says.** You hear a line, with no text. You type what you would do, and 3D puppets do it. Then you see what the voice was meant to say.
+**An AI voice tells you what to do. What would you do?** You hear a line, with no text. You type what you would really do, and 3D puppets do it. Then you see what the voice was meant to say.
 
-**[Play the game](https://kathputli.vercel.app)** (about a minute, with sound) · [Watch why it slips](https://kathputli.vercel.app/index.html) · [Hear eight bugs](https://kathputli.vercel.app/bugs/) · [Report for Sarvam](REPORT.md)
+**[Play the game](https://kathputli.vercel.app)** (about two minutes, with sound) · [Watch why it slips](https://kathputli.vercel.app/index.html) · [Hear eight bugs](https://kathputli.vercel.app/bugs/) · [Report for Sarvam](REPORT.md)
 
 > An app sends: "Take **5-10 ml** twice a day."
 > The voice says: "Take **five one zero ml** twice a day."
@@ -14,9 +14,11 @@ Built solo for the Sarvam Year-End Hackathon, Beta Testers track, to test **Sarv
 
 ## What we found
 
-**13 of 59 everyday lines changed meaning, with no warning. All 13 were right when we spelled them out.** So the voice is ready, and the reading isn't yet.
+**The new voice reads "5-10 ml" as "five one zero ml". Sarvam's older voice, `bulbul:v3`, reads number ranges like that right.**
 
-**Sarvam's older voice, `bulbul:v3`, already reads 7 of those 13 right,** including all 5 number ranges. That is one recording each, checked by code. So our main request is to bring that reading to the new voice.
+- The new voice read **13 of 59** everyday lines wrong, with no warning. All 13 were right when we spelled them out.
+- The older voice reads **7 of those 13** right, including all 5 number ranges. That is one recording each, checked by code.
+- So our main request is: bring that reading to the new voice.
 
 Read the [one-page report for Sarvam](REPORT.md): what fails, the smallest piece that breaks it, and what to fix.
 

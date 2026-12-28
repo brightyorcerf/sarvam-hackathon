@@ -60,5 +60,5 @@ export function shrinking(act) {
 export function scoreCard(score) {
   const { lines, wrong, spelled, mended, broken } = score ?? {};
   if (![lines, wrong, spelled, mended, broken].every(n => Number.isInteger(n) && n >= 0) || !lines) return null;
-  return [[`${wrong} of ${lines}`, 'test lines changed meaning'], [`${spelled} of ${wrong}`, 'right when spelled out'], [`${mended} of ${wrong}`, `right after our simple rewrite, ${broken || 'none'} made worse`]];
+  return [[`${wrong} of ${lines}`, 'everyday lines read wrong'], [`${spelled} of ${wrong}`, 'right when spelled out'], [`${mended} of ${wrong}`, `right after our simple rewrite, ${broken || 'none'} made worse`]];
 }

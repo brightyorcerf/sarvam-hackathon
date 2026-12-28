@@ -28,7 +28,7 @@ export function readNumber(typed) {
   if (!text) return { error: 'Type a number, or choose “Not sure”.' };
   if (/^[\d,.]+\s*(-|–|to|से)\s*[\d,.]+$/i.test(text)) return { error: 'Pick one number: what you would really do.' };
   if (/^-/.test(text)) return { error: 'It can’t be less than zero.' };
-  const lakh = text.match(/^([\d.]+)\s*(?:lakhs?|lacs?|लाख)$/i);
+  const lakh = text.match(/^([\d.]+)\s*(?:lakhs?|lacs?|l|लाख)$/i);
   if (lakh) return readNumber(String(Math.round(lakh[1] * 100000)));
   // 250000, 250,000 and 2,50,000 are all fine.
   if (!/^(\d+|\d{1,3}(,\d{3})+|\d{1,2}(,\d{2})*,\d{3})(\.\d{1,2})?$/.test(text)) return { error: 'Just one number, in digits please.' };
@@ -63,8 +63,8 @@ export function meant({ unit, low, high }) {
   if (low === high) return amount(unit, low);
   return unit === 'rupees' ? `${amount(unit, low)} to ${amount(unit, high)}` : `${low} to ${amount(unit, high)}`;
 }
-// Long rupee amounts are easy to mistype by a zero.
-export const inLakh = value => (value >= 100000 ? `${value / 100000} lakh` : '');
+// Rupee amounts are easy to mistype by a zero, or to give in lakh by habit, so the player sees what they typed.
+export const inWords = value => `That is ${amount('rupees', value)}${value >= 100000 && value % 1000 === 0 ? `, or ${value / 100000} lakh` : ''}.`;
 
 // The part the two versions write differently, as this version writes it.
 export function tricky({ broken, repaired }, version) {
@@ -72,11 +72,20 @@ export function tricky({ broken, repaired }, version) {
   return (version === 'broken' ? from : to).replace(/( पर|[.।])$/, '');
 }
 
-// The words on the reveal. A repaired clip was read well, so there the voice lost nothing.
+// The words on the reveal. A repaired clip was read well, so there the voice gets no blame.
 export function verdict({ round, version, answer }) {
-  const right = !fooled({ round, answer }), broken = version === 'broken', aim = `It meant ${meant(round)}.`;
-  if (right) return { look: 'good', words: broken ? 'You still got it. Well done!' : 'You got it right.', more: broken ? 'The voice slipped, and you worked it out anyway.' : 'The voice was clear this time.' };
-  return { look: 'bad', words: answer === null ? 'The voice left you guessing.' : 'The voice fooled you.', more: `${aim} ${broken ? 'The voice lost that, not you.' : 'Even the repaired clip didn’t get that across.'}` };
+  const aim = `It meant ${meant(round)}.`, half = round.unit === 'clock';
+  if (!fooled({ round, answer })) {
+    if (version === 'repaired') return { look: 'good', words: 'You got it right.', more: 'The voice was clear this time.' };
+    return { look: 'good', words: 'You got there.', more: half ? 'But the voice never said morning. You had to guess that.' : `But the voice slipped. ${aim}` };
+  }
+  if (version === 'repaired') return { look: 'bad', words: answer === null ? 'You weren’t sure.' : 'You missed this one.', more: `The voice was right. ${aim}` };
+  if (answer === null) return { look: 'bad', words: 'The voice left you guessing.', more: `${half ? 'It never said morning or evening, so you couldn’t know.' : 'It lost the meaning, not you.'} ${aim}` };
+  return { look: 'bad', words: 'The voice fooled you.', more: `${aim} The voice lost that, not you.` };
+}
+export function short({ version, answer, ...turn }) {
+  if (!fooled({ ...turn, answer })) return 'You got it';
+  return version === 'repaired' ? 'You missed it' : answer === null ? 'Left you guessing' : 'Fooled you';
 }
 
 export const buildVote = (id, lang, played) => ({
@@ -98,5 +107,5 @@ export function others(stats, { round, version }) {
 }
 
 const times = n => `${n} ${n === 1 ? 'time' : 'times'}`;
-export const summary = ({ fooled: count, n }) => (count ? `The voice fooled you ${times(count)} out of ${n}.` : `The voice didn’t fool you in ${n} tries.`);
-export const shareText = ({ fooled: count, n }) => `${count ? `An AI voice fooled me ${times(count)} out of ${n}.` : `An AI voice tried to fool me ${n} times and couldn’t.`} Can you do exactly what it says?`;
+export const summary = ({ fooled: count, n }) => (count ? `You went wrong or weren’t sure ${times(count)} out of ${n}.` : `You got all ${n} right.`);
+export const shareText = ({ fooled: count, n }) => `An AI voice told me what to do. ${count ? `I went wrong or wasn’t sure ${times(count)} out of ${n}.` : `I got all ${n} right.`} What would you do?`;

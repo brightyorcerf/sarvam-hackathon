@@ -23,7 +23,7 @@
   "lang": "en-IN",
   "kind": "wait",
   "unit": "minutes",
-  "question": "In how many minutes does it arrive?",
+  "question": "How many minutes until it arrives?",
   "low": 30,
   "high": 45,
   "broken": {
