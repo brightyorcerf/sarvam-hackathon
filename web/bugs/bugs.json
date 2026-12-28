@@ -395,6 +395,7 @@
   "title": "A hidden character changes an amount",
   "heard": "Your bill is twelve rupees four hundred and eighty.",
   "why": "Copied text can carry a character nobody can see. ₹12,480 turns into ₹12.",
+  "note": "There is an invisible character (U+200B) after the comma.",
   "ask": "Remove zero-width characters before reading numbers.",
   "first": [
    "vox-trace",

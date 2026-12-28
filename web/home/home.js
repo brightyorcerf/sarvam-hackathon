@@ -31,13 +31,15 @@ const SCENES = {
   'lakh-04': { act: { kind: 'pay', unit: 'rupees', amount: 2.5, low: 250000, high: 250000 }, so: 'Do what it says, and you pay ₹2.50, not ₹2.5 lakh.' },
   'time-06': { act: { kind: 'board', unit: 'clock', amount: 1070, low: 350, high: 350 }, so: 'It never says morning. Come in the evening, and the bus left 12 hours ago.' },
 };
-let stage, building, full3d, seen = true, turn = 0;
+let stage, building, full3d, acting, seen = true, turn = 0;
 const flat = async () => (await import('/flat.js')).createStage($('stage'), { calm });
 async function goFlat() {
   if (!full3d) return;
   full3d = false;
-  stage.dispose();
+  const old = stage;
   stage = await flat();
+  old.dispose();
+  if (acting) stage.act(acting); // the scene starts again, or the swap would leave idle puppets
 }
 function build() {
   return building ??= import('/stage.js').then((m) => m.createStage($('stage'), { calm }))
@@ -66,7 +68,8 @@ async function show(id, clip) {
   await build().catch(() => {}); // without any stage, the still picture and the words remain
   if (mine !== turn || !stage) return;
   $('stage').classList.add('live');
-  stage.act(scene.act);
+  acting = scene.act;
+  stage.act(acting);
 }
 function watch(id, clip, parent) {
   if (!SCENES[id]) return;
@@ -220,6 +223,7 @@ function bugs(list) {
     const meta = make('p', '', about, 'meta');
     make('span', `${bug.harm[0].toUpperCase()}${bug.harm.slice(1)} harm`, meta, bug.harm);
     meta.append(`. Wrong in ${bug.often}. ${person(bug) ? 'Heard by a person.' : 'Checked by code only.'}`);
+    if (bug.note) make('p', bug.note, about, 'meta');
     const credit = make('p', '', about, 'meta');
     if (bug.first) { credit.append(`${bug.credit ?? 'Another beta tester reported this first.'} First: `); make('a', bug.first[0], credit).href = bug.first[1]; } else if (bug.ours) { credit.textContent = 'We found no earlier report of this.'; credit.classList.add('ours'); } else credit.remove();
     side(row, lang, [['App sent', bug.request.text], ['Voice said', bug.heard]], ['Hear the mistake', `/bugs/${bug.bad}`], true, bug.request.text);

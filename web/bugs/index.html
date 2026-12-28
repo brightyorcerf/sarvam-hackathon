@@ -4,6 +4,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Every bug, with clips</title>
 <meta name="description" content="Bugs in Sarvam's latest TTS model. Hear each one, and see how to repeat it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Every bug in Sarvam’s newest voice, with clips">
+<meta property="og:description" content="Hear each mistake and the fix, and repeat it with the request.">
+<meta property="og:url" content="https://bulbul-says.vercel.app/bugs/">
+<meta property="og:image" content="https://bulbul-says.vercel.app/home/stage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
 <style>
 :root { --night: #12132a; --panel: #1d1f3d; --line: #ffffff24; --sky: #bfcbfb; --sun: #ff7a18; --cream: #fff4e2; --soft: #d9dbf0; --red: #d3202f; --green: #0b7d50; }
@@ -71,13 +77,15 @@ try {
     player('▶ Hear the mistake', bug.bad, wrong, 'bad');
     make('b', bug.fix ? 'Spelled out, it works' : 'Until it is fixed', right); make('p', bug.fix ?? bug.weak, right);
     player(bug.fix ? '▶ Hear it right' : '▶ Hear it without the whisper', bug.good, right);
-    make('p', `Went wrong in ${bug.often}. The normal version went wrong in ${bug.control}. ${bug.heardBy === 'person' ? 'A person has heard this bug.' : 'Checked by code only. Nobody has listened yet.'}${bug.id === 'hidden' ? ' There is an invisible character (U+200B) after the comma.' : ''}`, card, 'often');
+    make('p', `Went wrong in ${bug.often}. The normal version went wrong in ${bug.control}. ${bug.heardBy === 'person' ? 'A person has heard this bug.' : 'Checked by code only. Nobody has listened yet.'}${bug.note ? ` ${bug.note}` : ''}`, card, 'often');
     const ask = make('p', '', card, 'ask'); make('b', 'Our request to Sarvam', ask); ask.append(bug.ask);
     if (bug.first) { const p = make('p', `${bug.credit} First: `, card); make('a', bug.first[0], p).href = bug.first[1]; }
     const more = make('details', '', card);
     make('summary', 'Repeat it yourself', more);
-    make('pre', `POST https://api.sarvam.ai/text-to-speech\n${JSON.stringify(bug.request, null, 2)}\n\nRequest IDs, wrong takes:\n${bug.ids.bad.join('\n')}\n\nRequest ID, normal version:\n${bug.ids.good}`, more);
+    make('p', 'Add "model" with the ID of Sarvam\'s latest TTS model. We leave the ID out because Sarvam asked testers not to share it.', more);
+    make('pre', `POST https://api.sarvam.ai/text-to-speech\n${JSON.stringify(bug.request, null, 2).replaceAll('\u200b', '\\u200b')}\n\nRequest IDs, wrong takes:\n${bug.ids.bad.join('\n')}\n\nRequest ID, normal version:\n${bug.ids.good}`, more);
   }
+  document.getElementById(location.hash.slice(1))?.scrollIntoView(); // the browser looked before the list was here
 } catch { make('p', 'The bug list did not load. Please refresh the page.', list); }
 </script>
 </html>
