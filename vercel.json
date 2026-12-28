@@ -6,7 +6,6 @@
   "outputDirectory": "web",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "kathputli.vercel.app" }], "destination": "https://bulbul-says.vercel.app/:path*", "permanent": false },
     { "source": "/", "destination": "/play/", "permanent": false }
   ],
   "rewrites": [{ "source": "/api/play/", "destination": "/api/play" }]
