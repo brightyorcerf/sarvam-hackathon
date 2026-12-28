@@ -24,7 +24,7 @@ function split(text) {
 }
 
 /** A card with writing on it. Its height is 1, its middle is the origin. wide = width / height. */
-function makeTag(text, kind, plain = false) {
+export function makeTag(text, kind, plain = false) {
   const look = LOOK[kind], lines = split(String(text)), font = `700 ${lines.length > 1 ? 58 : 88}px ${FONT}`
   let wide = 0; canvas(1, 1, c => { c.font = font; wide = Math.ceil(max(96, ...lines.map(l => c.measureText(l).width)) + 60) })
   const map = texture(canvas(wide, FULL, (c, W) => {

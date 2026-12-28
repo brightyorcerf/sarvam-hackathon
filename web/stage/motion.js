@@ -61,3 +61,48 @@ export function pieces(texts) {
   // A comma that goes before its word does is not worth a card of its own.
   return out.filter(p => !(p.glued && /^[,;:.!?।]+$/.test(p.text)))
 }
+
+/**
+ * How far an answer is from right. at: none | low | right | high.
+ * part = the share of the lowest right answer, 0..1. over = how much too much, 0..1: 0.12 just above, 1 at fifty times.
+ */
+export function measure({ kind, amount, low, high }) {
+  if (amount == null || !Number.isFinite(+amount)) return { at: 'none', part: 0, over: 0 }
+  const a = kind === 'board' ? ((amount % 1440) + 1440) % 1440 : Math.max(0, amount)
+  if (a < low) return { at: 'low', part: a / low, over: 0 }
+  return a <= high ? { at: 'right', part: 1, over: 0 } : { at: 'high', part: 1, over: clamp(0.12 + 0.52 * Math.log10(a / Math.max(high, 1e-6)), 0.12, 1) }
+}
+/** The answer as a person would write it. */
+export function saying(amount, unit) {
+  if (amount == null || !Number.isFinite(+amount)) return 'Not sure'
+  if (unit === 'clock') { const m = Math.floor(((amount % 1440) + 1440) % 1440), h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}` }
+  const n = (+amount).toLocaleString('en-IN', { maximumFractionDigits: 2 })
+  return unit === 'rupees' ? '₹' + n : `${n} ${+amount === 1 ? unit.replace(/s$/, '') : unit}`
+}
+/** Money on the table: whole coins and maybe a piece of one, or loose notes, or bundles of a hundred ₹500 notes. */
+export function money(amount) {
+  if (amount < 100) return { coins: Math.min(9, Math.floor(amount)), piece: amount < 9 ? amount % 1 : 0, notes: 0, bundles: 0 }
+  if (amount < 50000) return { coins: 0, piece: 0, notes: Math.min(20, Math.floor(amount / (amount < 5000 ? 100 : 500))), bundles: 0 }
+  return { coins: 0, piece: 0, notes: 0, bundles: Math.min(10, Math.floor(amount / 50000)) }
+}
+
+/**
+ * Watches for a machine that crawls. frame(ms) is true once, when all detail should go: two seconds in a row under 20 fps.
+ * struggling turns true if it then still stays under 14 fps for three seconds: time for the flat puppets.
+ */
+export class Crawl {
+  constructor() { this.struggling = this.bare = false; this.pause(); this.skip = 2 }
+  /** After a break, such as a hidden tab, old counts mean nothing. */
+  pause() { this.ms = this.n = this.bad = 0; this.skip = 0 }
+  frame(ms) {
+    this.ms += ms; this.n++
+    if (this.ms < 1000) return false
+    const fps = this.n * 1000 / this.ms; this.ms = this.n = 0
+    if (this.skip) { this.skip--; return false }
+    this.bad = fps < (this.bare ? 14 : 20) ? this.bad + 1 : 0
+    if (this.bare) { if (this.bad >= 3) this.struggling = true; return false }
+    if (this.bad < 2) return false
+    this.bare = true; this.bad = 0; this.skip = 1 // the second in which the detail goes is slow by itself
+    return true
+  }
+}

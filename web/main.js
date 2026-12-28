@@ -132,18 +132,11 @@ async function hear({ file, end }) {
   await (buffer && sound.on() ? sound.play(buffer, 0, seconds) : wait(Math.max(2, seconds) * 1000));
 }
 
-// Moves the mouths, and swaps in the flat puppets if the full set crawls for four seconds.
-let frames = 0, since = 0, slow = 0;
-requestAnimationFrame(function talk(now) {
+// Moves the mouths, and swaps in the flat puppets if the full set still crawls after it dropped its detail.
+requestAnimationFrame(function talk() {
   if (running) stage?.level(sound.level());
   $('tap').hidden = !running || sound.on();
-  frames++;
-  if (now - since > 2000) {
-    slow = running && frames / (now - since) < 0.014 ? slow + 1 : 0;
-    if (slow === 2) goFlat();
-    frames = 0;
-    since = now;
-  }
+  if (running && stage?.struggling) goFlat();
   requestAnimationFrame(talk);
 });
 

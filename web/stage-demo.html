@@ -18,11 +18,11 @@
   <output id="out"></output>
 </div>
 <script type="module">
-  import { createStage } from './stage.js'
-  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), out = $('out')
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search)
+  const { createStage } = await import(q.has('flat') ? './flat.js' : './stage.js'), out = $('out')
   if (q.has('bare')) document.body.className = 'bare'
   try {
-    const stage = window.stage = await createStage($("box"), { calm: q.has('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches })
+    const stage = window.stage = await createStage($("box"), { calm: q.has('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches, under: () => +q.get('under') || 0 })
     let talking = false
     const who = () => $('who').value
     const hush = () => { talking = false; stage.quiet() }
@@ -50,6 +50,12 @@
     add('clear strings', () => stage.clearStrings()); add('fall', () => { talking = false; stage.fall(who()) }); add('bow', () => { talking = false; stage.bow(who()) })
     const say = async s => { stage.speak(who(), 'plain'); talking = true; await wait(s); hush() }
     add('whole loop', window.loop = async () => { strings(); await wait(1.4); await say(1.6); await snap(); await wait(0.6); await shrink(); await tie(); await say(1.6); await stage.bow(who()); stage.clearStrings(); stage.focus(null) })
+    // The game: does what the answer says. Right, too low, wildly high and "not sure" for each kind.
+    const GAME = { pour: ['ml', 5, 10, [7, 1, 50, 510, 0, null]], wait: ['minutes', 30, 45, [35, 5, 90, 3045, 0, null]], 'wait days': ['days', 7, 10, [7, 2, 710, null]], pay: ['rupees', 250000, 250000, [250000, 2.5, 2500, 400000, 25000000, 0, null]], 'pay small': ['rupees', 800, 1200, [1000, 8, 3000, 8001200, null]], board: ['clock', 350, 350, [350, 300, 1070, 700, null]] }
+    window.act = (name, amount) => { const [unit, low, high] = GAME[name]; talking = false; return stage.act({ kind: name.split(' ')[0], unit, amount, low, high }) }
+    const answers = document.createElement('select'); answers.setAttribute('aria-label', 'Answer'); $('panel').insertBefore(answers, out)
+    for (const [name, [,, , amounts]] of Object.entries(GAME)) for (const amount of amounts) answers.append(Object.assign(new Option(name + ' ' + (amount ?? 'not sure')), { run: () => window.act(name, amount) }))
+    add('act', () => answers.selectedOptions[0].run()); add('unact', () => stage.unact())
     addEventListener('resize', stage.resize)
     // Fake speech: syllables about five times a second, with pauses between phrases.
     let last = 0; const times = window.times = []
@@ -57,7 +63,7 @@
       requestAnimationFrame(tick)
       if (talking) { const t = now / 1000; stage.level(Math.sin(t * 1.9) > -0.6 ? Math.abs(Math.sin(t * 15)) * (0.55 + 0.45 * Math.sin(t * 5.3)) : 0) }
       if (last) times.push(now - last); if (times.length > 120) times.shift(); last = now
-      if (Math.random() < 0.03) { const s = stage.stats(); out.textContent = `${(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1)} ms, ${s.size.join('x')}, ${s.calls} draws, ${Math.round(s.triangles / 1000)}k triangles` }
+      if (stage.stats && Math.random() < 0.03) { const s = stage.stats(); out.textContent = `${(times.reduce((a, b) => a + b, 0) / times.length).toFixed(1)} ms, ${s.size.join('x')}, ${s.calls} draws, ${Math.round(s.triangles / 1000)}k triangles` }
     }
     requestAnimationFrame(tick)
   } catch (e) { out.textContent = 'No 3D here: ' + e.message; window.failed = String(e.stack || e) }

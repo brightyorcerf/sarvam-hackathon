@@ -4,10 +4,12 @@ import { buildSet, light, studio } from './stage/set.js'
 import { makeClapper, makeHand, makeNote, Strings } from './stage/props.js'
 import { Facts, Words } from './stage/facts.js'
 import { makePost } from './stage/post.js'
-import { Spring, clamp, mix, smooth } from './stage/motion.js'
+import { Doing, FACE, LONG } from './stage/doing.js'
+import { Crawl, Spring, clamp, mix, smooth } from './stage/motion.js'
 
 const NAMES = ['mummy', 'papa', 'dadi']
 const STEP = 1 / 120
+const DEPTH = [0.3, -0.25, 0.35] // how near the front each puppet stands
 
 // Hand a is nearer the middle of the set, b is the outer one. Angles in radians, distances in puppet units.
 const ACT = {
@@ -54,12 +56,12 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
   const post = makePost(renderer, camera)
 
   const cast = Object.fromEntries(NAMES.map((n, i) => {
-    const p = new Puppet(n, [1, 1.05, 0.9][i]); p.side = [1, 1, -1][i]; p.depth = [0.3, -0.25, 0.35][i]; world.add(p.root)
+    const p = new Puppet(n, [1, 1.05, 0.9][i]); p.side = [1, 1, -1][i]; p.depth = DEPTH[i]; world.add(p.root)
     p.landed = hit => { if (!calm) bump = Math.max(bump, hit * 0.012) }
     return [n, p]
   }))
   const all = Object.values(cast), strings = new Strings(12); world.add(strings.mesh)
-  const facts = new Facts(world), words = new Words(camera)
+  const facts = new Facts(world), words = new Words(camera), doing = new Doing(world), crawl = new Crawl()
   const clap = makeClapper(), hand = makeHand(), paper = makeNote()
   camera.add(clap.group); world.add(hand, paper.group); clap.group.visible = hand.visible = paper.group.visible = false
 
@@ -67,7 +69,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
   const cam = { x: new Spring(0, 0.85, 0.85), y: new Spring(1.95, 0.85, 0.85), w: new Spring(6.6, 0.85, 0.9), h: new Spring(5, 0.85, 0.9), yaw: new Spring(0, 0.6, 0.8), focus: new Spring(0, 1.4, 1) }
   const clapY = new Spring(1.4, 4.2, 0.62), clapArm = new Spring(0.62, 9, 0.35), grey = new Spring(0, 1.5, 1)
   let focused = null, watching = null, speaker = null, down = false, loud = 0, bump = 0, time = 0, noting = null, handGo = 0
-  let raf = 0, last = 0, spare = 0, dead = false, wide = true, scale = 1, slow = [], late = 0, fine = 0, raises = 0, lost = false, titled = false, wideness = 0, tall = 0, aside = 0
+  let raf = 0, last = 0, spare = 0, dead = false, wide = true, scale = 1, slow = [], late = 0, fine = 0, raises = 0, lost = false, titled = false, wideness = 0, tall = 0, aside = 0, acting = 0, odd = 0, forgiven = false
 
   // ---------- small timeline ----------
   let queue = []
@@ -108,7 +110,16 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
     const left = Math.max(tall * 0.36 - aside, Math.min(last - aside + tall * 0.2, right - 340)), w = Math.min(660, right - left)
     return { x: left + w / 2, y: tall * -0.03, w, h: tall * 0.6, most: 92 }
   }
+  /** Puts everyone where they belong. glide: they swing over there, instead of being there at once. */
+  function places(glide) {
+    NAMES.forEach((n, i) => {
+      const p = cast[n], [x, z] = doing.on ? doing.spot(p) : [(i - 1) * (wide ? 1.5 : 1.16), DEPTH[i]]
+      if (glide) { p.s.x.x += p.home - x; p.s.z.x += p.depth - z }
+      p.home = x; p.depth = z
+    })
+  }
   function aimCamera(who, close = false, near = false) {
+    if (doing.on) { const [x, y, w, h] = doing.kind.cam[wide ? 'wide' : 'tall']; cam.x.to = x; cam.y.to = y; cam.w.to = w; cam.h.to = h; cam.yaw.to = 0; cam.focus.to = 0.7; aside = 0; return }
     const p = cast[who], narrow = camera.aspect < 0.8
     if (!p && titled) { cam.x.to = narrow ? 0 : -1.42; cam.y.to = narrow ? 3.45 : 2.02; cam.w.to = narrow ? 3.7 : 5.6; cam.h.to = 4.5; cam.yaw.to = narrow ? 0 : 0.1; cam.focus.to = 0; return }
     if (!p) { cam.x.to = 0; cam.y.to = narrow ? 1.7 : 1.83; cam.w.to = narrow ? 3.8 : 6; cam.h.to = 4.7; cam.yaw.to = 0; cam.focus.to = 0; return }
@@ -155,7 +166,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       })
     },
     level(v) { loud = clamp(+v || 0, 0, 1) },
-    quiet() { speaker = null; loud = 0; if (!down) all.forEach(p => { if (p.name !== noting && !p.flat) rest(p) }) },
+    quiet() { speaker = null; loud = 0; if (!down && !doing.on) all.forEach(p => { if (p.name !== noting && !p.flat) rest(p) }) },
     cut() {
       if (watching) api.secret(null)
       if (noting) endNote()
@@ -274,6 +285,33 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       // Something else may have taken the puppet over by then.
       return play('bow:' + who, [[1.1, () => { if (p.bowing) rest(p) }]], 1.75)
     },
+    /** Does literally what the answer says. kind: pour, wait, pay or board. amount null is a shrug. The end of it stays up until unact(). */
+    async act({ kind, unit, amount, low, high }) {
+      if (dead || !['pour', 'wait', 'pay', 'board'].includes(kind)) return
+      api.unact(); api.clearStrings()
+      if (watching) api.secret(null)
+      if (noting) endNote()
+      if (fallen()) standUp()
+      speaker = null; loud = 0
+      const mine = ++acting, limit = new Promise(r => setTimeout(r, 5000)), fresh = doing.build(kind)
+      // New shaders are built off to the side, so the first answer does not freeze the picture.
+      if (fresh) { renderer.setRenderTarget(post.scene); await Promise.race([renderer.compileAsync(fresh, camera, world), new Promise(r => setTimeout(r, 700))]).catch(() => {}) }
+      if (dead || mine !== acting) return
+      const p = cast[doing.who(kind)], steps = doing.start({ kind, unit, amount, low, high }, p, { calm, wide })
+      all.forEach(q => { rest(q); if (q !== p) { q.s.lid.to = 1.05; turnTo(q, 0, 0.7) } }); places(true); aimCamera(null)
+      // The other two see it a moment later.
+      const how = { right: 'glad', high: 'wow', low: 'low' }[doing.on.m.at]
+      if (how) steps.push([2.9, () => all.forEach(q => { if (q !== p) { q.pose({ ...FACE[how], tx: 0 }); turnTo(q, 0, 0.7) } })])
+      return Promise.race([play('act', steps, LONG), limit]) // the clock of the show runs late when frames take seconds
+    },
+    unact() {
+      acting++
+      if (dead || !doing.on) return
+      doing.stop(); drop('act')
+      all.forEach(p => { p.gasp = false; rest(p) }); places(true); aimCamera(watching ?? focused, !!watching)
+    },
+    /** True when even without any detail this machine is too slow for the full set: swap in the flat puppets. */
+    get struggling() { return crawl.struggling },
     clearStrings() {
       if (dead) return
       for (const f of facts.list) drop('fact:' + f.key)
@@ -287,7 +325,8 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       wideness = w; tall = h; facts.px = clamp(Math.min(w, h) * 0.1, 38, 54)
       camera.setViewOffset(w, h, 0, 0, w, full) // also sets the aspect
       wide = camera.aspect >= 1
-      NAMES.forEach((n, i) => { cast[n].home = (i - 1) * (wide ? 1.5 : 1.16) })
+      if (doing.on) doing.on.wide = wide
+      places()
       const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.25e6 / (w * full))) * scale
       renderer.setPixelRatio(1); renderer.setSize(Math.round(w * ratio), Math.round(full * ratio), false)
       post.size(Math.round(w * ratio), Math.round(full * ratio), full / h)
@@ -303,8 +342,10 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       if (made) canvas.remove()
     },
     /** For the demo page only. */
-    stats: () => ({ scale, rich: post.u.uRich.value, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, size: [canvas.width, canvas.height], down, watching, noting }),
+    stats: () => ({ scale, rich: post.u.uRich.value, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, size: [canvas.width, canvas.height], down, watching, noting, bare: crawl.bare }),
   }
+  // Anything else the puppets are asked to do ends the answer first.
+  for (const name of ['speak', 'cut', 'action', 'note', 'secret', 'strings', 'fall', 'bow']) { const run = api[name]; api[name] = (...a) => { api.unact(); return run(...a) } }
   function endNote() { const p = cast[noting]; noting = null; p.gasp = false; hand.visible = paper.group.visible = false; drop('note'); if (!down) { p.s.shake.to = 0; p.s.pupil.to = 0.8; p.s.ax.to = p.s.bx.to = 0.34; p.s.ay.to = p.s.by.to = 0.05; p.s.az.to = p.s.bz.to = 0.16 } }
 
   // ---------- every frame ----------
@@ -329,9 +370,10 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       p.step(dt, loud, speaker === p.name, calm)
     }
     if (noting) handGo += dt
+    doing.step(dt)
     if (!watching) { strings.step(dt, time); facts.step(dt, time, calm) }
     if (words.list.length) words.step(dt, tall)
-    if (!down && !watching && !noting && (nextGlance -= dt) < 0) {
+    if (!down && !watching && !noting && !doing.on && (nextGlance -= dt) < 0) {
       nextGlance = 1.2 + Math.random() * 2.2
       const p = all[Math.floor(Math.random() * 3)]
       if (p.name !== speaker && !p.flat) p.gaze((Math.random() - 0.5) * 1.6, (Math.random() - 0.4) * 0.5)
@@ -361,6 +403,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
     })
     strings.draw(camera.position, 0.0058)
     const unit = 2 * tan * (dist - (facts.p?.depth ?? 0) - 0.36) / tall
+    doing.draw(camera, 2 * tan * (dist - 1.2) * camera.aspect, time)
     facts.draw({ camera, unit, middle: cam.x.x, half: unit * wideness / 2, time, calm })
     if (words.list.length) { words.layout(wordBox()); words.draw(tan, tall) }
 
@@ -395,6 +438,13 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
   }
   /** Lowers the picture size when frames are late, and drops blur and corners last. */
   function pace(ms) {
+    if (crawl.frame(ms)) { // everything goes at once: small picture, no blur, and shadows only now and then
+      scale = 0.5; post.u.uRich.value = 0; renderer.shadowMap.autoUpdate = false; slow = []; late = fine = 0; api.resize(); return
+    }
+    // It was only a bad moment, such as another program starting: give the detail back, once.
+    if (crawl.bare && !forgiven && fine > 4) { forgiven = true; crawl.bare = false; fine = 0; scale = 0.7; post.u.uRich.value = 1; renderer.shadowMap.autoUpdate = true; api.resize() }
+    if (crawl.bare && ++odd % 4 === 0) renderer.shadowMap.needsUpdate = true
+    if (ms >= 250) return
     slow.push(ms); if (slow.length < 40) return
     const mid = slow.sort((a, b) => a - b)[20]; slow = []
     // One slow second is often just another program. Two in a row is this machine.
@@ -407,7 +457,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
   function frame(now) {
     raf = requestAnimationFrame(frame)
     const ms = last ? now - last : 16; last = now
-    if (ms < 250) pace(ms)
+    pace(Math.min(ms, 1000))
     // After a long frame, catch up: the voice did not wait either.
     spare += Math.min(ms / 1000, 1)
     while (spare >= STEP) { simulate(STEP); spare -= STEP }
@@ -420,7 +470,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
     const now = performance.now(), gone = Math.min((now - beat) / 1000, 5); beat = now
     if (document.hidden || lost) for (let t = 0; t < gone && queue.length; t += STEP) simulate(STEP)
   }, 250)
-  const wake = () => { cancelAnimationFrame(raf); if (!document.hidden && !dead && !lost) { last = 0; slow = []; raf = requestAnimationFrame(frame) } }
+  const wake = () => { cancelAnimationFrame(raf); if (!document.hidden && !dead && !lost) { last = 0; slow = []; crawl.pause(); raf = requestAnimationFrame(frame) } }
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf) })
   canvas.addEventListener('webglcontextrestored', () => { lost = false; wake() })
   document.addEventListener('visibilitychange', wake)
