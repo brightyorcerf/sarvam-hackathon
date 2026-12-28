@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { sortPlays } from './api/_play.js';
+import { nameOf, sortPlays } from './api/_play.js';
 import { anonymous, gap, results, sentences } from './players.js';
 import { wilson } from './study/analyse.js';
 
@@ -39,8 +39,8 @@ test('claims follow the rules', () => {
 });
 
 test('late votes are left out and the saved file has no ids or times', () => {
-  const vote = (time) => `${time} ${JSON.stringify(person(1, 0))}`;
-  const { games, late } = sortPlays([vote('2026-12-29T09:30:00.000Z'), vote('2026-12-29T09:30:00.001Z')]);
+  const vote = (n, uploadedAt) => ({ pathname: nameOf({ id: `00000000-0000-4000-8000-00000000000${n}`, game: person(1, 0) }), uploadedAt });
+  const { games, late } = sortPlays([vote(1, '2026-12-29T09:30:00.000Z'), vote(2, '2026-12-29T09:30:00.001Z')]);
   assert.deepEqual([games.length, late], [1, 1]);
   assert.equal(anonymous(games), `${JSON.stringify(person(1, 0))}\n`);
 });

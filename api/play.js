@@ -1,4 +1,4 @@
-import { hasRedis, redis } from './_redis.js';
 import { playApi } from './_play.js';
+import { hasStore, store } from './_store.js';
 
-export const { GET, POST } = playApi({ redis, ready: hasRedis });
+export const { GET, POST } = playApi({ store, ready: hasStore });

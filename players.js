@@ -3,7 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { CLOSES, countPlays, isFooled, sortPlays } from './api/_play.js';
-import { hasRedis, redis } from './api/_redis.js';
+import { hasStore, store } from './api/_store.js';
 import { wilson } from './study/analyse.js';
 
 const FEWEST = 15;
@@ -48,13 +48,12 @@ export const anonymous = (games) => `${games.map(({ lang, rounds }) => JSON.stri
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values } = parseArgs({ options: { save: { type: 'string' } } });
-  if (!hasRedis()) {
-    console.error('Usage: node --env-file=<file with KV_REST_API_URL and KV_REST_API_TOKEN> players.js [--save players.jsonl]');
+  if (!hasStore()) {
+    console.error('Usage: node --env-file=<file with BLOB_READ_WRITE_TOKEN> players.js [--save players.jsonl]');
     process.exit(1);
   }
-  const [saved] = await redis([['HVALS', 'play:votes']]);
-  const { games, late } = sortPlays(saved);
-  console.log(`${games.length} finished games counted, one person each. Left out: ${late} late.`);
+  const { games, late, again } = sortPlays(await store.list('play/'));
+  console.log(`${games.length} finished games counted, one person each. Left out: ${late} late, ${again} sent again.`);
   if (Date.now() < Date.parse(CLOSES)) console.log(`Not final: voting is open until ${CLOSES}.`);
   const result = results(games);
   const row = (r) => (r ? { fooled: `${r.hits} of ${r.n}`, percent: r.percent.toFixed(0), '95% range': `${r.low.toFixed(0)} to ${r.high.toFixed(0)}` } : { fooled: 'nobody yet' });

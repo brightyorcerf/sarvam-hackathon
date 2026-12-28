@@ -46,7 +46,7 @@ We wrote a small fixer from bugs we already knew, and froze it before recording 
 
 ## Repeat it
 
-- The [bug page](https://kathputli.vercel.app/bugs/) has 8 bugs with clips, exact requests and request IDs.
+- The [bug page](https://bulbul-says.vercel.app/bugs/) has 8 bugs with clips, exact requests and request IDs.
 - [`bench/results/new-voice.json`](bench/results/new-voice.json) has the request ID, the transcript and the verdict for all 266 recordings.
 - [`bench/results/fair.json`](bench/results/fair.json) has the same for the 39 recordings of the two public voices, with the exact settings. `fair.js` makes them.
 - `node bench.js compare <old results> <new results>` checks a new model, and fails if any medicine or money line got worse.

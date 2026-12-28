@@ -32,7 +32,7 @@ Written before anyone played. We will not change them after the first vote.
 - Votes close on **Dec 29, 2026, 3:00 PM IST**. The server's clock decides. Later votes are left out.
 - Only finished games count, one for each random id. If an id is sent again, the first vote stays.
 - Test plays are left out: `?test=1` saves nothing. We use it whenever we play ourselves.
-- We save the answers, the language, the replays and the server time. We save no names. A scrambled form of the network address is kept for a day, only to limit how often one address can vote.
+- We save the answers, the language, the replays and the server time. We save no names and no addresses. The server holds the network address in memory for a while, only to limit how often one address can vote.
 - Running counts are public while votes are open. The closing time is fixed, so we can't stop early on a good number.
 - `node players.js` does all the counting.
 

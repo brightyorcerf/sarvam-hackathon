@@ -10,6 +10,7 @@
 !/api/play.js
 !/api/_play.js
 !/api/_redis.js
+!/api/_store.js
 /web/listen
 /web/stage-demo.html
 /web/episode.json

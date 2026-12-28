@@ -2,7 +2,7 @@
 
 **An AI voice tells you what to do. What would you do?** You hear a line, with no text. You type what you would really do, and 3D puppets do it. Then you see what the voice was meant to say.
 
-**[Play the game](https://kathputli.vercel.app)** (about two minutes, with sound) · [Watch why it slips](https://kathputli.vercel.app/index.html) · [Hear eight bugs](https://kathputli.vercel.app/bugs/) · [Report for Sarvam](REPORT.md)
+**[Play the game](https://bulbul-says.vercel.app)** (about two minutes, with sound) · [Watch why it slips](https://bulbul-says.vercel.app/index.html) · [Hear eight bugs](https://bulbul-says.vercel.app/bugs/) · [Report for Sarvam](REPORT.md)
 
 > An app sends: "Take **5-10 ml** twice a day."
 > The voice says: "Take **five one zero ml** twice a day."

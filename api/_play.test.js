@@ -1,21 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { playApi } from './_play.js';
+import { playApi, sortPlays } from './_play.js';
 
-// Just enough Redis for this handler.
-function fakeRedis() {
-  const counts = {}, votes = new Map();
-  const run = ([name, key, field, value]) => ({
-    INCR: () => (counts[key] = (counts[key] ?? 0) + 1),
-    EXPIRE: () => 1,
-    HLEN: () => votes.size,
-    HVALS: () => [...votes.values()],
-    HSETNX: () => (votes.has(field) ? 0 : (votes.set(field, value), 1)),
-    HGET: () => votes.get(field) ?? null,
-  })[name]();
-  return Object.assign(async (commands) => commands.map(run), { counts, votes });
+function fakeStore() {
+  const files = [];
+  return { files, lists: 0, save: async (pathname) => { files.push({ pathname, uploadedAt: new Date().toISOString() }); }, async list() { this.lists++; return files; } };
 }
-const start = () => { const redis = fakeRedis(); return { redis, api: playApi({ redis, ready: () => true }) }; };
+const start = (now) => { const store = fakeStore(); return { store, api: playApi({ store, ready: () => true, ...(now && { now }) }) }; };
 const post = (body, ip = '1.1.1.1', type = 'application/json') => new Request('http://x/api/play/', {
   method: 'POST', headers: { 'content-type': type, 'x-real-ip': ip }, body: typeof body === 'string' ? body : JSON.stringify(body),
 });
@@ -27,21 +18,28 @@ const hindi = (n, bus) => ({ id: id(n), lang: 'hi-IN', rounds: [round('bus', 'br
 // A copy of the good vote with some parts of its first round changed.
 const first = (change) => { const vote = english(); Object.assign(vote.rounds[0], change); return vote; };
 
-test('a vote is saved once, and sending it again is fine', async () => {
-  const { redis, api } = start();
+test('a vote is saved, and only the first one of an id counts', async () => {
+  const { store, api } = start();
   const res = await api.POST(post({ ...english(), name: 'Asha' }));
   assert.deepEqual([res.status, await res.json()], [200, { saved: true }]);
-  assert.equal((await api.POST(post(english()))).status, 200);
-  assert.equal((await api.POST(post(first({ answer: 5 })))).status, 409);
-  assert.equal(redis.votes.size, 1);
-  const saved = redis.votes.get(id(1));
-  assert.match(saved, /^\d{4}-\S+Z \{/);
-  assert.deepEqual(JSON.parse(saved.slice(saved.indexOf(' '))).rounds, english().rounds);
-  assert.ok(!/1\.1\.1\.1|Asha/.test(JSON.stringify([...redis.votes, redis.counts])), 'no address or name is stored');
+  await api.POST(post(english()));
+  await api.POST(post(first({ answer: 5 })));
+  store.files.push({ pathname: 'play/junk', uploadedAt: '2026-12-28T00:00:00Z' });
+  const { games, again } = sortPlays(store.files);
+  assert.equal(again, 2);
+  assert.deepEqual(games, [{ lang: 'en-IN', rounds: english().rounds }]);
+  assert.ok(!/1\.1\.1\.1|Asha/.test(JSON.stringify(store.files)), 'no address or name is stored');
+});
+
+test('answers survive the trip through a file name', async () => {
+  const { store, api } = start();
+  const votes = [first({ answer: 2.5 }), { ...first({ answer: 9_999_999 }), id: id(2) }, hindi(3, null)];
+  for (const vote of votes) await api.POST(post(vote));
+  assert.deepEqual(sortPlays(store.files).games.map((g) => g.rounds), votes.map((v) => v.rounds));
 });
 
 test('only finished, possible games are saved', async () => {
-  const { redis, api } = start();
+  const { store, api } = start();
   const good = english(), [a, b, c, d] = good.rounds;
   const bad = {
     'no object': 'null', 'not json': 'oops', 'empty': {}, 'too long': { ...good, junk: 'x'.repeat(3000) },
@@ -54,23 +52,27 @@ test('only finished, possible games are saved', async () => {
   };
   for (const [why, body] of Object.entries(bad)) assert.equal((await api.POST(post(body))).status, 400, why);
   assert.equal((await api.POST(post(good, '1.1.1.1', 'text/plain'))).status, 400);
-  assert.equal(redis.votes.size, 0);
+  assert.equal(store.files.length, 0);
   for (const [n, body] of [first({ answer: 0 }), first({ answer: 9_999_999 }), hindi(1, 1439), hindi(1, 0)].entries()) assert.equal((await api.POST(post({ ...body, id: id(n) }))).status, 200);
 });
 
-test('one visitor and everyone together have a limit', async () => {
-  const { redis, api } = start();
+test('one visitor and everyone together have a limit, and counting asks the store rarely', async () => {
+  let clock = 0;
+  const { store, api } = start(() => clock);
   for (let i = 0; i < 30; i++) assert.equal((await api.POST(post(english(i)))).status, 200);
   assert.equal((await api.POST(post(english(99)))).status, 429);
-  assert.equal((await api.POST(post(english(99), '2.2.2.2'))).status, 200);
-  for (let i = 100; redis.votes.size < 2000; i++) redis.votes.set(id(i), '');
-  assert.equal((await api.POST(post(english(5000), '3.3.3.3'))).status, 503);
-  assert.equal(redis.votes.size, 2000);
+  for (let i = 30; i < 700; i++) assert.equal((await api.POST(post(english(i), `ip${i}`))).status, 200);
+  assert.equal((await api.POST(post(english(5000), '3.3.3.3'))).status, 429);
+  assert.equal(store.files.length, 700);
+  for (const time of [1, 1000, 299_000]) { clock = time; await api.GET(); }
+  assert.equal(store.lists, 1);
+  clock = 400_000; await api.GET();
+  assert.equal(store.lists, 2);
 });
 
-test('without a working database everything is a plain 503', async () => {
-  const off = playApi({ redis: () => assert.fail('must not be called'), ready: () => false });
-  const dead = playApi({ redis: async () => { throw new Error('token abc'); }, ready: () => true });
+test('without a working store everything is a plain 503', async () => {
+  const off = playApi({ store: {}, ready: () => false });
+  const dead = playApi({ store: { save: async () => { throw new Error('token abc'); }, list: async () => { throw new Error('token abc'); } }, ready: () => true });
   for (const api of [off, dead]) {
     for (const res of [await api.GET(), await api.POST(post(english()))]) {
       assert.equal(res.status, 503);
@@ -82,11 +84,11 @@ test('without a working database everything is a plain 503', async () => {
 
 test('counts wrong, not sure and clock answers', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-29T09:30:00Z') }); // the last moment that counts
-  const { redis, api } = start();
+  const { store, api } = start();
   for (const vote of [english(1), first({ answer: null }), hindi(3, 350), hindi(4, 1070), hindi(5, null)].map((v, i) => ({ ...v, id: id(i) }))) assert.equal((await api.POST(post(vote))).status, 200);
-  redis.votes.set(id(9), `2026-12-29T09:30:01.000Z ${JSON.stringify({ lang: 'en-IN', rounds: english().rounds })}`); // one second late
+  store.files.push({ pathname: store.files[0].pathname.replace(id(0), id(9)), uploadedAt: '2026-12-29T09:30:01.000Z' }); // one second late
   const res = await api.GET(), { people, lines } = await res.json();
-  assert.match(res.headers.get('cache-control'), /s-maxage=20/);
+  assert.match(res.headers.get('cache-control'), /s-maxage=300/);
   assert.equal(people, 5);
   assert.deepEqual(lines.syrup, { broken: { n: 2, fooled: 2 }, repaired: { n: 0, fooled: 0 } });
   assert.deepEqual(lines.delivery.broken, { n: 2, fooled: 0 });
