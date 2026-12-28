@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eight bugs you can hear</title>
-<meta name="description" content="Eight bugs in Sarvam's latest TTS model. Hear each one, and see how to repeat it.">
+<title>Every bug, with clips</title>
+<meta name="description" content="Bugs in Sarvam's latest TTS model. Hear each one, and see how to repeat it.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
 <style>
 :root { --night: #12132a; --panel: #1d1f3d; --line: #ffffff24; --sky: #bfcbfb; --sun: #ff7a18; --cream: #fff4e2; --soft: #d9dbf0; --red: #d3202f; --green: #0b7d50; }
@@ -35,12 +35,12 @@ footer { color: var(--soft); padding-bottom: 4rem; } footer p { max-width: 46rem
 </style>
 <header>
   <a href="../play/">Play the game</a>
-  <h1>Eight bugs you can hear</h1>
-  <p>Sarvam's latest TTS model said each of these wrong. We repeated every one, compared it with a normal version, and listened. The API gave no warning for any of them.</p>
+  <h1>Every bug, with clips</h1>
+  <p>Sarvam's latest TTS model said each of these wrong. We repeated every one and compared it with a normal version. Each bug says whether a person has heard it or only code has checked it. The API gave no warning for any of them.</p>
 </header>
 <main id="list"></main>
 <footer>
-  <p><b>How we tested.</b> A bug is here only if it happened in at least 3 tries out of every 10, over 5 to 10 tries, and a person heard it. The person was the maker, who knew what to listen for. The limits for the two whisper bugs were set after we saw the data. Each count is for one voice and one line, so it is not a rate for the whole model.</p>
+  <p><b>How we tested.</b> A bug is here only if it happened in at least 3 tries out of every 10, over 5 to 10 tries, and the normal version worked better. Some were confirmed by a person, the maker, who knew what to listen for. The rest were judged by code from transcripts. The limits for the two whisper bugs were set after we saw the data. Each count is for one voice and one line, so it is not a rate for the whole model.</p>
   <p><b>Also noticed.</b> A crying tag at the end of a sentence sometimes makes the sentence itself sound upset, in 5 of 10 tries. It could be good acting, so we don't count it.</p>
   <p>All voices are AI-made.</p>
 </footer>
@@ -71,7 +71,7 @@ try {
     player('▶ Hear the mistake', bug.bad, wrong, 'bad');
     make('b', bug.fix ? 'Spelled out, it works' : 'Until it is fixed', right); make('p', bug.fix ?? bug.weak, right);
     player(bug.fix ? '▶ Hear it right' : '▶ Hear it without the whisper', bug.good, right);
-    make('p', `Went wrong in ${bug.often}. The normal version went wrong in ${bug.control}.`, card, 'often');
+    make('p', `Went wrong in ${bug.often}. The normal version went wrong in ${bug.control}. ${bug.heardBy === 'person' ? 'A person has heard this bug.' : 'Checked by code only. Nobody has listened yet.'}${bug.id === 'hidden' ? ' There is an invisible character (U+200B) after the comma.' : ''}`, card, 'often');
     const ask = make('p', '', card, 'ask'); make('b', 'Our request to Sarvam', ask); ask.append(bug.ask);
     if (bug.first) { const p = make('p', `${bug.credit} First: `, card); make('a', bug.first[0], p).href = bug.first[1]; }
     const more = make('details', '', card);

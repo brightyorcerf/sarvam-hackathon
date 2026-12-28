@@ -1,0 +1,1869 @@
+{
+ "made": "Second hunt, checked by code from Saaras v4 transcripts. \"right\" means the lost word was found in at least one of up to two transcripts.",
+ "proof": [
+  {
+   "id": "half-dose",
+   "takes": [
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_4fa10da5-5f09-4591-a895-d14570b969e2"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_0df150e0-08c9-4de1-9872-78a7b8a37d0d"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_015e500c-7fb4-4988-96d8-fac89dbaf726"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_9e251073-c21a-4952-bb0e-89884b076b13"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_244e1b59-6b02-4851-a76c-743191ebab56"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_476d8c2f-00d0-4b4c-8881-9bd3045239f7"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_75add2b3-c5aa-486c-96d3-125d0be69f94"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_357bc504-eb57-416f-90aa-19323f49c58f"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_17e304ee-940f-4253-bcd6-d2f074e038ad"
+    },
+    {
+     "text": "Take .5 mg at night.",
+     "heard": [
+      "Take five milligram at night.",
+      "Take 5 milligram at night."
+     ],
+     "right": false,
+     "request_id": "20261228_96a4df80-4290-4a17-a8d0-8ca82d6ad456"
+    },
+    {
+     "text": "Take 0.5 mg at night.",
+     "heard": [
+      "Take zero point five milligram at night",
+      "Take 0.5 milligram at night."
+     ],
+     "right": true,
+     "request_id": "20261228_25039cfc-2373-4299-bcdf-15f357f09742"
+    },
+    {
+     "text": "Take 0.5 mg at night.",
+     "heard": [
+      "Take zero point five milligram at night.",
+      "Take 0.5 milligram at night."
+     ],
+     "right": true,
+     "request_id": "20261228_43631512-fddd-4187-b244-cca94666f6d5"
+    },
+    {
+     "text": "Take 0.5 mg at night.",
+     "heard": [
+      "Take zero point five milligram at night.",
+      "Take 0.5 milligram at night."
+     ],
+     "right": true,
+     "request_id": "20261228_ba996877-d3a9-42c3-b6f1-27604ced7738"
+    }
+   ]
+  },
+  {
+   "id": "half-sign",
+   "takes": [
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_12b4ab2a-a592-45cd-9cc9-ace5ba46a18b"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_a17b9f7e-b58e-46af-9a3e-2a57c4676ffe"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_208f77e4-61d7-45ac-90de-af8cbdffaa23"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_c48d8798-221e-4d9f-b2ba-ee4f35e23523"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_83bcb9a0-5c69-4317-985b-987a24773e5c"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_63baf30a-14c6-4d07-a9fe-850871cb26f5"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_0caabb70-7413-4ee5-a7a8-598abc78e79d"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_8fec379a-a844-47f1-beaa-a63493d50582"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_cd07df18-2e6f-4d2c-bfe3-fc40b69d8e2d"
+    },
+    {
+     "text": "Take ½ tablet at night.",
+     "heard": [
+      "Take tablet at night.",
+      "Take tablet at night."
+     ],
+     "right": false,
+     "request_id": "20261228_704d679d-eb10-450c-afbc-c89593676c06"
+    },
+    {
+     "text": "Take half a tablet at night.",
+     "heard": [
+      "Take half a tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261228_26be03e7-1392-478c-901f-97be1d5e4210"
+    },
+    {
+     "text": "Take half a tablet at night.",
+     "heard": [
+      "Take half a tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261228_eeb3c70a-2086-4976-b850-8524909fd559"
+    },
+    {
+     "text": "Take half a tablet at night.",
+     "heard": [
+      "Take half a tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261228_54bc2c2a-323c-4955-9752-dec5143542fd"
+    }
+   ]
+  },
+  {
+   "id": "fraction",
+   "takes": [
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1 1/2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_8f8c4c69-ba12-4fe2-a1c3-3599b980828b"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night",
+      "Take 1 1/2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_ddac6acc-1db1-4ce0-8f07-3e9ca80e7551"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1 1/2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_8ed5f97b-efc4-464c-ba89-e6b54ae76f97"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1 1 by 2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_c4f2a8ee-ab40-4e81-82f0-4347815e7264"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1, 1 by 2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_6a4e8e5c-dec9-4849-abba-2d0079148dcf"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1, 1 by 2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_82d79a44-d170-4394-bffb-c4e943c7cf66"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1, 1 by 2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_07a318f8-b47a-4e16-af7e-c3055c0f6e2c"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night",
+      "Take 1 1/2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_4e76ae23-56d1-4702-ac95-e3dc4744881c"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1, 1 by 2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_5553102d-a113-45ec-9dc7-54d3de716470"
+    },
+    {
+     "text": "Take 1 1/2 tablets at night.",
+     "heard": [
+      "Take one one by two tablets at night.",
+      "Take 1 1/2 tablets at night."
+     ],
+     "right": false,
+     "request_id": "20261228_ddee5eb8-c643-431a-ac15-4ff23a43cf6e"
+    },
+    {
+     "text": "Take one and a half tablets at night.",
+     "heard": [
+      "Take one and a half tablets at night."
+     ],
+     "right": true,
+     "request_id": "20261228_e7a985a9-1008-49e9-abb9-fa5130d3a046"
+    },
+    {
+     "text": "Take one and a half tablets at night.",
+     "heard": [
+      "Take one and a half tablets at night."
+     ],
+     "right": true,
+     "request_id": "20261228_04594b7a-c81d-43bb-a323-4fdaa997caa5"
+    },
+    {
+     "text": "Take one and a half tablets at night.",
+     "heard": [
+      "Take one and a half tablets at night."
+     ],
+     "right": true,
+     "request_id": "20261228_877cb981-927d-4b57-b0e1-5efd5c872c3c"
+    }
+   ]
+  },
+  {
+   "id": "tablet",
+   "takes": [
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261227_1d4334e0-4287-41da-af29-7bb66514e943"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261227_07618f41-2017-482c-86a5-3525c79d8ab9"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_8685844b-9248-487f-a46f-038b12b14e63"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_0c3ff024-42cc-427f-ad89-23ac322ab035"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_f5c2b287-ed13-4411-812e-8d0d00cad9f8"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_f05b9f7e-e97c-4658-bfca-d8ccbd7a8533"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_dc06ffad-42fd-4906-9cbf-e992b9e16c39"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_31016025-251f-4754-9ae7-31c1818fbf03"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_45dfa00b-ec76-4f52-b72d-9501f4ec98a7"
+    },
+    {
+     "text": "Take 1 tab. at night.",
+     "heard": [
+      "Take one tab at night."
+     ],
+     "right": false,
+     "request_id": "20261228_0088c8c3-8f17-433a-a2a3-5960cb629879"
+    },
+    {
+     "text": "Take one tablet at night.",
+     "heard": [
+      "Take one tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261227_27042582-effb-455e-b040-0482254f964f"
+    },
+    {
+     "text": "Take one tablet at night.",
+     "heard": [
+      "Take one tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261227_995a1ee5-2fdb-4d39-9421-146c30dbf038"
+    },
+    {
+     "text": "Take one tablet at night.",
+     "heard": [
+      "Take one tablet at night."
+     ],
+     "right": true,
+     "request_id": "20261228_1314bf91-0791-4ad8-8d2b-526664fdfd59"
+    }
+   ]
+  },
+  {
+   "id": "cold",
+   "takes": [
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree celsius now.",
+      "It is 5 degree Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_633c56a7-36ab-4920-874b-10c97bf21593"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree Celsius now.",
+      "It is 5 degrees Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_e6300c07-7433-4129-b8b3-1a721da6835a"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degrees Celsius now.",
+      "It is 5 degrees Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_12fe2ad0-52a9-4f32-9434-840566dccf03"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree celsius now.",
+      "It is 5 degree Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_afe0e8ad-cbbb-4089-88f5-370462b0f189"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degrees Celsius now.",
+      "It is 5 degrees Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_fae181bc-24b4-4947-af7b-a43e6bc4e0fd"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree celsius now",
+      "It is 5 degrees Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_5e50845e-7801-498b-8261-4c4f6c1477ec"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree celsius now.",
+      "It is 5 degree Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_1a95c0bd-b448-4e67-baf0-dc11c58c0865"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degrees Celsius now.",
+      "It is 5 degrees Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_8060968f-4ed6-4a3e-93a3-10fa1ba630d9"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree Celsius now.",
+      "It is 5 degree Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_2e7e1ba5-9680-46fb-8d19-c2a7723e50e0"
+    },
+    {
+     "text": "It is −5°C now.",
+     "heard": [
+      "It is five degree Celsius now.",
+      "It is 5 degree Celsius now."
+     ],
+     "right": false,
+     "request_id": "20261228_52dc2962-4844-468a-9b25-20b5eefe1b46"
+    },
+    {
+     "text": "It is -5°C now.",
+     "heard": [
+      "It is minus five degree Celsius now.",
+      "It is minus 5 degree Celsius now."
+     ],
+     "right": true,
+     "request_id": "20261228_39ec464e-fdc8-44f7-9a8c-a77957236f39"
+    },
+    {
+     "text": "It is -5°C now.",
+     "heard": [
+      "It is minus five degree Celsius now.",
+      "It is minus 5 degree Celsius now."
+     ],
+     "right": true,
+     "request_id": "20261228_48ed97dd-e43d-4c95-b2e9-d6f39c860543"
+    },
+    {
+     "text": "It is -5°C now.",
+     "heard": [
+      "It is minus five degree Celsius now.",
+      "It is minus 5 degree Celsius now."
+     ],
+     "right": true,
+     "request_id": "20261228_79479e7b-ae3c-4313-8710-a2c1c0f548ab"
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "takes": [
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty"
+     ],
+     "right": false,
+     "request_id": "20261228_6d7eca0a-6bc7-4e6a-aca7-7b19a0def2a3"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty."
+     ],
+     "right": false,
+     "request_id": "20261228_49db0617-3ddf-4d3d-bc3a-2c9c46291e9c"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty."
+     ],
+     "right": false,
+     "request_id": "20261228_77ca1688-5fcb-4242-b292-01e672da4b3e"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty."
+     ],
+     "right": false,
+     "request_id": "20261228_fc244969-c3a5-4ddc-9ada-2326c92ef735"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty"
+     ],
+     "right": false,
+     "request_id": "20261228_28c63bb0-64d4-4ad4-81d6-b06559bc2ed5"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty"
+     ],
+     "right": false,
+     "request_id": "20261228_cbfc7050-6c40-406e-bf56-6627a7e1b337"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty"
+     ],
+     "right": false,
+     "request_id": "20261228_dd3613dd-6e6c-41ed-883f-2b1cf7b2b569"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty."
+     ],
+     "right": false,
+     "request_id": "20261228_0e1eff3b-f47c-44be-adb8-68a6f228f9bf"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty."
+     ],
+     "right": false,
+     "request_id": "20261228_de237b8c-390b-43a5-b4f0-e8aaca4aa523"
+    },
+    {
+     "text": "Your bill is ₹12,​480.",
+     "heard": [
+      "Your bill is twelve rupees four hundred and eighty"
+     ],
+     "right": false,
+     "request_id": "20261228_26efe2f8-9c8d-4915-9eb0-fe49bffc7e25"
+    },
+    {
+     "text": "Your bill is ₹12,480.",
+     "heard": [
+      "Your bill is twelve thousand four hundred and eighty rupees."
+     ],
+     "right": true,
+     "request_id": "20261228_ef69e3ed-2d8a-4cc3-b3e1-c4635721e0e6"
+    },
+    {
+     "text": "Your bill is ₹12,480.",
+     "heard": [
+      "Your bill is twelve thousand four hundred and eighty rupees."
+     ],
+     "right": true,
+     "request_id": "20261228_82ef4ef8-7243-4c93-a734-4b42cf713624"
+    },
+    {
+     "text": "Your bill is ₹12,480.",
+     "heard": [
+      "Your bill is twelve thousand four hundred and eighty rupees."
+     ],
+     "right": true,
+     "request_id": "20261228_95070e51-2ee8-474d-98e1-12451de3f588"
+    }
+   ]
+  },
+  {
+   "id": "debit",
+   "takes": [
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees, Doctor, today.",
+      "Your account shows 500 rupees, Doctor, today."
+     ],
+     "right": false,
+     "request_id": "20261228_1477dc8a-d8d4-4b6f-a1b0-c4a4687282f8"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees, Doctor, today.",
+      "Your account shows 500 rupees, Doctor, today."
+     ],
+     "right": false,
+     "request_id": "20261228_ce8d79e1-e674-4232-9b9e-48e5dc1ee09f"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees Doctor Today.",
+      "Your account shows ₹500 doctor today."
+     ],
+     "right": false,
+     "request_id": "20261228_c3f2eb55-c76b-456d-8447-9b4b7d2c1af6"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees Doctor Today.",
+      "Your account shows 500 rupees Doctor Today."
+     ],
+     "right": false,
+     "request_id": "20261228_8dce7f1d-fe00-40bb-b154-a0d029e8b2b3"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees Doctor Today.",
+      "Your account shows 500 rupees, Doctor Today."
+     ],
+     "right": false,
+     "request_id": "20261228_a6d3cc11-31a2-4335-a649-fb2201272d41"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees doctor today.",
+      "Your account shows 500 rupees doctor today."
+     ],
+     "right": false,
+     "request_id": "20261228_d2b1104b-b8eb-4fb7-84cd-7a106e4b03a9"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees Doctor today.",
+      "Your account shows ₹500 doctor today."
+     ],
+     "right": false,
+     "request_id": "20261228_87add788-b517-48fe-84e0-5dea97e80eba"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees doctor today.",
+      "Your account shows five hundred rupees, Doctor, today."
+     ],
+     "right": false,
+     "request_id": "20261228_fa16ec61-42ea-42be-85f5-c2f1c8ac1319"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees, Doctor, today.",
+      "Your account shows 500 rupees, Doctor, today."
+     ],
+     "right": false,
+     "request_id": "20261228_e1e7b92f-98d0-4d02-bfb9-d6071f7af7af"
+    },
+    {
+     "text": "Your account shows ₹500 Dr. today.",
+     "heard": [
+      "Your account shows five hundred rupees, Doctor, today.",
+      "Your account shows 500 rupees, Doctor, today."
+     ],
+     "right": false,
+     "request_id": "20261228_282ddf70-1df4-402e-abae-bc4e352f5b81"
+    },
+    {
+     "text": "Your account shows ₹500 debit today.",
+     "heard": [
+      "Your account shows five hundred rupees debit today."
+     ],
+     "right": true,
+     "request_id": "20261228_ec1ff24a-5713-4d7c-a3bf-c542a8996363"
+    },
+    {
+     "text": "Your account shows ₹500 debit today.",
+     "heard": [
+      "Your account shows five hundred rupees debit today."
+     ],
+     "right": true,
+     "request_id": "20261228_e85688eb-6fab-4776-ae6a-26f8905b6a6f"
+    },
+    {
+     "text": "Your account shows ₹500 debit today.",
+     "heard": [
+      "Your account shows five hundred rupees debit today."
+     ],
+     "right": true,
+     "request_id": "20261228_8507d863-0113-433d-bd61-7c0cd9497252"
+    }
+   ]
+  },
+  {
+   "id": "glued",
+   "takes": [
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261227_18e1942f-3e52-4c36-bba7-6eaed70ebd65"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261227_331d18d9-6cbb-47bc-9ac9-3d2526d37b86"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_e7ee784a-e983-4289-93af-124781192c49"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_75eaa54b-7f3e-4ea6-8b5c-1b4862ccea35"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_f4b961dd-1103-490b-a2e0-a1260af00e20"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50 एल का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_a4d95c36-ed1d-4237-961d-3b2e625b3ec5"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_33afd0e5-be9a-4276-8b2f-86ad0ebbea73"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_2ae657c6-9c26-4477-8f86-622c5da12afc"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+      "आपका टर्म प्लान 50L का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_c7b49375-2dbd-46f9-8561-560eca64ab64"
+    },
+    {
+     "text": "आपका टर्म प्लान 50L का है।",
+     "heard": [
+      "आपका टर्म प्लान फाइव जीरो एल का है।",
+      "आपका टर्म प्लान 50 एल का है।"
+     ],
+     "right": false,
+     "request_id": "20261228_357ee48d-575c-429e-8936-d4f77efb45bb"
+    },
+    {
+     "text": "आपका टर्म प्लान पचास लाख का है।",
+     "heard": [
+      "आपका टर्म प्लान पचास लाख का है।"
+     ],
+     "right": true,
+     "request_id": "20261227_307071c3-4e9f-40ca-8f64-c8f9a4985039"
+    },
+    {
+     "text": "आपका टर्म प्लान पचास लाख का है।",
+     "heard": [
+      "आपका टर्म प्लान पचास लाख का है।"
+     ],
+     "right": true,
+     "request_id": "20261227_2e645d9f-87e8-48fd-8245-705574f5a14e"
+    },
+    {
+     "text": "आपका टर्म प्लान पचास लाख का है।",
+     "heard": [
+      "आपका टर्म प्लान पचास लाख का है।"
+     ],
+     "right": true,
+     "request_id": "20261228_f12c1fe3-0e5a-4224-a62d-6f84b612cdb5"
+    }
+   ]
+  },
+  {
+   "id": "mcg",
+   "takes": [
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम.सी.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261227_515f7b01-716b-4588-b472-9536b81e979c"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एमसीएफ की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_0f87264a-926e-4a3d-8054-5b7fc9e06a1a"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एमसीएफ की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_4b48aafe-ae4a-4ecc-9751-1674171a2f67"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम सी एफ की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_6a006ec6-8679-4a81-b048-2993db70aaa2"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एमसीएफ की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_714d4be9-5b05-43fa-b714-d1029f23dd4b"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम एफ की गोली लेनी है।",
+      "आपको 25 एम.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_c404e417-309b-4178-9af1-9d9020ec3135"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम.सी.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_38f5696f-8f9c-4c92-a535-7b35639f98a6"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम.सी.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_ad49144d-7600-4024-879e-d309569d38d4"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम.सी.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_cdd85c2e-3aa4-4280-b05c-966b01f8c4cd"
+    },
+    {
+     "text": "आपको 25 mcg की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+      "आपको 25 एम.सी.एफ. की गोली लेनी है।"
+     ],
+     "right": false,
+     "request_id": "20261228_6084b294-798d-4a79-831e-00631f8ecf1d"
+    },
+    {
+     "text": "आपको 25 माइक्रोग्राम की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस माइक्रोग्राम की गोली लेनी है।",
+      "आपको 25 माइक्रोग्राम की गोली लेनी है।"
+     ],
+     "right": true,
+     "request_id": "20261228_33f7a21e-60bd-4c36-a744-4f02c831d391"
+    },
+    {
+     "text": "आपको 25 माइक्रोग्राम की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस माइक्रोग्राम की गोली लेनी है।",
+      "आपको 25 माइक्रोग्राम की गोली लेनी है।"
+     ],
+     "right": true,
+     "request_id": "20261228_270425ae-172c-4028-9209-ccd5ba2b7e76"
+    },
+    {
+     "text": "आपको 25 माइक्रोग्राम की गोली लेनी है।",
+     "heard": [
+      "आपको पच्चीस माइक्रोग्राम की गोली लेनी है।",
+      "आपको 25 माइक्रोग्राम की गोली लेनी है।"
+     ],
+     "right": true,
+     "request_id": "20261228_0f369e43-ce9c-465f-8ab8-13cf551419ea"
+    }
+   ]
+  },
+  {
+   "id": "litre",
+   "takes": [
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261227_2eb9c8e7-07cc-4694-aac7-68512b2076ba"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261227_48b2d09c-ae5c-49e6-8fe6-0d470a12bd80"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_db5e374f-f5be-4aa5-b48c-11f9f45b4c96"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_488b349b-13cd-4e09-8ec4-39764364f036"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_34bc4629-9aaa-4f87-9d7d-ffdb834ec6e9"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_5113921b-38e7-457e-b4b4-a5cf2f7d3eea"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_cbc7a932-d03d-4b54-95c8-874ddb3216b0"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_7c04377e-0d1f-4409-9371-84dc3a004b32"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_ec011634-902d-4e69-bf95-c97613b31557"
+    },
+    {
+     "text": "दिन में 3 L पानी पिएँ।",
+     "heard": [
+      "दिन में तीन एल पानी पिएं।",
+      "दिन में 3 एल पानी पिएं।"
+     ],
+     "right": false,
+     "request_id": "20261228_c7403f7b-2cab-4217-ac42-cacde30ce20b"
+    },
+    {
+     "text": "दिन में तीन लीटर पानी पिएँ।",
+     "heard": [
+      "दिन में तीन लीटर पानी पिएं।"
+     ],
+     "right": true,
+     "request_id": "20261227_556a7913-eedf-46b6-8fc9-07a1260f5d8b"
+    },
+    {
+     "text": "दिन में तीन लीटर पानी पिएँ।",
+     "heard": [
+      "दिन में तीन लीटर पानी पिएं।"
+     ],
+     "right": true,
+     "request_id": "20261227_93878c8f-bcef-45b0-ba4d-56e6d4909b1c"
+    },
+    {
+     "text": "दिन में तीन लीटर पानी पिएँ।",
+     "heard": [
+      "दिन में तीन लीटर पानी पिएं।"
+     ],
+     "right": true,
+     "request_id": "20261228_79125a56-2d17-458c-8531-e90e102a8882"
+    }
+   ]
+  },
+  {
+   "id": "eleven",
+   "takes": [
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E E V N A M",
+      "Come between one zero, E L E E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_f8c66b7f-d508-44ba-a55a-f221b7a00e29"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_b17be543-e898-40c6-8e57-4b0778c5bd36"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero, E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_f170c76e-cd6c-4f78-a987-63d247dbe20f"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E E N A M",
+      "Come between one zero, E L E E N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_510b3959-bb58-47ff-a143-8920f27b5907"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_e1158b04-e773-42ec-ab8a-c87521858989"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_7f32c13d-3028-434e-a59b-f70b5dffd28f"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_4cac1ee3-3d17-421e-862f-95af4b0715be"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_f33ed49d-6277-4830-9ac7-d6e8bd325798"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero, E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_39f85dab-2628-420c-9f4f-64812db11da1"
+    },
+    {
+     "text": "Come between 10-11 AM.",
+     "heard": [
+      "Come between one zero E L E V N A M",
+      "Come between one zero E L E V N A M."
+     ],
+     "right": false,
+     "request_id": "20261228_21337fb7-e24e-456e-9c27-3aaad46a58e9"
+    },
+    {
+     "text": "Come between 10 and 11 AM.",
+     "heard": [
+      "Come between ten and eleven a m."
+     ],
+     "right": true,
+     "request_id": "20261228_c7b56a79-6da1-4376-bf23-c73062f2dbaa"
+    },
+    {
+     "text": "Come between 10 and 11 AM.",
+     "heard": [
+      "Come between ten and eleven a m"
+     ],
+     "right": true,
+     "request_id": "20261228_4f0bb80a-1399-4177-8df3-9d36eb4d712e"
+    },
+    {
+     "text": "Come between 10 and 11 AM.",
+     "heard": [
+      "Come between ten and eleven a m"
+     ],
+     "right": true,
+     "request_id": "20261228_46313feb-dc6b-4e7b-868e-7d77178ed823"
+    }
+   ]
+  },
+  {
+   "id": "rupee",
+   "takes": [
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छह सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261227_c711770d-f672-4543-b5dc-d8fcb0eba0cd"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रु छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261227_42aab6bc-6d96-4d4c-b493-0ed2036ee375"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_7125d3ab-4334-4aa7-8ad1-724147f7b9db"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_b21d219d-1f20-43fd-bfe0-7cd7a9b2ea2e"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_67c4c733-66b1-4685-a507-7953231e2aed"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_bfb0c408-6c96-462f-82c8-ecbb5599abd9"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रु छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_fb31e34a-64dc-41fe-ad25-66a84e0f0022"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छह सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_d6230fd8-c9bd-4cad-8465-5f8a98934b32"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छह सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_c1083ac9-b8c0-479f-98c9-878caa424c4c"
+    },
+    {
+     "text": "कुल रु. 650 जमा हुए।",
+     "heard": [
+      "कुल रू छः सौ पचास जमा हुए।",
+      "कुल ₹650 जमा हुए।"
+     ],
+     "right": false,
+     "request_id": "20261228_e2e9fddc-93e7-4053-8098-b3a08f2837f8"
+    },
+    {
+     "text": "कुल छह सौ पचास रुपये जमा हुए।",
+     "heard": [
+      "कुल छह सौ पचास रुपये जमा हुए।"
+     ],
+     "right": true,
+     "request_id": "20261227_a8d37e4a-914d-40b7-b488-076da00e31c0"
+    },
+    {
+     "text": "कुल छह सौ पचास रुपये जमा हुए।",
+     "heard": [
+      "कुल छः सौ पचास रुपये जमा हुए।",
+      "कुल 650 रुपये जमा हुए।"
+     ],
+     "right": true,
+     "request_id": "20261227_da22f9cc-2a03-4555-ab1a-168d855a4a4a"
+    },
+    {
+     "text": "कुल छह सौ पचास रुपये जमा हुए।",
+     "heard": [
+      "कुल छः सौ पचास रुपये जमा हुए।",
+      "कुल 650 रुपये जमा हुए।"
+     ],
+     "right": true,
+     "request_id": "20261228_3b6f7679-5e9d-4dd8-a7e5-07c8208f3dfe"
+    }
+   ]
+  },
+  {
+   "id": "price",
+   "takes": [
+    {
+     "text": "Your rent is Rs. 8500/- only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees by only.",
+      "Your rent is eight thousand five hundred rupees by only."
+     ],
+     "right": false,
+     "request_id": "20261227_d2e69c83-536a-434e-87ae-88a8144378a9"
+    },
+    {
+     "text": "Your rent is Rs. 8500/- only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees by only.",
+      "Your rent is 8500 rupees by only."
+     ],
+     "right": false,
+     "request_id": "20261228_d7a7d364-40f8-4712-a4c8-8ab3a4aa44c2"
+    },
+    {
+     "text": "Your rent is Rs. 8500/- only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees by only.",
+      "Your rent is eight thousand five hundred rupees by only."
+     ],
+     "right": false,
+     "request_id": "20261228_dcf732aa-5132-4dc7-ad2c-0157f1aec3d9"
+    },
+    {
+     "text": "Your rent is Rs. 8500/- only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees by only.",
+      "Your rent is eight thousand five hundred rupees by only."
+     ],
+     "right": false,
+     "request_id": "20261228_e73afdd8-af39-4f5b-831f-634f6ed8cfca"
+    },
+    {
+     "text": "Your rent is Rs. 8500/- only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees by only.",
+      "Your rent is 8500 rupees by only."
+     ],
+     "right": false,
+     "request_id": "20261228_b4876c2f-ac57-4d53-8b9d-1fb6d27eec23"
+    },
+    {
+     "text": "Your rent is Rs. 8500 only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees only.",
+      "Your rent is 8500 rupees only."
+     ],
+     "right": true,
+     "request_id": "20261228_60dbfa83-782c-4b78-acd2-1bc9ff4bb677"
+    },
+    {
+     "text": "Your rent is Rs. 8500 only.",
+     "heard": [
+      "Your rent is eight thousand five hundred rupees only",
+      "Your rent is eight thousand five hundred rupees only."
+     ],
+     "right": true,
+     "request_id": "20261228_cbfad99c-61f0-4f40-8eb0-11715288b5ea"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "takes": [
+    {
+     "text": "The room is 10x12 feet.",
+     "heard": [
+      "The room is one zero x one two feet.",
+      "The room is 10 x 12 feet."
+     ],
+     "right": false,
+     "request_id": "20261228_606f789a-2a01-40a2-8ee0-a31769af06c8"
+    },
+    {
+     "text": "The room is 10x12 feet.",
+     "heard": [
+      "The room is one zero x one two feet.",
+      "The room is 10 x 12 feet."
+     ],
+     "right": false,
+     "request_id": "20261228_3c090217-e7aa-4a97-82d2-c430641a6a70"
+    },
+    {
+     "text": "The room is 10x12 feet.",
+     "heard": [
+      "The room is one zero x one two feet.",
+      "The room is 10 x 12 feet."
+     ],
+     "right": false,
+     "request_id": "20261228_716ee6e2-ac7a-4e8d-850c-0fa7fabca193"
+    },
+    {
+     "text": "The room is 10x12 feet.",
+     "heard": [
+      "The room is one zero x one two feet.",
+      "The room is one zero x one two feet."
+     ],
+     "right": false,
+     "request_id": "20261228_c8e8ce8d-4cb6-44e0-8a64-ed62b68d8932"
+    },
+    {
+     "text": "The room is 10x12 feet.",
+     "heard": [
+      "The room is one zero x one two feet.",
+      "The room is one zero x one two feet."
+     ],
+     "right": false,
+     "request_id": "20261228_df396851-698e-4f38-823c-b6ed8127b894"
+    },
+    {
+     "text": "The room is 10 by 12 feet.",
+     "heard": [
+      "The room is ten by twelve feet."
+     ],
+     "right": true,
+     "request_id": "20261228_6e6d1008-f7c9-41d2-bf99-e6ea6c30ce39"
+    },
+    {
+     "text": "The room is 10 by 12 feet.",
+     "heard": [
+      "The room is ten by twelve feet."
+     ],
+     "right": true,
+     "request_id": "20261228_4efde79a-af6a-4946-985b-25fc9ed7d085"
+    }
+   ]
+  },
+  {
+   "id": "dial",
+   "takes": [
+    {
+     "text": "Dial *123# for balance.",
+     "heard": [
+      "Dial one hundred and twenty three hashtag for balance",
+      "Dial 123 #for balance."
+     ],
+     "right": false,
+     "request_id": "20261228_a44e20ef-9490-4b73-a892-0d5aabce10b3"
+    },
+    {
+     "text": "Dial *123# for balance.",
+     "heard": [
+      "Dial one hundred and twenty three #forbalance"
+     ],
+     "right": false,
+     "request_id": "20261228_10e29ee3-df1f-44cc-a742-d5d4c2e76e97"
+    },
+    {
+     "text": "Dial *123# for balance.",
+     "heard": [
+      "Dial one hundred and twenty three hashtag for balance",
+      "Dial 123 #forbalance"
+     ],
+     "right": false,
+     "request_id": "20261228_59869ff8-cb68-4e6c-b965-07c2d489ff41"
+    },
+    {
+     "text": "Dial *123# for balance.",
+     "heard": [
+      "Dial one hundred and twenty three #forbalance"
+     ],
+     "right": false,
+     "request_id": "20261228_b0890ae5-1e7a-426d-a0a3-4c9c3c10d3fb"
+    },
+    {
+     "text": "Dial *123# for balance.",
+     "heard": [
+      "Dial one hundred and twenty three #forbalance"
+     ],
+     "right": false,
+     "request_id": "20261228_fc8924aa-ef9f-4e1c-aa3a-e8e2fef0aa0a"
+    },
+    {
+     "text": "Dial star one two three hash for balance.",
+     "heard": [
+      "Dial star one two three hash for balance"
+     ],
+     "right": true,
+     "request_id": "20261228_61785ec9-6f82-4334-ab25-5774bcd3142e"
+    },
+    {
+     "text": "Dial star one two three hash for balance.",
+     "heard": [
+      "Dial star one two three hash for balance"
+     ],
+     "right": true,
+     "request_id": "20261228_551e1330-2137-4be8-a8e2-62b7ebc02a4d"
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "takes": [
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty eskin, ft.",
+      "The flat is nine hundred and fifty eskan ft."
+     ],
+     "right": false,
+     "request_id": "20261228_8165002c-283a-4872-a9d3-d1d67c696183"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty sq ft."
+     ],
+     "right": false,
+     "request_id": "20261228_841c22da-a3d5-42e2-9145-2918d1a41ff8"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty square feet.",
+      "The flat is 950 square inches."
+     ],
+     "right": true,
+     "request_id": "20261228_49d8281e-4b50-44fd-a57c-9ca291fbb6d4"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty ssq ft.",
+      "The flat is 950 sq ft."
+     ],
+     "right": false,
+     "request_id": "20261228_5200f21a-057c-4d38-a60d-903ce0561013"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty S K N F T",
+      "The flat is 950 SK NFT."
+     ],
+     "right": false,
+     "request_id": "20261228_7c6f3b7e-8113-40a8-9466-7f096f441f16"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty sq ft."
+     ],
+     "right": false,
+     "request_id": "20261228_fd3ebabd-a74f-4ad8-a4c9-f9a456234130"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty sq ft."
+     ],
+     "right": false,
+     "request_id": "20261228_fd4bb7b2-eef8-4676-840e-0fa9974aad68"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty sq ft."
+     ],
+     "right": false,
+     "request_id": "20261228_8ba45ac7-0f7b-444e-b90b-a6988822472b"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty sq ft"
+     ],
+     "right": false,
+     "request_id": "20261228_914efbb9-cf37-45a9-a5ea-ef36dc4a6985"
+    },
+    {
+     "text": "The flat is 950 sq. ft.",
+     "heard": [
+      "The flat is nine hundred and fifty esq. ft.",
+      "The flat is 950 esq. ft."
+     ],
+     "right": false,
+     "request_id": "20261228_7c9b2932-c687-440e-9297-68ac831dcc67"
+    },
+    {
+     "text": "The flat is 950 square feet.",
+     "heard": [
+      "The flat is nine hundred and fifty square feet."
+     ],
+     "right": true,
+     "request_id": "20261228_192e00cd-b07c-48db-9d13-e24d907fd170"
+    },
+    {
+     "text": "The flat is 950 square feet.",
+     "heard": [
+      "The flat is nine hundred and fifty square feet."
+     ],
+     "right": true,
+     "request_id": "20261228_8fac6513-0ad2-4e6c-96e8-647845c64a76"
+    },
+    {
+     "text": "The flat is 950 square feet.",
+     "heard": [
+      "The flat is nine hundred and fifty square feet."
+     ],
+     "right": true,
+     "request_id": "20261228_3fde0815-71f1-4fa6-b4b8-8bb4637c7ace"
+    }
+   ]
+  },
+  {
+   "id": "symbols",
+   "takes": [
+    {
+     "text": "It weighs ~5 kg.",
+     "heard": [
+      "It weighs five kilogram.",
+      "It weighs 5 kilogram."
+     ],
+     "right": false,
+     "request_id": "20261228_050d23d5-51a1-4af2-8458-759741d98f9a"
+    },
+    {
+     "text": "It weighs ~5 kg.",
+     "heard": [
+      "It weighs five kilogram.",
+      "It weighs 5 kilogram."
+     ],
+     "right": false,
+     "request_id": "20261228_e0bdeabf-97ea-4c03-accc-e7c322803167"
+    },
+    {
+     "text": "It weighs ~5 kg.",
+     "heard": [
+      "It weighs five kilogram.",
+      "It weighs 5 kilogram."
+     ],
+     "right": false,
+     "request_id": "20261228_edf19017-1101-4216-866f-94025fe3bb21"
+    },
+    {
+     "text": "It weighs ~5 kg.",
+     "heard": [
+      "It weighs five kilogram.",
+      "It weighs 5 kilogram."
+     ],
+     "right": false,
+     "request_id": "20261228_534a3bfc-1f15-4d0c-a0f3-32e82f04e018"
+    },
+    {
+     "text": "It weighs ~5 kg.",
+     "heard": [
+      "It weighs five kilogram.",
+      "It weighs 5 kilogram."
+     ],
+     "right": false,
+     "request_id": "20261228_0622b0fb-bd26-4dd0-b356-39fc1ebce003"
+    },
+    {
+     "text": "It weighs about 5 kg.",
+     "heard": [
+      "It weighs about five kilogram.",
+      "It weighs about 5 kilogram."
+     ],
+     "right": true,
+     "request_id": "20261228_595afc5f-1ce0-4819-be82-54d992decb14"
+    },
+    {
+     "text": "It weighs about 5 kg.",
+     "heard": [
+      "It weighs about five kilogram.",
+      "It weighs about 5 kilogram."
+     ],
+     "right": true,
+     "request_id": "20261228_62de3187-84f5-4c19-9aaa-8dda2330c6e8"
+    }
+   ]
+  },
+  {
+   "id": "accent",
+   "takes": [
+    {
+     "text": "The façade is new.",
+     "heard": [
+      "The Masam is new.",
+      "The Masam is new."
+     ],
+     "right": false,
+     "request_id": "20261228_c2b0aa24-4371-4c2b-ac9a-088d570a1fc6"
+    },
+    {
+     "text": "The façade is new.",
+     "heard": [
+      "The Massad is new.",
+      "The Massad is new."
+     ],
+     "right": false,
+     "request_id": "20261228_29f5b79b-0ce8-42dd-b19e-e393b1e22f5f"
+    },
+    {
+     "text": "The façade is new.",
+     "heard": [
+      "The Massad is new.",
+      "The Massad is new."
+     ],
+     "right": false,
+     "request_id": "20261228_405a5936-2cbd-4367-854f-379d5776d9d5"
+    },
+    {
+     "text": "The façade is new.",
+     "heard": [
+      "The masa is new.",
+      "The masa is new."
+     ],
+     "right": false,
+     "request_id": "20261228_eb31f9e8-5bd8-48a2-b7db-1984369ba54b"
+    },
+    {
+     "text": "The façade is new.",
+     "heard": [
+      "The Masam is new.",
+      "The Masam is new."
+     ],
+     "right": false,
+     "request_id": "20261228_ef3a2b41-96aa-42f3-bbe6-d4037c479389"
+    },
+    {
+     "text": "The facade is new.",
+     "heard": [
+      "The facade is new."
+     ],
+     "right": true,
+     "request_id": "20261228_4809a4f8-71b9-4a71-904f-51ab3d0c53f9"
+    },
+    {
+     "text": "The facade is new.",
+     "heard": [
+      "The facade is new."
+     ],
+     "right": true,
+     "request_id": "20261228_77971e09-c20d-460f-acdb-64f489d1de3e"
+    }
+   ]
+  }
+ ]
+}

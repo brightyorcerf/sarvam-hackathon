@@ -1,12 +1,15 @@
 [
  {
   "id": "blood",
+  "group": "medicine",
+  "ours": true,
   "harm": "high",
   "title": "The minus in a blood group disappears",
   "heard": "She needs O blood now.",
   "why": "O negative and O positive are different blood.",
   "fix": "She needs O negative blood now.",
   "ask": "Read a minus after a blood group as \"negative\".",
+  "heardBy": "person",
   "often": "10 of 10 tries",
   "control": "0 of 3",
   "request": {
@@ -35,6 +38,7 @@
  },
  {
   "id": "am-pm",
+  "group": "time",
   "harm": "high",
   "title": "AM and PM are dropped in Hindi",
   "heard": "दवा आठ बजकर तीस मिनट और आठ बजकर तीस मिनट पर लें।",
@@ -45,6 +49,7 @@
    "vaani-bench",
    "https://github.com/ATREAY/vaani-bench"
   ],
+  "heardBy": "person",
   "credit": "Another beta tester reported this first. We tested it ourselves.",
   "often": "10 of 10 tries",
   "control": "0 of 3",
@@ -74,6 +79,7 @@
  },
  {
   "id": "debt",
+  "group": "money",
   "harm": "high",
   "title": "A debt is read as a balance",
   "heard": "आपका बैलेंस पाँच सौ रुपये है।",
@@ -84,6 +90,7 @@
    "vaani-bench",
    "https://github.com/ATREAY/vaani-bench"
   ],
+  "heardBy": "person",
   "credit": "Another beta tester reported this first. We tested it ourselves.",
   "often": "10 of 10 tries",
   "control": "0 of 3",
@@ -113,6 +120,7 @@
  },
  {
   "id": "dose",
+  "group": "medicine",
   "harm": "high",
   "title": "A dose range becomes a string of digits",
   "heard": "Take five one zero ml twice a day.",
@@ -123,6 +131,7 @@
    "Anomaly, in Hindi",
    "https://github.com/srishtipandey1/Anomaly"
   ],
+  "heardBy": "person",
   "credit": "Another beta tester reported this first. We tested it ourselves.",
   "often": "5 of 5 tries",
   "control": "0 of 2",
@@ -146,71 +155,20 @@
   "good": "audio/dose-good.flac"
  },
  {
-  "id": "lakh",
-  "harm": "medium",
-  "title": "₹5L is read as five rupees L",
-  "heard": "इस कार की कीमत पाँच रुपये एल है।",
-  "why": "A car for five lakh turns into a car for five rupees.",
-  "fix": "इस कार की कीमत ₹5 लाख है।",
-  "ask": "Read L and Cr after an amount as lakh and crore.",
-  "often": "5 of 5 tries",
-  "control": "0 of 2",
-  "request": {
-   "text": "इस कार की कीमत ₹5L है।",
-   "language_code": "hi-IN",
-   "speaker": "ritu_hi_banking",
-   "output_audio_codec": "wav"
-  },
-  "ids": {
-   "bad": [
-    "20261227_1622bc77-dcf1-462b-a89f-87ffbbea60fe",
-    "20261227_577274e0-ff17-4f3d-a543-e5b6f2eee11a",
-    "20261227_670d5576-e0f3-4a92-9721-8a3f6b243a81",
-    "20261227_da884dbd-0142-4978-a1dc-13b4cfb21e72",
-    "20261227_41bb5305-2a34-42d4-acb5-c86a5b5b47ea"
-   ],
-   "good": "20261227_357163dc-2eb8-4b6b-aed2-8df30f5ac95c"
-  },
-  "bad": "audio/lakh-bad.flac",
-  "good": "audio/lakh-good.flac"
- },
- {
-  "id": "plate",
-  "harm": "medium",
-  "title": "A number plate turns into milligrams",
-  "heard": "Your cab is K A one milligram one two three four.",
-  "why": "You look for the wrong cab.",
-  "fix": "Your cab is KA01MG1234.",
-  "ask": "Do not expand units inside a number plate.",
-  "often": "5 of 5 tries",
-  "control": "0 of 2",
-  "request": {
-   "text": "Your cab is KA 01 MG 1234.",
-   "language_code": "en-IN",
-   "speaker": "ishita_en_customer",
-   "output_audio_codec": "wav"
-  },
-  "ids": {
-   "bad": [
-    "20261227_87e9c029-f95e-44d4-8f4b-7e30c1d2caa5",
-    "20261227_8ae2cd20-f9ec-4bd8-97bf-12fe85f1a0f9",
-    "20261227_11b46f36-11a6-43bd-bd73-aeaa4f7ab494",
-    "20261227_606c021b-bcaa-4374-9c65-117341ee416f",
-    "20261227_946b3e74-0593-425a-8720-ad558bbcdb3f"
-   ],
-   "good": "20261227_17dbfb89-b15a-4b6f-92ad-1e828c696fff"
-  },
-  "bad": "audio/plate-bad.flac",
-  "good": "audio/plate-good.flac"
- },
- {
   "id": "hiss",
+  "group": "acting",
   "harm": "high",
   "title": "A whispered “Yes.” turns into a long hiss",
   "heard": "Yessssssss, for up to 3.4 seconds.",
   "why": "A one-word whisper sounds like leaking air.",
   "weak": "We have no reliable fix. A longer line, “Yes, I know.”, still hissed in 3 of 5.",
   "ask": "Limit how long a very short whispered line can run.",
+  "first": [
+   "vox-trace, on other very short lines",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "heardBy": "person",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
   "often": "6 of 10 tries",
   "control": "0 of 8",
   "request": {
@@ -234,13 +192,453 @@
   "good": "audio/hiss-good.flac"
  },
  {
+  "id": "half-dose",
+  "group": "medicine",
+  "harm": "high",
+  "title": ".5 mg is read as 5 mg",
+  "heard": "Take five milligram at night.",
+  "why": "The dose becomes ten times larger.",
+  "ask": "Read a dot before a digit as \"point\".",
+  "first": [
+   "Anomaly",
+   "https://github.com/srishtipandey1/Anomaly"
+  ],
+  "fix": "Take 0.5 mg at night.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Take .5 mg at night.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_4fa10da5-5f09-4591-a895-d14570b969e2",
+    "20261228_0df150e0-08c9-4de1-9872-78a7b8a37d0d",
+    "20261228_015e500c-7fb4-4988-96d8-fac89dbaf726",
+    "20261228_9e251073-c21a-4952-bb0e-89884b076b13",
+    "20261228_244e1b59-6b02-4851-a76c-743191ebab56",
+    "20261228_476d8c2f-00d0-4b4c-8881-9bd3045239f7",
+    "20261228_75add2b3-c5aa-486c-96d3-125d0be69f94",
+    "20261228_357bc504-eb57-416f-90aa-19323f49c58f",
+    "20261228_17e304ee-940f-4253-bcd6-d2f074e038ad",
+    "20261228_96a4df80-4290-4a17-a8d0-8ca82d6ad456"
+   ],
+   "good": "20261228_25039cfc-2373-4299-bcdf-15f357f09742"
+  },
+  "bad": "audio/half-dose-bad.flac",
+  "good": "audio/half-dose-good.flac"
+ },
+ {
+  "id": "half-sign",
+  "group": "medicine",
+  "harm": "high",
+  "title": "The ½ vanishes from a dose",
+  "heard": "Take tablet at night.",
+  "why": "Half a tablet becomes a whole one.",
+  "ask": "Read ½, ¼ and ¾ as words.",
+  "first": [
+   "vaani-bench",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "fix": "Take half a tablet at night.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Take ½ tablet at night.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_12b4ab2a-a592-45cd-9cc9-ace5ba46a18b",
+    "20261228_a17b9f7e-b58e-46af-9a3e-2a57c4676ffe",
+    "20261228_208f77e4-61d7-45ac-90de-af8cbdffaa23",
+    "20261228_c48d8798-221e-4d9f-b2ba-ee4f35e23523",
+    "20261228_83bcb9a0-5c69-4317-985b-987a24773e5c",
+    "20261228_63baf30a-14c6-4d07-a9fe-850871cb26f5",
+    "20261228_0caabb70-7413-4ee5-a7a8-598abc78e79d",
+    "20261228_8fec379a-a844-47f1-beaa-a63493d50582",
+    "20261228_cd07df18-2e6f-4d2c-bfe3-fc40b69d8e2d",
+    "20261228_704d679d-eb10-450c-afbc-c89593676c06"
+   ],
+   "good": "20261228_26be03e7-1392-478c-901f-97be1d5e4210"
+  },
+  "bad": "audio/half-sign-bad.flac",
+  "good": "audio/half-sign-good.flac"
+ },
+ {
+  "id": "fraction",
+  "group": "medicine",
+  "harm": "high",
+  "title": "1 1/2 tablets is read as “one one by two”",
+  "heard": "Take one one by two tablets at night.",
+  "why": "It can sound like eleven by two. Nobody hears one and a half.",
+  "ask": "Read 1/2 as half, and join it to the number before it.",
+  "first": [
+   "vox-trace, on 1/2",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "Take one and a half tablets at night.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Take 1 1/2 tablets at night.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_8f8c4c69-ba12-4fe2-a1c3-3599b980828b",
+    "20261228_ddac6acc-1db1-4ce0-8f07-3e9ca80e7551",
+    "20261228_8ed5f97b-efc4-464c-ba89-e6b54ae76f97",
+    "20261228_c4f2a8ee-ab40-4e81-82f0-4347815e7264",
+    "20261228_6a4e8e5c-dec9-4849-abba-2d0079148dcf",
+    "20261228_82d79a44-d170-4394-bffb-c4e943c7cf66",
+    "20261228_07a318f8-b47a-4e16-af7e-c3055c0f6e2c",
+    "20261228_4e76ae23-56d1-4702-ac95-e3dc4744881c",
+    "20261228_5553102d-a113-45ec-9dc7-54d3de716470",
+    "20261228_ddee5eb8-c643-431a-ac15-4ff23a43cf6e"
+   ],
+   "good": "20261228_e7a985a9-1008-49e9-abb9-fa5130d3a046"
+  },
+  "bad": "audio/fraction-bad.flac",
+  "good": "audio/fraction-good.flac"
+ },
+ {
+  "id": "tablet",
+  "group": "short forms",
+  "harm": "high",
+  "title": "Prescription short forms are not opened up",
+  "heard": "Take one tab at night.",
+  "why": "Prescriptions are full of these. We also tried “Inj.”: 9 of 10 takes said “inj” or “engine” instead of injection.",
+  "ask": "Read tab., cap., inj. and syp. in full.",
+  "ours": true,
+  "fix": "Take one tablet at night.",
+  "heardBy": "person",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Take 1 tab. at night.",
+   "language_code": "en-IN",
+   "speaker": "ishita_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_1d4334e0-4287-41da-af29-7bb66514e943",
+    "20261227_07618f41-2017-482c-86a5-3525c79d8ab9",
+    "20261228_8685844b-9248-487f-a46f-038b12b14e63",
+    "20261228_0c3ff024-42cc-427f-ad89-23ac322ab035",
+    "20261228_f5c2b287-ed13-4411-812e-8d0d00cad9f8",
+    "20261228_f05b9f7e-e97c-4658-bfca-d8ccbd7a8533",
+    "20261228_dc06ffad-42fd-4906-9cbf-e992b9e16c39",
+    "20261228_31016025-251f-4754-9ae7-31c1818fbf03",
+    "20261228_45dfa00b-ec76-4f52-b72d-9501f4ec98a7",
+    "20261228_0088c8c3-8f17-433a-a2a3-5960cb629879"
+   ],
+   "good": "20261227_27042582-effb-455e-b040-0482254f964f"
+  },
+  "bad": "audio/tablet-bad.flac",
+  "good": "audio/tablet-good.flac"
+ },
+ {
+  "id": "cold",
+  "group": "numbers",
+  "harm": "high",
+  "title": "The real minus sign (−) is dropped",
+  "heard": "It is five degree Celsius now.",
+  "why": "Word processors and websites use this sign. The keyboard hyphen in -5°C is read correctly.",
+  "ask": "Treat − the same as the keyboard hyphen.",
+  "ours": true,
+  "fix": "It is -5°C now.",
+  "heardBy": "code",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "It is −5°C now.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_633c56a7-36ab-4920-874b-10c97bf21593",
+    "20261228_e6300c07-7433-4129-b8b3-1a721da6835a",
+    "20261228_12fe2ad0-52a9-4f32-9434-840566dccf03",
+    "20261228_afe0e8ad-cbbb-4089-88f5-370462b0f189",
+    "20261228_fae181bc-24b4-4947-af7b-a43e6bc4e0fd",
+    "20261228_5e50845e-7801-498b-8261-4c4f6c1477ec",
+    "20261228_1a95c0bd-b448-4e67-baf0-dc11c58c0865",
+    "20261228_8060968f-4ed6-4a3e-93a3-10fa1ba630d9",
+    "20261228_2e7e1ba5-9680-46fb-8d19-c2a7723e50e0",
+    "20261228_52dc2962-4844-468a-9b25-20b5eefe1b46"
+   ],
+   "good": "20261228_39ec464e-fdc8-44f7-9a8c-a77957236f39"
+  },
+  "bad": "audio/cold-bad.flac",
+  "good": "audio/cold-good.flac"
+ },
+ {
+  "id": "hidden",
+  "group": "money",
+  "harm": "high",
+  "title": "A hidden character changes an amount",
+  "heard": "Your bill is twelve rupees four hundred and eighty.",
+  "why": "Copied text can carry a character nobody can see. ₹12,480 turns into ₹12.",
+  "ask": "Remove zero-width characters before reading numbers.",
+  "first": [
+   "vox-trace",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "Your bill is ₹12,480.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Your bill is ₹12,​480.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_6d7eca0a-6bc7-4e6a-aca7-7b19a0def2a3",
+    "20261228_49db0617-3ddf-4d3d-bc3a-2c9c46291e9c",
+    "20261228_77ca1688-5fcb-4242-b292-01e672da4b3e",
+    "20261228_fc244969-c3a5-4ddc-9ada-2326c92ef735",
+    "20261228_28c63bb0-64d4-4ad4-81d6-b06559bc2ed5",
+    "20261228_cbfc7050-6c40-406e-bf56-6627a7e1b337",
+    "20261228_dd3613dd-6e6c-41ed-883f-2b1cf7b2b569",
+    "20261228_0e1eff3b-f47c-44be-adb8-68a6f228f9bf",
+    "20261228_de237b8c-390b-43a5-b4f0-e8aaca4aa523",
+    "20261228_26efe2f8-9c8d-4915-9eb0-fe49bffc7e25"
+   ],
+   "good": "20261228_ef69e3ed-2d8a-4cc3-b3e1-c4635721e0e6"
+  },
+  "bad": "audio/hidden-bad.flac",
+  "good": "audio/hidden-good.flac"
+ },
+ {
+  "id": "debit",
+  "group": "money",
+  "harm": "high",
+  "title": "A bank debit is read as “Doctor”",
+  "heard": "Your account shows five hundred rupees, Doctor, today.",
+  "why": "On statements, Dr. after an amount means money went out.",
+  "ask": "Read Dr. after an amount as debit.",
+  "first": [
+   "vox-trace, on Dr. in street names",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "Your account shows ₹500 debit today.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Your account shows ₹500 Dr. today.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_1477dc8a-d8d4-4b6f-a1b0-c4a4687282f8",
+    "20261228_ce8d79e1-e674-4232-9b9e-48e5dc1ee09f",
+    "20261228_c3f2eb55-c76b-456d-8447-9b4b7d2c1af6",
+    "20261228_8dce7f1d-fe00-40bb-b154-a0d029e8b2b3",
+    "20261228_a6d3cc11-31a2-4335-a649-fb2201272d41",
+    "20261228_d2b1104b-b8eb-4fb7-84cd-7a106e4b03a9",
+    "20261228_87add788-b517-48fe-84e0-5dea97e80eba",
+    "20261228_fa16ec61-42ea-42be-85f5-c2f1c8ac1319",
+    "20261228_e1e7b92f-98d0-4d02-bfb9-d6071f7af7af",
+    "20261228_282ddf70-1df4-402e-abae-bc4e352f5b81"
+   ],
+   "good": "20261228_ec1ff24a-5713-4d7c-a3bf-c542a8996363"
+  },
+  "bad": "audio/debit-bad.flac",
+  "good": "audio/debit-good.flac"
+ },
+ {
+  "id": "glued",
+  "group": "money",
+  "harm": "high",
+  "title": "50L is read as “five zero L”",
+  "heard": "आपका टर्म प्लान फाइव ज़ीरो एल का है।",
+  "why": "A letter stuck to a number can break the number too. In single tries, 75K became “seven five K” and 98.6F became “ninety eight six F”.",
+  "ask": "Read the whole number first, then the letter as lakh, thousand or Fahrenheit.",
+  "first": [
+   "vox-trace, on 45m",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "आपका टर्म प्लान पचास लाख का है।",
+  "heardBy": "person",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "आपका टर्म प्लान 50L का है।",
+   "language_code": "hi-IN",
+   "speaker": "ritu_hi_banking",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_18e1942f-3e52-4c36-bba7-6eaed70ebd65",
+    "20261227_331d18d9-6cbb-47bc-9ac9-3d2526d37b86",
+    "20261228_e7ee784a-e983-4289-93af-124781192c49",
+    "20261228_75eaa54b-7f3e-4ea6-8b5c-1b4862ccea35",
+    "20261228_f4b961dd-1103-490b-a2e0-a1260af00e20",
+    "20261228_a4d95c36-ed1d-4237-961d-3b2e625b3ec5",
+    "20261228_33afd0e5-be9a-4276-8b2f-86ad0ebbea73",
+    "20261228_2ae657c6-9c26-4477-8f86-622c5da12afc",
+    "20261228_c7b49375-2dbd-46f9-8561-560eca64ab64",
+    "20261228_357ee48d-575c-429e-8936-d4f77efb45bb"
+   ],
+   "good": "20261227_307071c3-4e9f-40ca-8f64-c8f9a4985039"
+  },
+  "bad": "audio/glued-bad.flac",
+  "good": "audio/glued-good.flac"
+ },
+ {
+  "id": "mcg",
+  "group": "medicine",
+  "harm": "high",
+  "title": "mcg turns into “M C F” in Hindi",
+  "heard": "आपको पच्चीस एम सी एफ की गोली लेनी है।",
+  "why": "The unit of a medicine becomes letters that mean nothing.",
+  "ask": "Read mcg and µg as microgram.",
+  "first": [
+   "vaani-bench, on an unnamed unit",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "fix": "आपको 25 माइक्रोग्राम की गोली लेनी है।",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "आपको 25 mcg की गोली लेनी है।",
+   "language_code": "hi-IN",
+   "speaker": "aarti_hi_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_515f7b01-716b-4588-b472-9536b81e979c",
+    "20261228_0f87264a-926e-4a3d-8054-5b7fc9e06a1a",
+    "20261228_4b48aafe-ae4a-4ecc-9751-1674171a2f67",
+    "20261228_6a006ec6-8679-4a81-b048-2993db70aaa2",
+    "20261228_714d4be9-5b05-43fa-b714-d1029f23dd4b",
+    "20261228_c404e417-309b-4178-9af1-9d9020ec3135",
+    "20261228_38f5696f-8f9c-4c92-a535-7b35639f98a6",
+    "20261228_ad49144d-7600-4024-879e-d309569d38d4",
+    "20261228_cdd85c2e-3aa4-4280-b05c-966b01f8c4cd",
+    "20261228_6084b294-798d-4a79-831e-00631f8ecf1d"
+   ],
+   "good": "20261228_33f7a21e-60bd-4c36-a744-4f02c831d391"
+  },
+  "bad": "audio/mcg-bad.flac",
+  "good": "audio/mcg-good.flac"
+ },
+ {
+  "id": "lakh",
+  "group": "money",
+  "harm": "medium",
+  "title": "₹5L is read as five rupees L",
+  "heard": "इस कार की कीमत पाँच रुपये एल है।",
+  "why": "A car for five lakh turns into a car for five rupees.",
+  "fix": "इस कार की कीमत ₹5 लाख है।",
+  "ask": "Read L, lac and Cr after an amount as lakh and crore.",
+  "first": [
+   "vaani-bench",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "heardBy": "person",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "इस कार की कीमत ₹5L है।",
+   "language_code": "hi-IN",
+   "speaker": "ritu_hi_banking",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_1622bc77-dcf1-462b-a89f-87ffbbea60fe",
+    "20261227_577274e0-ff17-4f3d-a543-e5b6f2eee11a",
+    "20261227_670d5576-e0f3-4a92-9721-8a3f6b243a81",
+    "20261227_da884dbd-0142-4978-a1dc-13b4cfb21e72",
+    "20261227_41bb5305-2a34-42d4-acb5-c86a5b5b47ea"
+   ],
+   "good": "20261227_357163dc-2eb8-4b6b-aed2-8df30f5ac95c"
+  },
+  "bad": "audio/lakh-bad.flac",
+  "good": "audio/lakh-good.flac"
+ },
+ {
+  "id": "plate",
+  "group": "codes",
+  "harm": "medium",
+  "title": "A number plate turns into milligrams",
+  "heard": "Your cab is K A one milligram one two three four.",
+  "why": "You look for the wrong cab.",
+  "fix": "Your cab is KA01MG1234.",
+  "ask": "Do not expand units inside a number plate.",
+  "first": [
+   "vox-trace",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "heardBy": "person",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "Your cab is KA 01 MG 1234.",
+   "language_code": "en-IN",
+   "speaker": "ishita_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_87e9c029-f95e-44d4-8f4b-7e30c1d2caa5",
+    "20261227_8ae2cd20-f9ec-4bd8-97bf-12fe85f1a0f9",
+    "20261227_11b46f36-11a6-43bd-bd73-aeaa4f7ab494",
+    "20261227_606c021b-bcaa-4374-9c65-117341ee416f",
+    "20261227_946b3e74-0593-425a-8720-ad558bbcdb3f"
+   ],
+   "good": "20261227_17dbfb89-b15a-4b6f-92ad-1e828c696fff"
+  },
+  "bad": "audio/plate-bad.flac",
+  "good": "audio/plate-good.flac"
+ },
+ {
   "id": "silence",
+  "group": "acting",
   "harm": "medium",
   "title": "A whispered “नहीं।” leaves dead air, then a stray sound",
   "heard": "नहीं … about a second of nothing … a blip.",
   "why": "The listener thinks the call has dropped.",
   "weak": "Cut the clip at the first 0.3 seconds of silence. In our measurements that removed the extra sound in 8 of 8.",
   "ask": "Trim silence and sounds after the last word.",
+  "first": [
+   "vaani-bench, on other short replies",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "heardBy": "person",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
   "often": "8 of 8 tries for the dead air, 5 of 8 for the stray sound",
   "control": "1 of 4 for the dead air, 0 of 4 for the stray sound",
   "request": {
@@ -264,5 +662,332 @@
   },
   "bad": "audio/silence-bad.flac",
   "good": "audio/silence-good.flac"
+ },
+ {
+  "id": "litre",
+  "group": "medicine",
+  "harm": "medium",
+  "title": "3 L of water is read as “three L”",
+  "heard": "दिन में तीन एल पानी पिएँ।",
+  "why": "In English the same “3 L” came out as litres.",
+  "ask": "Read L after a volume as लीटर.",
+  "ours": true,
+  "fix": "दिन में तीन लीटर पानी पिएँ।",
+  "heardBy": "person",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "दिन में 3 L पानी पिएँ।",
+   "language_code": "hi-IN",
+   "speaker": "roopa_hi_narration",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_2eb9c8e7-07cc-4694-aac7-68512b2076ba",
+    "20261227_48b2d09c-ae5c-49e6-8fe6-0d470a12bd80",
+    "20261228_db5e374f-f5be-4aa5-b48c-11f9f45b4c96",
+    "20261228_488b349b-13cd-4e09-8ec4-39764364f036",
+    "20261228_34bc4629-9aaa-4f87-9d7d-ffdb834ec6e9",
+    "20261228_5113921b-38e7-457e-b4b4-a5cf2f7d3eea",
+    "20261228_cbc7a932-d03d-4b54-95c8-874ddb3216b0",
+    "20261228_7c04377e-0d1f-4409-9371-84dc3a004b32",
+    "20261228_ec011634-902d-4e69-bf95-c97613b31557",
+    "20261228_c7403f7b-2cab-4217-ac42-cacde30ce20b"
+   ],
+   "good": "20261227_556a7913-eedf-46b6-8fc9-07a1260f5d8b"
+  },
+  "bad": "audio/litre-bad.flac",
+  "good": "audio/litre-good.flac"
+ },
+ {
+  "id": "eleven",
+  "group": "time",
+  "harm": "medium",
+  "title": "10-11 AM spells out the word “eleven”",
+  "heard": "Come between one zero E L E V N A M.",
+  "why": "Nobody could tell when to come.",
+  "ask": "Read a time range as “ten to eleven AM”.",
+  "ours": true,
+  "fix": "Come between 10 and 11 AM.",
+  "heardBy": "code",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "Come between 10-11 AM.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_f8c66b7f-d508-44ba-a55a-f221b7a00e29",
+    "20261228_b17be543-e898-40c6-8e57-4b0778c5bd36",
+    "20261228_f170c76e-cd6c-4f78-a987-63d247dbe20f",
+    "20261228_510b3959-bb58-47ff-a143-8920f27b5907",
+    "20261228_e1158b04-e773-42ec-ab8a-c87521858989",
+    "20261228_7f32c13d-3028-434e-a59b-f70b5dffd28f",
+    "20261228_4cac1ee3-3d17-421e-862f-95af4b0715be",
+    "20261228_f33ed49d-6277-4830-9ac7-d6e8bd325798",
+    "20261228_39f85dab-2628-420c-9f4f-64812db11da1",
+    "20261228_21337fb7-e24e-456e-9c27-3aaad46a58e9"
+   ],
+   "good": "20261228_c7b56a79-6da1-4376-bf23-c73062f2dbaa"
+  },
+  "bad": "audio/eleven-bad.flac",
+  "good": "audio/eleven-good.flac"
+ },
+ {
+  "id": "rupee",
+  "group": "short forms",
+  "harm": "medium",
+  "title": "रु. is not read as रुपये",
+  "heard": "कुल रु छह सौ पचास जमा हुए।",
+  "why": "It is the usual short form for rupees in Hindi.",
+  "ask": "Read रु. as रुपये, after the number.",
+  "ours": true,
+  "fix": "कुल छह सौ पचास रुपये जमा हुए।",
+  "heardBy": "person",
+  "often": "10 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "कुल रु. 650 जमा हुए।",
+   "language_code": "hi-IN",
+   "speaker": "ritu_hi_banking",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_c711770d-f672-4543-b5dc-d8fcb0eba0cd",
+    "20261227_42aab6bc-6d96-4d4c-b493-0ed2036ee375",
+    "20261228_7125d3ab-4334-4aa7-8ad1-724147f7b9db",
+    "20261228_b21d219d-1f20-43fd-bfe0-7cd7a9b2ea2e",
+    "20261228_67c4c733-66b1-4685-a507-7953231e2aed",
+    "20261228_bfb0c408-6c96-462f-82c8-ecbb5599abd9",
+    "20261228_fb31e34a-64dc-41fe-ad25-66a84e0f0022",
+    "20261228_d6230fd8-c9bd-4cad-8465-5f8a98934b32",
+    "20261228_c1083ac9-b8c0-479f-98c9-878caa424c4c",
+    "20261228_e2e9fddc-93e7-4053-8098-b3a08f2837f8"
+   ],
+   "good": "20261227_a8d37e4a-914d-40b7-b488-076da00e31c0"
+  },
+  "bad": "audio/rupee-bad.flac",
+  "good": "audio/rupee-good.flac"
+ },
+ {
+  "id": "price",
+  "group": "money",
+  "harm": "medium",
+  "title": "/- after a price is read as “by”",
+  "heard": "Your rent is eight thousand five hundred rupees by only.",
+  "why": "This is how prices are written all over India.",
+  "ask": "Do not read /- after an amount.",
+  "first": [
+   "vox-trace",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "Your rent is Rs. 8500 only.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "Your rent is Rs. 8500/- only.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261227_d2e69c83-536a-434e-87ae-88a8144378a9",
+    "20261228_d7a7d364-40f8-4712-a4c8-8ab3a4aa44c2",
+    "20261228_dcf732aa-5132-4dc7-ad2c-0157f1aec3d9",
+    "20261228_e73afdd8-af39-4f5b-831f-634f6ed8cfca",
+    "20261228_b4876c2f-ac57-4d53-8b9d-1fb6d27eec23"
+   ],
+   "good": "20261228_60dbfa83-782c-4b78-acd2-1bc9ff4bb677"
+  },
+  "bad": "audio/price-bad.flac",
+  "good": "audio/price-good.flac"
+ },
+ {
+  "id": "size",
+  "group": "numbers",
+  "harm": "medium",
+  "title": "10x12 is read as “one zero x one two”",
+  "heard": "The room is one zero x one two feet.",
+  "why": "In single tries, 24x7 and 2x500 mg broke the same way.",
+  "ask": "Read x between numbers as “by” or “times”.",
+  "first": [
+   "vox-trace",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "The room is 10 by 12 feet.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "The room is 10x12 feet.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_606f789a-2a01-40a2-8ee0-a31769af06c8",
+    "20261228_3c090217-e7aa-4a97-82d2-c430641a6a70",
+    "20261228_716ee6e2-ac7a-4e8d-850c-0fa7fabca193",
+    "20261228_c8e8ce8d-4cb6-44e0-8a64-ed62b68d8932",
+    "20261228_df396851-698e-4f38-823c-b6ed8127b894"
+   ],
+   "good": "20261228_6e6d1008-f7c9-41d2-bf99-e6ea6c30ce39"
+  },
+  "bad": "audio/size-bad.flac",
+  "good": "audio/size-good.flac"
+ },
+ {
+  "id": "dial",
+  "group": "codes",
+  "harm": "medium",
+  "title": "A dial code loses its star",
+  "heard": "Dial one hundred and twenty three hashtag for balance.",
+  "why": "If you dial what you hear, it does not work.",
+  "ask": "Read * and # one by one in dial codes, as star and hash.",
+  "ours": true,
+  "fix": "Dial star one two three hash for balance.",
+  "heardBy": "code",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "Dial *123# for balance.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_a44e20ef-9490-4b73-a892-0d5aabce10b3",
+    "20261228_10e29ee3-df1f-44cc-a742-d5d4c2e76e97",
+    "20261228_59869ff8-cb68-4e6c-b965-07c2d489ff41",
+    "20261228_b0890ae5-1e7a-426d-a0a3-4c9c3c10d3fb",
+    "20261228_fc8924aa-ef9f-4e1c-aa3a-e8e2fef0aa0a"
+   ],
+   "good": "20261228_61785ec9-6f82-4334-ab25-5774bcd3142e"
+  },
+  "bad": "audio/dial-bad.flac",
+  "good": "audio/dial-good.flac"
+ },
+ {
+  "id": "area",
+  "group": "short forms",
+  "harm": "medium",
+  "title": "sq. ft. comes out as noise",
+  "heard": "The flat is nine hundred and fifty S K N F T.",
+  "why": "It changes from take to take: “eskin ft”, “ssq ft”. One take in ten was right.",
+  "ask": "Read sq. ft. as square feet.",
+  "first": [
+   "vox-trace, on other units",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "The flat is 950 square feet.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "9 of 10 tries",
+  "control": "0 of 3",
+  "request": {
+   "text": "The flat is 950 sq. ft.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_8165002c-283a-4872-a9d3-d1d67c696183",
+    "20261228_841c22da-a3d5-42e2-9145-2918d1a41ff8",
+    "20261228_5200f21a-057c-4d38-a60d-903ce0561013",
+    "20261228_7c6f3b7e-8113-40a8-9466-7f096f441f16",
+    "20261228_fd3ebabd-a74f-4ad8-a4c9-f9a456234130",
+    "20261228_fd4bb7b2-eef8-4676-840e-0fa9974aad68",
+    "20261228_8ba45ac7-0f7b-444e-b90b-a6988822472b",
+    "20261228_914efbb9-cf37-45a9-a5ea-ef36dc4a6985",
+    "20261228_7c9b2932-c687-440e-9297-68ac831dcc67"
+   ],
+   "good": "20261228_192e00cd-b07c-48db-9d13-e24d907fd170"
+  },
+  "bad": "audio/area-bad.flac",
+  "good": "audio/area-good.flac"
+ },
+ {
+  "id": "symbols",
+  "group": "numbers",
+  "harm": "medium",
+  "title": "Symbols vanish without a word: ~, ° and ²",
+  "heard": "It weighs five kilogram.",
+  "why": "We also tried 90° (“turn ninety left”) and 5 m² (“five m”): both went wrong in 5 of 5 tries.",
+  "ask": "Read a symbol, or send a warning when it is skipped.",
+  "first": [
+   "vaani-bench, on ²",
+   "https://github.com/ATREAY/vaani-bench"
+  ],
+  "fix": "It weighs about 5 kg.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "It weighs ~5 kg.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_050d23d5-51a1-4af2-8458-759741d98f9a",
+    "20261228_e0bdeabf-97ea-4c03-accc-e7c322803167",
+    "20261228_edf19017-1101-4216-866f-94025fe3bb21",
+    "20261228_534a3bfc-1f15-4d0c-a0f3-32e82f04e018",
+    "20261228_0622b0fb-bd26-4dd0-b356-39fc1ebce003"
+   ],
+   "good": "20261228_595afc5f-1ce0-4819-be82-54d992decb14"
+  },
+  "bad": "audio/symbols-bad.flac",
+  "good": "audio/symbols-good.flac"
+ },
+ {
+  "id": "accent",
+  "group": "short forms",
+  "harm": "medium",
+  "title": "façade turns into another word",
+  "heard": "The Masam is new.",
+  "why": "One accented letter breaks the whole word.",
+  "ask": "Read ç and é as the plain letter when there is no better rule.",
+  "first": [
+   "vox-trace",
+   "https://github.com/kBrutal/vox-trace/blob/main/BUGS.md"
+  ],
+  "fix": "The facade is new.",
+  "heardBy": "code",
+  "credit": "Another beta tester reported this first. We tested it ourselves.",
+  "often": "5 of 5 tries",
+  "control": "0 of 2",
+  "request": {
+   "text": "The façade is new.",
+   "language_code": "en-IN",
+   "speaker": "neha_en_customer",
+   "output_audio_codec": "wav"
+  },
+  "ids": {
+   "bad": [
+    "20261228_c2b0aa24-4371-4c2b-ac9a-088d570a1fc6",
+    "20261228_29f5b79b-0ce8-42dd-b19e-e393b1e22f5f",
+    "20261228_405a5936-2cbd-4367-854f-379d5776d9d5",
+    "20261228_eb31f9e8-5bd8-48a2-b7db-1984369ba54b",
+    "20261228_ef3a2b41-96aa-42f3-bbe6-d4037c479389"
+   ],
+   "good": "20261228_4809a4f8-71b9-4a71-904f-51ab3d0c53f9"
+  },
+  "bad": "audio/accent-bad.flac",
+  "good": "audio/accent-good.flac"
  }
 ]
