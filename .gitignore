@@ -3,6 +3,8 @@
 .vercel
 *.wav
 *.mp3
+!web/home/audio/*.mp3
+!web/langs/*.mp3
 *.m4a
 node_modules/
 out/

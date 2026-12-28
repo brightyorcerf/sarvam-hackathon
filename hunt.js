@@ -7,7 +7,7 @@ import { inspect } from './study/analyse.js';
 import { compareWords, transcribe } from './words.js';
 
 const DIR = 'out/hunt', LEDGER = `${DIR}/requests.log`;
-const EACH = 450, ALL = 800, AT_ONCE = 2; // speech requests for each hunter, for everyone, and at the same time
+const EACH = 450, ALL = 1500, AT_ONCE = 2; // speech requests for each hunter, for everyone, and at the same time
 
 export function mayAsk(log, hunter) {
   const rows = log.split('\n').filter(Boolean);

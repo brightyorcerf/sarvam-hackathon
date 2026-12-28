@@ -8,7 +8,7 @@ const lines = JSON.parse(await readFile('bench/lines.json', 'utf8')), line = (id
 test('buying stops at 45 requests, and other hunters do not count', () => {
   assert.equal(mayBuy('bench x\n'.repeat(100) + 'fair x\n'.repeat(44)), true);
   assert.equal(mayBuy('fair x\n'.repeat(45)), false);
-  assert.equal(mayBuy('bench x\n'.repeat(800)), false);
+  assert.equal(mayBuy('bench x\n'.repeat(1500)), false);
 });
 
 test('each of the 13 lines is sent as typed, with a speaker in every setting', async () => {

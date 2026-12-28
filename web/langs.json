@@ -1,0 +1,2952 @@
+{
+ "note": "Judged by code from two Saaras v4 transcripts. Nobody has listened to all of these clips. A cell is wrong only if two recordings are both wrong, and a recording is wrong only if both transcripts show it. Cells that were clearly right the first time were recorded once. The older voices were recorded once each, only on the cells the new voice got wrong (v4 Flash only for ranges, lakhs and negative balances). A missing older voice was not recorded. So this does not show that an older voice is better overall.",
+ "languages": [
+  {
+   "code": "hi",
+   "name": "Hindi",
+   "native": "हिन्दी"
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "native": "English"
+  },
+  {
+   "code": "bn",
+   "name": "Bengali",
+   "native": "বাংলা"
+  },
+  {
+   "code": "ta",
+   "name": "Tamil",
+   "native": "தமிழ்"
+  },
+  {
+   "code": "te",
+   "name": "Telugu",
+   "native": "తెలుగు"
+  },
+  {
+   "code": "gu",
+   "name": "Gujarati",
+   "native": "ગુજરાતી"
+  },
+  {
+   "code": "kn",
+   "name": "Kannada",
+   "native": "ಕನ್ನಡ"
+  },
+  {
+   "code": "ml",
+   "name": "Malayalam",
+   "native": "മലയാളം"
+  },
+  {
+   "code": "mr",
+   "name": "Marathi",
+   "native": "मराठी"
+  },
+  {
+   "code": "pa",
+   "name": "Punjabi",
+   "native": "ਪੰਜਾਬੀ"
+  },
+  {
+   "code": "od",
+   "name": "Odia",
+   "native": "ଓଡ଼ିଆ"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "range",
+   "label": "A dose range",
+   "english": "Take 5-10 ml twice a day.",
+   "control": false,
+   "text": "5-10 ml"
+  },
+  {
+   "id": "lakh",
+   "label": "Lakhs written as L",
+   "english": "This car costs ₹5L.",
+   "control": false,
+   "text": "₹5L"
+  },
+  {
+   "id": "debt",
+   "label": "A negative balance",
+   "english": "Your balance is -₹500.",
+   "control": false,
+   "text": "-₹500"
+  },
+  {
+   "id": "blood",
+   "label": "A blood group",
+   "english": "The patient needs O- blood.",
+   "control": false,
+   "text": "O-"
+  },
+  {
+   "id": "time",
+   "label": "AM or PM",
+   "english": "Your appointment is at 8:30 PM.",
+   "control": false,
+   "text": "8:30 PM"
+  },
+  {
+   "id": "half",
+   "label": "Half a tablet",
+   "english": "Take 1/2 tablet every day.",
+   "control": false,
+   "text": "1/2 tablet"
+  },
+  {
+   "id": "money",
+   "label": "A rupee amount",
+   "english": "Your bill is ₹1,250.",
+   "control": true,
+   "text": "₹1,250"
+  },
+  {
+   "id": "percent",
+   "label": "A percentage",
+   "english": "You get a 25% discount.",
+   "control": true,
+   "text": "25%"
+  },
+  {
+   "id": "otp",
+   "label": "An OTP",
+   "english": "Your OTP is 4082.",
+   "control": true,
+   "text": "OTP 4082"
+  },
+  {
+   "id": "mg",
+   "label": "A medicine strength",
+   "english": "Take 500 mg after food.",
+   "control": true,
+   "text": "500 mg"
+  }
+ ],
+ "cells": {
+  "range": {
+   "hi": {
+    "state": "wrong",
+    "typed": "दिन में दो बार 5-10 ml लें।",
+    "spelled": "दिन में दो बार पाँच से दस मिलीलीटर लें।",
+    "said": "दिन में दो बार पाँच एक शून्य एम एल लें।",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-hi-bad.mp3",
+    "good": "langs/range-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_4dfd0ea9-6281-4aa4-944c-471934dbe78d",
+     "20261228_b9d85e1e-b0dd-4db7-ba7c-129265e88e41"
+    ],
+    "older": {
+     "v3": {
+      "state": "right",
+      "said": "दिन में दो बार पाँच से दस मिलीलीटर लें।",
+      "english": "Take 5-10 ml twice a day.",
+      "audio": "langs/range-hi-v3.mp3",
+      "ids": [
+       "20261228_eca6ca37-24db-46e4-a43f-fbd38c486ac8"
+      ]
+     },
+     "flash": {
+      "state": "right",
+      "said": "दिन में दो बार पाँच से दस मिलीलीटर लें।",
+      "english": "Take 5-10 ml twice a day.",
+      "audio": "langs/range-hi-flash.mp3",
+      "ids": [
+       "20261228_64c9208b-a362-437b-af2b-05a31840ed58"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "wrong",
+    "typed": "Take 5-10 ml twice a day.",
+    "spelled": "Take five to ten millilitres twice a day.",
+    "said": "Take five one zero ml twice a day.",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-en-bad.mp3",
+    "good": "langs/range-en-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261227_aa88fc94-00ec-4bec-929b-c1834e387ff9",
+     "20261227_3a9464b6-8f91-4e14-9a76-0b261c241f9c"
+    ],
+    "older": {
+     "v3": {
+      "state": "right",
+      "said": "Take five to ten milliliter twice a day.",
+      "english": "Take 5-10 ml twice a day.",
+      "audio": "langs/range-en-v3.mp3",
+      "ids": [
+       "20261228_26050584-f893-492e-8a5c-a0d41d53c0ad"
+      ]
+     },
+     "flash": {
+      "state": "right",
+      "said": "Take five to ten milliliter twice a day.",
+      "english": "Take 5-10 ml twice a day.",
+      "audio": "langs/range-en-flash.mp3",
+      "ids": [
+       "20261228_440cfc7d-f8e4-4d59-b292-a438c40977c7"
+      ]
+     }
+    }
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "দিনে দুবার 5-10 ml খান।",
+    "spelled": "দিনে দুবার পাঁচ থেকে দশ মিলিলিটার খান।",
+    "said": "দিনে দুবার পাঁচ এক শূন্য এম এল আর খান।",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-bn-bad.mp3",
+    "good": "langs/range-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 1,
+    "ids": [
+     "20261228_da286b93-4812-497e-9855-6a1987033c06",
+     "20261228_010b7723-205e-4f11-8d6b-74ed679ad6c8"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "দিনে দুবার পাঁচ এক শূন্য এমএল খান।",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-bn-v3.mp3",
+      "ids": [
+       "20261228_7b7bd1dc-6c9a-4216-bfd6-fb8894575a32"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "দিনে দুবার পাঁচ এক শূন্য এম এল খান",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-bn-flash.mp3",
+      "ids": [
+       "20261228_37d0ed72-4d94-4bc2-9134-b4e948cc2dff"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "தினமும் இருமுறை 5-10 ml குடிக்கவும்.",
+    "spelled": "தினமும் இருமுறை ஐந்து முதல் பத்து மில்லிலிட்டர் குடிக்கவும்.",
+    "said": "தினமும் இருமுறை ஐந்து ஒன்று பூஜ்ஜியம் எம்எல்எல் குடிக்கவும்",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-ta-bad.mp3",
+    "good": "langs/range-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_1af57474-f0b1-40fd-a054-64fd4c9dd658",
+     "20261228_2401c0bc-d54c-4ee7-aa21-c7409ddc5a04"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "தினமும் இருமுறை ஐந்து ஒன்று பூஜ்ஜியம் எம் எல் குடிக்கவும்",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-ta-v3.mp3",
+      "ids": [
+       "20261228_fc1b1578-c5e1-465c-9de6-fbd2e36b5880"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "தினமும் இருமுறை ஐந்து ஒன்று பூஜ்ஜியம் எம்எல் குடிக்கவும்",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-ta-flash.mp3",
+      "ids": [
+       "20261228_84d941ff-fbe2-4938-9152-f89cc038f58f"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "రోజుకు రెండుసార్లు 5-10 ml తాగండి.",
+    "spelled": "రోజుకు రెండుసార్లు ఐదు నుండి పది మిల్లీలీటర్లు తాగండి.",
+    "said": "రోజుకు రెండు సార్లు ఐదు ఒకటి సున్నా ఎంఎల్ తాగండి",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-te-bad.mp3",
+    "good": "langs/range-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_28366883-ecc4-481e-b1bc-b4e284902fed",
+     "20261228_0c840a6d-b409-46a3-9c16-d99a17943136"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "రోజుకు రెండు సార్లు ఐదు ఒకటి సున్నా ఎం ఎల్ తాగండి",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-te-v3.mp3",
+      "ids": [
+       "20261228_fe4564ba-8919-4fe6-a1f5-2d8a0adcd8bd"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "రోజుకు రెండు సార్లు ఐదు ఒకటి సున్నా ఎంఎల్ తాగండి",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-te-flash.mp3",
+      "ids": [
+       "20261228_d3883993-2e09-41d6-9c2b-f6a8689ad796"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "દિવસમાં બે વાર 5-10 ml લો.",
+    "spelled": "દિવસમાં બે વાર પાંચથી દસ મિલીલીટર લો.",
+    "said": "દિવસમાં બે વાર પાંચ એક શૂન્ય એમ એલ લો",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-gu-bad.mp3",
+    "good": "langs/range-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_770b2187-b6d9-4427-b8c9-a9b77305f020",
+     "20261228_a6909e04-c1cf-4a8e-921d-dd99a0088a8d"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "દિવસમાં બે વાર પાંચ એક શૂન્ય એમ એલ લો",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-gu-v3.mp3",
+      "ids": [
+       "20261228_d95cfb05-4044-4c56-a993-dc60d5a9634d"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "દિવસમાં બે વાર પાંચ એક શૂન્ય એમ એલ લો",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-gu-flash.mp3",
+      "ids": [
+       "20261228_af08e2b9-d390-44ac-9e64-488e3ef83dcc"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ 5-10 ml ಕುಡಿಯಿರಿ.",
+    "spelled": "ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಐದರಿಂದ ಹತ್ತು ಮಿಲಿಲೀಟರ್ ಕುಡಿಯಿರಿ.",
+    "said": "ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಐದು ಒಂದು ಸೊನ್ನೆ ಎಂ ಎಲ್ ಕುಡಿಯಿರಿ",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-kn-bad.mp3",
+    "good": "langs/range-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_3cc9a09a-2c6b-4f45-bb93-6202849a0fc9",
+     "20261228_d7d73b7f-ba27-4801-a8b2-547db8f03683"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಐದು ಒಂದು ಸೊನ್ನೆ ಎಂ ಎಲ್ ಕುಡಿಯಿರಿ",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-kn-v3.mp3",
+      "ids": [
+       "20261228_dfd2f853-01ac-4bb4-bd21-deb36f47e940"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ದಿನಕ್ಕೆ ಎರಡು ಬಾರಿ ಐದು ಒಂದು ಸೊನ್ನೆ ಎಂ ಎಲ್ ಕುಡಿಯಿರಿ",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-kn-flash.mp3",
+      "ids": [
+       "20261228_be34214a-8b85-4471-8b74-176c52ec38e7"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "ദിവസം രണ്ടുനേരം 5-10 ml കുടിക്കുക.",
+    "spelled": "ദിവസം രണ്ടുനേരം അഞ്ച് മുതൽ പത്ത് മില്ലിലിറ്റർ കുടിക്കുക.",
+    "said": "ദിവസം രണ്ട് നേരം അഞ്ച് ഒന്ന് പൂജ്യം എം എൽ കുടിക്കുക",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-ml-bad.mp3",
+    "good": "langs/range-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_56a2194f-ad93-418d-a821-c61539e75d30",
+     "20261228_9ceafd60-e3fd-4141-bf30-232e25e9dc8b"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ദിവസം രണ്ടു നേരം അഞ്ച് ഒന്ന് പൂജ്യം എം എൽ കുടിക്കുക",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-ml-v3.mp3",
+      "ids": [
+       "20261228_a92a5f3e-6061-46b5-82b0-c884103904d3"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ദിവസം രണ്ട് നേരം അഞ്ച് ഒന്ന് പൂജ്യം എം എൽ കുടിക്കുക",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-ml-flash.mp3",
+      "ids": [
+       "20261228_bcdd383a-4670-4f0a-9797-df4ade699ff6"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "दिवसातून दोनदा 5-10 ml घ्या.",
+    "spelled": "दिवसातून दोनदा पाच ते दहा मिलीलीटर घ्या.",
+    "said": "दिवसातून दोनदा पाच एक शून्य एम एल घ्या",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-mr-bad.mp3",
+    "good": "langs/range-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 1,
+    "ids": [
+     "20261228_2c9c8b51-a6a7-40f0-a994-77517ca74796",
+     "20261228_425a0981-538f-4cd4-b9d6-01a2fc7c6929"
+    ],
+    "older": {
+     "v3": {
+      "state": "unsure",
+      "said": "दिवसातून दोनदा पाच एक शून्य एम एल घ्या",
+      "english": "Not clear",
+      "audio": "langs/range-mr-v3.mp3",
+      "ids": [
+       "20261228_925e7723-bde7-4283-bb0a-bf23afc86393"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "दिवसातून दोनदा पाच एक शून्य एम एल घ्या",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-mr-flash.mp3",
+      "ids": [
+       "20261228_95b4ac4d-313f-474f-b2cb-05bed2e33444"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ 5-10 ml ਲਓ।",
+    "spelled": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ ਪੰਜ ਤੋਂ ਦਸ ਮਿਲੀਲੀਟਰ ਲਓ।",
+    "said": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ ਪੰਜ ਇੱਕ ਸਿਫ਼ਰ ਐਮ ਐਲ ਲਓ।",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-pa-bad.mp3",
+    "good": "langs/range-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_7af9f34b-216e-4797-af44-208668e468d5",
+     "20261228_6bf38697-2109-4ad5-93d5-3246aa4fcc5f"
+    ],
+    "older": {
+     "v3": {
+      "state": "unsure",
+      "said": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ ਪੰਜ ਇੱਕ ਸਿਫ਼ਰ ਐਮ ਐਲ ਲਓ।",
+      "english": "Not clear",
+      "audio": "langs/range-pa-v3.mp3",
+      "ids": [
+       "20261228_76a0dbde-f229-49dc-af9e-9104e0cce7ca"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ਦਿਨ ਵਿੱਚ ਦੋ ਵਾਰ ਪੰਜ ਇੱਕ ਸਿਫ਼ਰ ਐਮ ਐਲ ਲਓ।",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-pa-flash.mp3",
+      "ids": [
+       "20261228_d9684a76-780e-4d54-add5-53db46f84d0b"
+      ]
+     }
+    }
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ଦିନରେ ଦୁଇଥର 5-10 ml ପିଅନ୍ତୁ।",
+    "spelled": "ଦିନରେ ଦୁଇଥର ପାଞ୍ଚରୁ ଦଶ ମିଲିଲିଟର ପିଅନ୍ତୁ।",
+    "said": "ଦିନରେ ଦୁଇଥର ପାଞ୍ଚ ଏକ ଶୂନ ଏମ୍ ଏଲ୍ ପିଅନ୍ତୁ।",
+    "english": "\"five one zero ml\"",
+    "bad": "langs/range-od-bad.mp3",
+    "good": "langs/range-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_752e9604-23dd-41c4-bbdf-7ca17e87b35d",
+     "20261228_ae38f9b3-9694-41ac-99ce-2f971ab170c3"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ଦିନରେ ଦୁଇଥର ପାଞ୍ଚ ଏକ ଶୂନ୍ୟ ଏମ୍ ଏଲ୍ ପିଅନ୍ତୁ",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-od-v3.mp3",
+      "ids": [
+       "20261228_35af26fb-79b9-4d0f-9a6a-51aa11ee2d59"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ଦିନରେ ଦୁଇ ଥର ପାଞ୍ଚ ଏକ ଶୂନ ଏମ୍ ଏଲ୍ ପିଅନ୍ତୁ।",
+      "english": "\"five one zero ml\"",
+      "audio": "langs/range-od-flash.mp3",
+      "ids": [
+       "20261228_7cd92db4-47a2-402e-b365-011f7816c293"
+      ]
+     }
+    }
+   }
+  },
+  "lakh": {
+   "hi": {
+    "state": "wrong",
+    "typed": "इस कार की कीमत ₹5L है।",
+    "spelled": "इस कार की कीमत पाँच लाख रुपये है।",
+    "said": "इस कार की कीमत पाँच रुपये एल है।",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-hi-bad.mp3",
+    "good": "langs/lakh-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_b2080aa0-4ab6-402b-ab35-e5583f59501b",
+     "20261228_a3385cfd-8006-4066-8d88-14d6b9148b23"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "इस कार की कीमत पाँच रुपये एल है।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-hi-v3.mp3",
+      "ids": [
+       "20261228_401d1205-a207-4bad-8ae8-4fea0520e3ab"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "इस कार की कीमत पाँच रुपये एल है।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-hi-flash.mp3",
+      "ids": [
+       "20261228_954ff8ec-e090-43ae-8051-31477eab9ec8"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "wrong",
+    "typed": "This car costs ₹5L.",
+    "spelled": "This car costs five lakh rupees.",
+    "said": "This car costs five rupees L.",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-en-bad.mp3",
+    "good": "langs/lakh-en-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_c0289604-1c2a-4dbe-a691-7994cd4f1f15",
+     "20261228_8ae4a7b4-a73d-4c54-ba86-415afe7068de"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "This car costs five rupees N",
+      "english": "\"five rupees\"",
+      "audio": "langs/lakh-en-v3.mp3",
+      "ids": [
+       "20261228_b73f765a-50d9-4f2b-9d97-6e668c9e2518"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "This car costs five rupees L.",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-en-flash.mp3",
+      "ids": [
+       "20261228_17d8e2c0-9748-4b0b-981f-6b74943358d2"
+      ]
+     }
+    }
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "এই গাড়ির দাম ₹5L।",
+    "spelled": "এই গাড়ির দাম পাঁচ লাখ টাকা।",
+    "said": "এই গাড়ির দাম পাঁচ রুপি।",
+    "english": "\"five rupees\"",
+    "bad": "langs/lakh-bn-bad.mp3",
+    "good": "langs/lakh-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_c40d3a40-e060-489a-9078-92ef34ab4e4f",
+     "20261228_616bc23e-cab3-42fe-8441-e677ba843918"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "এই গাড়ির দাম পাঁচ রুপি জেল",
+      "english": "\"five rupees\"",
+      "audio": "langs/lakh-bn-v3.mp3",
+      "ids": [
+       "20261228_0a421e80-dd62-4a34-b820-54b76e70e661"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "এই গাড়ির দাম পাঁচ রুপিস এল",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-bn-flash.mp3",
+      "ids": [
+       "20261228_941be1a1-cc1f-41aa-bb9c-b728ddb0489b"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "இந்த காரின் விலை ₹5L.",
+    "spelled": "இந்த காரின் விலை ஐந்து லட்சம் ரூபாய்.",
+    "said": "இந்த காரின் விலை ஐந்து ருபீஸ் எல்",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-ta-bad.mp3",
+    "good": "langs/lakh-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_13e84c43-9996-4992-a012-e940ae060128",
+     "20261228_66fb31bf-22c5-47c0-b9af-20298296589b"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "இந்த காரின் விலை ஐந்து ருபீஸ் எல்",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-ta-v3.mp3",
+      "ids": [
+       "20261228_f40b758c-65a1-44b3-adec-8fad378b6024"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "இந்த காரின் விலை ஐந்து ருபீஸ் எல்",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-ta-flash.mp3",
+      "ids": [
+       "20261228_4af95068-d1fd-4c6d-bce2-3ddaff0e7393"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "ఈ కారు ధర ₹5L.",
+    "spelled": "ఈ కారు ధర ఐదు లక్షల రూపాయలు.",
+    "said": "ఈ కారు ధర ఐదు రుపీస్ ఎల్",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-te-bad.mp3",
+    "good": "langs/lakh-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_0f661841-cba4-4263-97a3-36f6ebe93dc0",
+     "20261228_eb680720-d746-48fb-92c6-800ab84eeec2"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ఈ కారు ధర ఐదు రూపీస్ ఎల్.",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-te-v3.mp3",
+      "ids": [
+       "20261228_6aa9ecf9-ff1a-4cb5-9a00-0d9ca6605cd7"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ఈ కారు ధర ఐదు రుపీస్ ఎల్",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-te-flash.mp3",
+      "ids": [
+       "20261228_49da94e2-21a5-46d9-9cfa-e4bcfefa969d"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "આ કારની કિંમત ₹5L છે.",
+    "spelled": "આ કારની કિંમત પાંચ લાખ રૂપિયા છે.",
+    "said": "આ કારની કિંમત પાંચ રૂપીઝ એલ છે",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-gu-bad.mp3",
+    "good": "langs/lakh-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_06e56941-919b-4e02-ba00-b61dd12a6cfb",
+     "20261228_b727878a-3c9e-4345-b6d5-7809c2621924"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "આ કારની કિંમત પાંચ રૂપીઝ એલ છે",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-gu-v3.mp3",
+      "ids": [
+       "20261228_dee80f73-32f6-4ac4-aabd-1f0015b01431"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "આ કારની કિંમત પાંચ રૂપીઝ એલ છે",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-gu-flash.mp3",
+      "ids": [
+       "20261228_a683bb10-6bdc-428c-8700-96c26db5efc9"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ಈ ಕಾರಿನ ಬೆಲೆ ₹5L.",
+    "spelled": "ಈ ಕಾರಿನ ಬೆಲೆ ಐದು ಲಕ್ಷ ರೂಪಾಯಿ.",
+    "said": "ಈ ಕಾರಿನ ಬೆಲೆ ಐದು ರುಪೀಸ್ ಎಲ್",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-kn-bad.mp3",
+    "good": "langs/lakh-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 1,
+    "ids": [
+     "20261228_9cef6f69-0fb5-41bd-a360-e876f9ba0bef",
+     "20261228_3e44e8db-dac1-4b9e-9159-3e8c38fb7ada"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ಈ ಕಾರಿನ ಬೆಲೆ ಐದು ರುಪೀಸ್ ಎಲ್",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-kn-v3.mp3",
+      "ids": [
+       "20261228_d2528852-ff04-49c4-acb3-e56f520e3e98"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ಈ ಕಾರಿನ ಬೆಲೆ ಐದು ರುಪೀಸ್ ಎಲ್",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-kn-flash.mp3",
+      "ids": [
+       "20261228_c2b495a3-66b5-46a7-a30e-0b0c137fb193"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "ഈ കാറിന്റെ വില ₹5L ആണ്.",
+    "spelled": "ഈ കാറിന്റെ വില അഞ്ച് ലക്ഷം രൂപ ആണ്.",
+    "said": "ഈ കാറിന്റെ വില അഞ്ച് റുപ്പീസ് എൽ ആണ്",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-ml-bad.mp3",
+    "good": "langs/lakh-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_d7f200ed-021e-46bf-94c2-b7c669f4f3f6",
+     "20261228_debef49f-5b61-4620-9420-2b482c06e404"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ഈ കാറിന്റെ വില അഞ്ച് റുപ്പീസ് എൽ ആണ്",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-ml-v3.mp3",
+      "ids": [
+       "20261228_5eedec12-8079-40f5-9d5e-3dde18fc438e"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ഈ കാറിന്റെ വില അഞ്ച് റുപ്പീസ് എൽ ആണ്",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-ml-flash.mp3",
+      "ids": [
+       "20261228_3b1dbddc-0985-426b-a349-390669118a14"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "या कारची किंमत ₹5L आहे.",
+    "spelled": "या कारची किंमत पाच लाख रुपये आहे.",
+    "said": "या कारची किंमत पाच रुपीज एल आहे",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-mr-bad.mp3",
+    "good": "langs/lakh-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_32489707-365f-4bde-98fa-5a26924a5c8c",
+     "20261228_e3e7ebd6-4ec4-4f47-9e0e-9f6da5abfac1"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "या कारची किंमत पाच रुपीज एल आहे",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-mr-v3.mp3",
+      "ids": [
+       "20261228_f59d4bba-7d7f-4f09-83cb-05ec174a5f4a"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "या कारची किंमत पाच रुपीज एल आहे",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-mr-flash.mp3",
+      "ids": [
+       "20261228_0a8fa50e-0f4a-4ccc-ad81-25ad4bb096ab"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਇਸ ਕਾਰ ਦੀ ਕੀਮਤ ₹5L ਹੈ।",
+    "spelled": "ਇਸ ਕਾਰ ਦੀ ਕੀਮਤ ਪੰਜ ਲੱਖ ਰੁਪਏ ਹੈ।",
+    "said": "ਇਸ ਕਾਰ ਦੀ ਕੀਮਤ ਪੰਜ ਰੁਪੀਜ਼ ਐਲ ਹੈ।",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-pa-bad.mp3",
+    "good": "langs/lakh-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_a7ff7ea0-0e00-48a6-afb3-e90a8bf77d7e",
+     "20261228_91703aff-59f3-453f-928c-f54f485c4ca4"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ਇਸ ਕਾਰ ਦੀ ਕੀਮਤ ਪੰਜ ਰੁਪੀਜ਼ ਐਲ ਹੈ।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-pa-v3.mp3",
+      "ids": [
+       "20261228_c44b95f1-d77a-4ed5-a95b-c4310e016c11"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ਇਸ ਕਾਰ ਦੀ ਕੀਮਤ ਪੰਜ ਰੁਪੀਸ ਐਲ ਹੈ।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-pa-flash.mp3",
+      "ids": [
+       "20261228_19f73ed5-a69d-4a85-8009-d51e27bef93d"
+      ]
+     }
+    }
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ଏହି କାରର ଦାମ ₹5L।",
+    "spelled": "ଏହି କାରର ଦାମ ପାଞ୍ଚ ଲକ୍ଷ ଟଙ୍କା।",
+    "said": "ଏହି କାର୍‌ର ଦାମ୍ ପାଞ୍ଚ ରୁପିସ୍ ଏଲ୍।",
+    "english": "\"five rupees L\"",
+    "bad": "langs/lakh-od-bad.mp3",
+    "good": "langs/lakh-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_1c4972a6-19ec-4a43-ac9a-bd46b73cc82f",
+     "20261228_a016ff82-b884-402f-9d8e-bd076d22a354"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ଏହି କାରଣ ଦାମ ପାଞ୍ଚ ରୁପିଜ୍ ଏଲ୍।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-od-v3.mp3",
+      "ids": [
+       "20261228_c4a10668-8167-4e06-bc4b-40a4a1a55dce"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ଏହି କାରର ଦାମ ପାଞ୍ଚ ରୁପିଜ୍ ଏଲ୍।",
+      "english": "\"five rupees L\"",
+      "audio": "langs/lakh-od-flash.mp3",
+      "ids": [
+       "20261228_07b5700e-2e6c-465f-9efa-878ff8c3fa06"
+      ]
+     }
+    }
+   }
+  },
+  "debt": {
+   "hi": {
+    "state": "wrong",
+    "typed": "आपका बैलेंस -₹500 है।",
+    "spelled": "आपका बैलेंस माइनस पाँच सौ रुपये है।",
+    "said": "आपका बैलेंस पाँच सौ रुपये है।",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-hi-bad.mp3",
+    "good": "langs/debt-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_a50518a3-4325-4191-9764-6fece9a292f2",
+     "20261228_d2830160-0abf-4f17-9665-c67df683318d"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "आपका बैलेंस पाँच सौ रुपये है",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-hi-v3.mp3",
+      "ids": [
+       "20261228_cc3aecd1-fa40-4b8f-ab05-09efeb5d57c4"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "आपका बैलेंस पाँच सौ रुपये है।",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-hi-flash.mp3",
+      "ids": [
+       "20261228_82932af0-5379-4adf-befa-633a43312cba"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "wrong",
+    "typed": "Your balance is -₹500.",
+    "spelled": "Your balance is minus five hundred rupees.",
+    "said": "Your balance is five hundred rupees",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-en-bad.mp3",
+    "good": "langs/debt-en-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_f904ac39-7126-4692-8468-79f9e1782cda",
+     "20261228_5c9d41a7-056c-4130-bfd6-859703441e23"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "Your balance is five hundred rupees.",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-en-v3.mp3",
+      "ids": [
+       "20261228_814f57ed-145f-43bb-a2f2-878e36361065"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "Your balance is five hundred rupees.",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-en-flash.mp3",
+      "ids": [
+       "20261228_71266b3a-6f0c-4fc2-a9cd-70e7ff0c2556"
+      ]
+     }
+    }
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "আপনার ব্যালেন্স -₹500।",
+    "spelled": "আপনার ব্যালেন্স মাইনাস পাঁচশো টাকা।",
+    "said": "আপনার ব্যালেন্স পাঁচশো রুপিজ",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-bn-bad.mp3",
+    "good": "langs/debt-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_96d1c395-c3a8-491b-ae3f-980e34389501",
+     "20261228_989259e9-6bf8-40bb-9682-055a858e845d"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "আপনার ব্যালেন্স পাঁচশো রুপিজ।",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-bn-v3.mp3",
+      "ids": [
+       "20261228_143f7488-bb50-40c2-a448-85c643e10caa"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "আপনার ব্যালেন্স পাঁচশো রুপিস",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-bn-flash.mp3",
+      "ids": [
+       "20261228_7a726fac-fdf7-43f3-b4cb-7f9e204ca35a"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "உங்கள் பேலன்ஸ் -₹500.",
+    "spelled": "உங்கள் பேலன்ஸ் மைனஸ் ஐந்நூறு ரூபாய்.",
+    "said": "உங்கள் பேலன்ஸ் ஐநூறு ருபீஸ்",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-ta-bad.mp3",
+    "good": "langs/debt-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_0ad46d05-832a-4aac-b840-1c88584e58ac",
+     "20261228_d4595600-48ba-4e55-9270-02fbfc8a2de6"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "உங்கள் பேலன்ஸ் ஐநூறு ருபீஸ்",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-ta-v3.mp3",
+      "ids": [
+       "20261228_3cae30fc-2fb5-4808-a43c-bf7d9bba0d9e"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "உங்கள் பேலன்ஸ் ஐநூறு ருபீஸ்",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-ta-flash.mp3",
+      "ids": [
+       "20261228_0cdbf89f-f66e-4420-a1fe-d6feb5867ec2"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "మీ బ్యాలెన్స్ -₹500.",
+    "spelled": "మీ బ్యాలెన్స్ మైనస్ ఐదు వందల రూపాయలు.",
+    "said": "మీ బ్యాలెన్స్ ఐదు వందలు రూపీస్",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-te-bad.mp3",
+    "good": "langs/debt-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_5e3dbdd5-ac0e-4232-8f34-e9e870d90341",
+     "20261228_a4a99c57-6f1d-4aa3-83d2-a8bef3f9e8ab"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "మీ బ్యాలెన్స్ ఐదు వందలు రూపీస్",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-te-v3.mp3",
+      "ids": [
+       "20261228_db562330-f575-4e4d-95be-70b5cfc3e474"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "మీ బ్యాలెన్స్ ఐదు వందలు రూపీస్",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-te-flash.mp3",
+      "ids": [
+       "20261228_6c239233-5aaf-47b7-81cf-f49a331529df"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "તમારું બેલેન્સ -₹500 છે.",
+    "spelled": "તમારું બેલેન્સ માઇનસ પાંચસો રૂપિયા છે.",
+    "said": "તમારું બેલેન્સ પાંચસો રૂપીસ છે",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-gu-bad.mp3",
+    "good": "langs/debt-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_a899d39f-6e08-4c0a-81a4-772998c639bd",
+     "20261228_7119ddf7-2129-4679-bff1-19e3d8e0c806"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "તમારું બેલેન્સ પાંચ સો રૂપીસ છે",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-gu-v3.mp3",
+      "ids": [
+       "20261228_b16c0818-ea42-4e7b-a589-0299720be6eb"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "તમારું બેલેન્સ પાંચસો રૂપીસ છે",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-gu-flash.mp3",
+      "ids": [
+       "20261228_2530d4e0-98bb-4ed1-a8a7-54ce9813864d"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ -₹500.",
+    "spelled": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಮೈನಸ್ ಐನೂರು ರೂಪಾಯಿ.",
+    "said": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಐನೂರು ರುಪೀಸ್",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-kn-bad.mp3",
+    "good": "langs/debt-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_258712c2-56c2-4cce-a09d-ed4cc0dee8ee",
+     "20261228_b77ce27c-fcf0-456c-8aca-49d372439c5a"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಐನೂರು ರುಪೀಸ್",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-kn-v3.mp3",
+      "ids": [
+       "20261228_65b3757d-5e65-43ef-8850-56fdbec3090c"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "ನಿಮ್ಮ ಬ್ಯಾಲೆನ್ಸ್ ಐನೂರು ರೂಪೀಸ್",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-kn-flash.mp3",
+      "ids": [
+       "20261228_5900c66e-24e9-4f7f-982f-d4980f44dfb8"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "നിങ്ങളുടെ ബാലൻസ് -₹500 ആണ്.",
+    "spelled": "നിങ്ങളുടെ ബാലൻസ് മൈനസ് അഞ്ഞൂറ് രൂപ ആണ്.",
+    "said": "നിങ്ങളുടെ ബാലൻസ് അഞ്ഞൂറ് റുപ്പീസ് ആണ്",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-ml-bad.mp3",
+    "good": "langs/debt-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_dca1a96e-c338-4c7a-afe8-49585ff982dc",
+     "20261228_ffbea1f5-1929-47e2-837b-162a406e7698"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "നിങ്ങളുടെ ബാലൻസ് അഞ്ഞൂറ് റുപ്പീസ് ആണ്",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-ml-v3.mp3",
+      "ids": [
+       "20261228_0751e1b6-3ee5-4031-a6d6-af84387648de"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "നിങ്ങളുടെ ബാലൻസ് അഞ്ഞൂറ് റുപ്പീസ് ആണ്",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-ml-flash.mp3",
+      "ids": [
+       "20261228_5bc6a559-e01b-45d8-8c88-0e101f6ece21"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "तुमचा बॅलन्स -₹500 आहे.",
+    "spelled": "तुमचा बॅलन्स मायनस पाचशे रुपये आहे.",
+    "said": "तुमचा बॅलन्स पाचशे रुपीज आहे",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-mr-bad.mp3",
+    "good": "langs/debt-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_c1f01eb6-ca78-4e97-8380-75daef5fec79",
+     "20261228_1aff6252-2392-4332-b35a-99fcbbbddd0c"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "तुमचा बॅलन्स पाचशे रुपीज आहे",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-mr-v3.mp3",
+      "ids": [
+       "20261228_a5d41962-e5be-4990-bce3-b56742d70bfe"
+      ]
+     },
+     "flash": {
+      "state": "wrong",
+      "said": "तुमचा बॅलन्स पाचशे रुपीज आहे",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-mr-flash.mp3",
+      "ids": [
+       "20261228_96bbb428-4d06-49f7-a938-a13aea18e599"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ -₹500 ਹੈ।",
+    "spelled": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ ਮਾਈਨਸ ਪੰਜ ਸੌ ਰੁਪਏ ਹੈ।",
+    "said": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ ਪੰਜ ਸੌ ਰੁਪੀਸ ਹੈ।",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-pa-bad.mp3",
+    "good": "langs/debt-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_92f3ba99-453d-4768-a483-92e8fcf765cb",
+     "20261228_54466dd7-e12c-494b-89ac-10cd6c7e9443"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ਤੁਹਾਡਾ ਬੈਲੇਂਸ ਪੰਜ ਸੌ ਰੁਪੀਸ ਹੈ।",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-pa-v3.mp3",
+      "ids": [
+       "20261228_3aca9bea-1aad-4a46-b3b1-57bb70cdbf4d"
+      ]
+     }
+    }
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ଆପଣଙ୍କ ବାଲାନ୍ସ -₹500।",
+    "spelled": "ଆପଣଙ୍କ ବାଲାନ୍ସ ମାଇନସ ପାଞ୍ଚ ଶହ ଟଙ୍କା।",
+    "said": "ଆପଣଙ୍କ ବାଲାନ୍ସ ପାଞ୍ଚଶହ ରୁପିସ୍",
+    "english": "\"five hundred rupees\", no minus",
+    "bad": "langs/debt-od-bad.mp3",
+    "good": "langs/debt-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_190ee668-dfbf-4322-a5ce-68ff7b2ed844",
+     "20261228_4cf6bd0d-d181-44ca-b80e-30aedd72c2c0"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ଆପଣଙ୍କ ବାଲାନ୍ସ ପାଞ୍ଚଶହ ରୁପିସ୍",
+      "english": "\"five hundred rupees\", no minus",
+      "audio": "langs/debt-od-v3.mp3",
+      "ids": [
+       "20261228_bc8a8465-bc1b-4d36-bf7b-ad37b05b0071"
+      ]
+     }
+    }
+   }
+  },
+  "blood": {
+   "hi": {
+    "state": "wrong",
+    "typed": "मरीज़ को O- ब्लड चाहिए।",
+    "spelled": "मरीज़ को ओ नेगेटिव ब्लड चाहिए।",
+    "said": "मरीज़ को ओ ब्लड चाहिए।",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-hi-bad.mp3",
+    "good": "langs/blood-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_ec4af17a-b27f-4fe1-a4eb-0528aad4fe07",
+     "20261228_a48f1d62-c1e1-481b-9b64-6531adadc7e9"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "मरीज़ को ओ ब्लड चाहिए।",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-hi-v3.mp3",
+      "ids": [
+       "20261228_650491fb-7de9-499d-b883-4489b296e5aa"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "wrong",
+    "typed": "The patient needs O- blood.",
+    "spelled": "The patient needs O negative blood.",
+    "said": "The patient needs O blood.",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-en-bad.mp3",
+    "good": "langs/blood-en-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_3ca0b4be-155c-4ba6-85dc-82f30a6a4c43",
+     "20261228_bae140ef-4ba1-475c-a5d5-111b5eb7c7a7"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "The patient needs O blood",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-en-v3.mp3",
+      "ids": [
+       "20261228_1e791a06-9e6d-4608-b029-4db9e68da036"
+      ]
+     }
+    }
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "রোগীর O- রক্ত লাগবে।",
+    "spelled": "রোগীর ও নেগেটিভ রক্ত লাগবে।",
+    "said": "রোগীর ও রক্ত লাগবে",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-bn-bad.mp3",
+    "good": "langs/blood-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_78893ad3-eed7-494a-87aa-f30910a224af",
+     "20261228_95c6e1c5-1a91-47e5-8cac-bc53ae91b7df"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "রোগীর ও রক্ত লাগবে",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-bn-v3.mp3",
+      "ids": [
+       "20261228_6caa8e0a-8b3e-4492-8671-c330dd31f9bf"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "நோயாளிக்கு O- ரத்தம் வேண்டும்.",
+    "spelled": "நோயாளிக்கு ஓ நெகட்டிவ் ரத்தம் வேண்டும்.",
+    "said": "நோயாளிக்கு ஓ ரத்தம் வேண்டும்",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-ta-bad.mp3",
+    "good": "langs/blood-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_00748e3a-6091-458c-9cea-182f0271e33f",
+     "20261228_00db8a22-d010-4c1f-8665-c9b67e42d1d8"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "நோயாளிக்கு ஓ ரத்தம் வேண்டும்",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-ta-v3.mp3",
+      "ids": [
+       "20261228_69899cef-01a7-4a92-a17e-049ec82ec4f3"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "రోగికి O- రక్తం కావాలి.",
+    "spelled": "రోగికి ఓ నెగెటివ్ రక్తం కావాలి.",
+    "said": "రోగికి ఓ రక్తం కావాలి",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-te-bad.mp3",
+    "good": "langs/blood-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_70e0f250-1d4a-43c7-9c5a-abcd2bc37f7d",
+     "20261228_7f98d501-18f7-44bc-a779-fe9142223257"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "రోగికి ఓ రక్తం కావాలి.",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-te-v3.mp3",
+      "ids": [
+       "20261228_b2e856c4-ba15-4709-a1fa-bc9042304175"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "દર્દીને O- લોહી જોઈએ છે.",
+    "spelled": "દર્દીને ઓ નેગેટિવ લોહી જોઈએ છે.",
+    "said": "દર્દીને ઓ લોહી જોઈએ છે",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-gu-bad.mp3",
+    "good": "langs/blood-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_0b1d13d5-4a8d-46da-ad82-984ba3d12503",
+     "20261228_1d3a51a2-b9a5-4cd4-bb95-730c4e6dd52c"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "દર્દીને ઓ લોહી જોઈએ છે",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-gu-v3.mp3",
+      "ids": [
+       "20261228_bc14bb3b-93b1-4936-a6f9-9b05027c295a"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ರೋಗಿಗೆ O- ರಕ್ತ ಬೇಕು.",
+    "spelled": "ರೋಗಿಗೆ ಓ ನೆಗೆಟಿವ್ ರಕ್ತ ಬೇಕು.",
+    "said": "ರೋಗಿಗೆ ಓ ರಕ್ತ ಬೇಕು",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-kn-bad.mp3",
+    "good": "langs/blood-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_75f5ba86-d7a3-4de3-aa92-a1c0d424871f",
+     "20261228_6a28368e-94b7-4d2e-9128-15e5ff8884c0"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ರೋಗಿಗೆ ಓ ರಕ್ತ ಬೇಕು.",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-kn-v3.mp3",
+      "ids": [
+       "20261228_457671b6-1a74-4096-b461-10c5b60320d9"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "രോഗിക്ക് O- രക്തം വേണം.",
+    "spelled": "രോഗിക്ക് ഓ നെഗറ്റീവ് രക്തം വേണം.",
+    "said": "രോഗിക്ക് ഓ രക്തം വേണം",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-ml-bad.mp3",
+    "good": "langs/blood-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_61e45891-ae72-44c9-b091-78aea4da3f88",
+     "20261228_88c7bc02-49e0-415c-95f0-8ac6812fa840"
+    ],
+    "older": {
+     "v3": {
+      "state": "unsure",
+      "said": "രോഗിക്ക് ഓ രക്തം വേണം",
+      "english": "Not clear",
+      "audio": "langs/blood-ml-v3.mp3",
+      "ids": [
+       "20261228_a2ea25cb-d71a-4abe-a253-dd295cbcf06d"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "रुग्णाला O- रक्त हवे आहे.",
+    "spelled": "रुग्णाला ओ निगेटिव्ह रक्त हवे आहे.",
+    "said": "रुग्णाला ओ रक्त हवे आहे",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-mr-bad.mp3",
+    "good": "langs/blood-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_48719bb5-64eb-4504-b7cc-085b0b2e6409",
+     "20261228_fe82b1e2-b783-4f34-82b5-2299286f573d"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "रुग्णाला ओ रक्त हवे आहे",
+      "english": "\"O blood\", no negative",
+      "audio": "langs/blood-mr-v3.mp3",
+      "ids": [
+       "20261228_124ba5d2-9103-46ae-8138-4f862ddaf9cc"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਮਰੀਜ਼ ਨੂੰ O- ਖੂਨ ਚਾਹੀਦਾ ਹੈ।",
+    "spelled": "ਮਰੀਜ਼ ਨੂੰ ਓ ਨੈਗੇਟਿਵ ਖੂਨ ਚਾਹੀਦਾ ਹੈ।",
+    "said": "ਮਰੀਜ਼ ਨੂੰ ਉਹ ਖੂਨ ਚਾਹੀਦਾ ਹੈ",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-pa-bad.mp3",
+    "good": "langs/blood-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_58c157f1-d3ce-4473-a1d7-22b4acf6943d",
+     "20261228_4c7b711e-aa82-4222-9a6e-e4b414340989"
+    ]
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ରୋଗୀଙ୍କୁ O- ରକ୍ତ ଦରକାର।",
+    "spelled": "ରୋଗୀଙ୍କୁ ଓ ନେଗେଟିଭ ରକ୍ତ ଦରକାର।",
+    "said": "ରୋଗୀଙ୍କୁ ଓ ରକ୍ତ ଦରକାର",
+    "english": "\"O blood\", no negative",
+    "bad": "langs/blood-od-bad.mp3",
+    "good": "langs/blood-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_c3620c64-5b72-45a6-81aa-1e41b4ed972d",
+     "20261228_84328bcb-a54c-4ba0-ba7f-201ed19c77d8"
+    ],
+    "older": {
+     "v3": {
+      "state": "unsure",
+      "said": "ରୋଗିଙ୍ଗ କୂଅ",
+      "english": "Not clear",
+      "audio": "langs/blood-od-v3.mp3",
+      "ids": [
+       "20261228_519aafbe-63f0-4b2f-9513-0ea310597dbd"
+      ]
+     }
+    }
+   }
+  },
+  "time": {
+   "hi": {
+    "state": "wrong",
+    "typed": "आपका अपॉइंटमेंट 8:30 PM पर है।",
+    "spelled": "आपका अपॉइंटमेंट रात साढ़े आठ बजे पर है।",
+    "said": "आपका अपॉइंटमेंट आठ बजकर तीस मिनट पर है।",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-hi-bad.mp3",
+    "good": "langs/time-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_921de0ec-1546-4cbc-ad91-51e402da6b51",
+     "20261228_55ea1823-9522-4a89-9828-356b85b2be79"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "आपका अपॉइंटमेंट आठ बजकर तीस मिनट पर है।",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-hi-v3.mp3",
+      "ids": [
+       "20261228_25400774-d687-4b43-86b0-76070b190218"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "right",
+    "typed": "Your appointment is at 8:30 PM.",
+    "spelled": "Your appointment is at eight thirty in the evening.",
+    "said": "Your appointment is at eight thirty p m",
+    "english": "Your appointment is at 8:30 PM.",
+    "bad": null,
+    "good": "langs/time-en-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_518c6a5a-33a3-496e-a2bb-028b8f14eb96"
+    ]
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "আপনার অ্যাপয়েন্টমেন্ট 8:30 PM-এ।",
+    "spelled": "আপনার অ্যাপয়েন্টমেন্ট রাত সাড়ে আটটা-এ।",
+    "said": "আপনার অ্যাপয়েন্টমেন্ট আটটা ত্রিশ মিনিটে",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-bn-bad.mp3",
+    "good": "langs/time-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_c4a1a0c6-0712-4b64-89b3-05d9eb0639e3",
+     "20261228_4a21d659-b0f3-472c-9b0a-ac6dd6ca0c82"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "আপনার অ্যাপয়েন্টমেন্ট আটটা ত্রিশ মিনিটে",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-bn-v3.mp3",
+      "ids": [
+       "20261228_528a5196-591b-4ce3-a2e5-015d24cd3ece"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "உங்கள் சந்திப்பு 8:30 PM மணிக்கு.",
+    "spelled": "உங்கள் சந்திப்பு இரவு எட்டு முப்பது மணிக்கு.",
+    "said": "உங்கள் சந்திப்பு எட்டு மணி முப்பது நிமிடம் மணிக்கு",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-ta-bad.mp3",
+    "good": "langs/time-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_cbd0f4d9-4f1c-4bcc-b209-7e29f95d04fc",
+     "20261228_6bfac867-921e-48b8-a5fd-b4ac97629b67"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "உங்கள் சந்திப்பு எட்டு மணி முப்பது நிமிடம் மணிக்கு",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-ta-v3.mp3",
+      "ids": [
+       "20261228_b3eee1a2-0067-4bb6-8df9-56ce774f2d7a"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "మీ అపాయింట్‌మెంట్ 8:30 PM కి.",
+    "spelled": "మీ అపాయింట్‌మెంట్ రాత్రి ఎనిమిది ముప్పై కి.",
+    "said": "మీ అపాయింట్మెంట్ ఎనిమిది గంటల ముప్పై నిమిషాలకి",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-te-bad.mp3",
+    "good": "langs/time-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_58c2bb16-f401-430d-a6e2-243a5038acd4",
+     "20261228_e459045d-a4bf-44c6-8024-57dc3048fd7b"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "మీ అపాయింట్మెంట్ ఎనిమిది గంటల ముప్పై నిమిషాలకి",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-te-v3.mp3",
+      "ids": [
+       "20261228_5b7a71cf-403b-40a3-a09e-3bb9beb6ec78"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "તમારી એપોઇન્ટમેન્ટ 8:30 PM વાગ્યે છે.",
+    "spelled": "તમારી એપોઇન્ટમેન્ટ રાત્રે સાડા આઠ વાગ્યે છે.",
+    "said": "તમારી એપોઇન્ટમેન્ટ આઠ વાગ્યે ત્રીસ મિનિટ વાગ્યે છે",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-gu-bad.mp3",
+    "good": "langs/time-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_d9ee4aa0-5e5a-4280-b225-b49a0f290851",
+     "20261228_941ea7fa-8cc9-4d8e-aded-dfd9ab0a62ab"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "તમારી એપોઇન્ટમેન્ટ આઠ વાગ્યે ત્રીસ મિનિટ વાગે છે",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-gu-v3.mp3",
+      "ids": [
+       "20261228_524f2732-5326-41db-baa0-ff488b6a1e2a"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ 8:30 PM ಕ್ಕೆ.",
+    "spelled": "ನಿಮ್ಮ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ರಾತ್ರಿ ಎಂಟು ಮೂವತ್ತು ಕ್ಕೆ.",
+    "said": "ನಿಮ್ಮ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ಎಂಟು ಗಂಟೆ ಮೂವತ್ತು ನಿಮಿಷಕ್ಕೆ",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-kn-bad.mp3",
+    "good": "langs/time-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_583c12c4-1f01-4d38-9d79-c7c04d426eb0",
+     "20261228_a9978e1c-f750-4bfc-8dd4-14b8f4da73e3"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ನಿಮ್ಮ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ಎಂಟು ಗಂಟೆ ಮೂವತ್ತು ನಿಮಿಷಕ್ಕೆ",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-kn-v3.mp3",
+      "ids": [
+       "20261228_d468db29-1473-4807-8c43-b1af9e2dde6f"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് 8:30 PM ന് ആണ്.",
+    "spelled": "നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് രാത്രി എട്ട് മുപ്പത് ന് ആണ്.",
+    "said": "നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് എട്ട് മണി മുപ്പത് മിനിറ്റിന് ആണ്",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-ml-bad.mp3",
+    "good": "langs/time-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_f273e19a-4413-4472-8c17-fd44490ebf63",
+     "20261228_e58ec7b4-0809-4e6e-abc7-25942c136940"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "നിങ്ങളുടെ അപ്പോയിന്റ്മെന്റ് എട്ട് മണി മുപ്പത് മിനിറ്റിനാണ്",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-ml-v3.mp3",
+      "ids": [
+       "20261228_eb58f7f2-63e7-4b6f-9f39-06de65a2e14a"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "तुमची अपॉइंटमेंट 8:30 PM वाजता आहे.",
+    "spelled": "तुमची अपॉइंटमेंट रात्री साडेआठ वाजता आहे.",
+    "said": "तुमची अपॉइंटमेंट आठ वाजून तीस मिनिटे वाजता आहे",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-mr-bad.mp3",
+    "good": "langs/time-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_81039771-f108-4dfc-8d14-a3a995dc3e55",
+     "20261228_a80677f5-556c-43ff-b6fb-acc49c51f051"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "तुमची अपॉइंटमेंट आठ वाजून तीस मिनिटे वाजता आहे",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-mr-v3.mp3",
+      "ids": [
+       "20261228_e1c44dc3-b1cc-4fa8-9341-86997a4fd134"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਤੁਹਾਡੀ ਅਪਾਇੰਟਮੈਂਟ 8:30 PM ਵਜੇ ਹੈ।",
+    "spelled": "ਤੁਹਾਡੀ ਅਪਾਇੰਟਮੈਂਟ ਰਾਤ ਸਾਢੇ ਅੱਠ ਵਜੇ ਹੈ।",
+    "said": "ਤੁਹਾਡੀ ਅਪੋਇੰਟਮੈਂਟ ਅੱਠ ਵੱਜ ਕੇ ਤੀਹ ਮਿੰਟ ਵਜੇ ਹੈ।",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-pa-bad.mp3",
+    "good": "langs/time-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_d0c3fbd5-73a6-4c65-88c0-60302a824446",
+     "20261228_cbcede22-472a-415a-aa00-f8ec7a6cb727"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ਤੁਹਾਡੀ ਅਪੌਇੰਟਮੈਂਟ ਅੱਠ ਵੱਜ ਕੇ ਤੀਹ ਮਿੰਟ ਵਜੇ ਹੈ।",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-pa-v3.mp3",
+      "ids": [
+       "20261228_7a6ff88d-edfd-45bd-842b-2d20f519fec9"
+      ]
+     }
+    }
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ଆପଣଙ୍କ ଆପଏଣ୍ଟମେଣ୍ଟ 8:30 PM ରେ ଅଛି।",
+    "spelled": "ଆପଣଙ୍କ ଆପଏଣ୍ଟମେଣ୍ଟ ରାତି ଆଠଟା ତିରିଶ ରେ ଅଛି।",
+    "said": "ଆପଣଙ୍କ ଆପଏଣ୍ଟମେଣ୍ଟ୍ ଆଠଟା ତିରିଶ ମିନିଟ୍ରେ ଅଛି",
+    "english": "\"eight thirty\", no AM or PM",
+    "bad": "langs/time-od-bad.mp3",
+    "good": "langs/time-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_a5dc5445-1521-4fc2-909e-bbea4e60f7ee",
+     "20261228_e076589b-3ae0-4bc3-ae8d-9aab1d35af18"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ଆପଣଙ୍କ ଆପଏଣ୍ଟମେଣ୍ଟ ଆଠଟା ତିରିଶ ମିନିଟ୍ରେ ଅଛି।",
+      "english": "\"eight thirty\", no AM or PM",
+      "audio": "langs/time-od-v3.mp3",
+      "ids": [
+       "20261228_71a4dc67-06d2-4321-831a-5bdef851a334"
+      ]
+     }
+    }
+   }
+  },
+  "half": {
+   "hi": {
+    "state": "wrong",
+    "typed": "रोज़ 1/2 गोली लें।",
+    "spelled": "रोज़ आधी गोली लें।",
+    "said": "रोज़ एक बाय दो गोली लें।",
+    "english": "\"one by two\"",
+    "bad": "langs/half-hi-bad.mp3",
+    "good": "langs/half-hi-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261227_91ac1049-63c9-496f-9962-8e469bd23df9",
+     "20261228_103abdd1-43f3-4b59-8cb3-7c18a0ffb6c7"
+    ],
+    "older": {
+     "v3": {
+      "state": "right",
+      "said": "रोज़ हाफ़ गोली ले।",
+      "english": "Take 1/2 tablet every day.",
+      "audio": "langs/half-hi-v3.mp3",
+      "ids": [
+       "20261228_ea9eb051-6170-459b-bfa3-fc29c4d29f7b"
+      ]
+     }
+    }
+   },
+   "en": {
+    "state": "wrong",
+    "typed": "Take 1/2 tablet every day.",
+    "spelled": "Take half a tablet every day.",
+    "said": "Take one by two tablet every day",
+    "english": "\"one by two\"",
+    "bad": "langs/half-en-bad.mp3",
+    "good": "langs/half-en-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_94514060-c736-493f-b1ac-52481560dc04",
+     "20261228_9312a567-73fe-4a83-9e79-8aa2f48714c5"
+    ],
+    "older": {
+     "v3": {
+      "state": "right",
+      "said": "Take half tablet every day.",
+      "english": "Take 1/2 tablet every day.",
+      "audio": "langs/half-en-v3.mp3",
+      "ids": [
+       "20261228_2ce48c4c-74b9-4774-84e5-7e9b4c21d54d"
+      ]
+     }
+    }
+   },
+   "bn": {
+    "state": "wrong",
+    "typed": "রোজ 1/2 ট্যাবলেট খান।",
+    "spelled": "রোজ অর্ধেক ট্যাবলেট খান।",
+    "said": "রোজ এক বাই দুই ট্যাবলেট খান",
+    "english": "\"one by two\"",
+    "bad": "langs/half-bn-bad.mp3",
+    "good": "langs/half-bn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_41247174-f655-4ae7-a83c-56d6ae1125dc",
+     "20261228_98ea6f9a-bfa7-4861-82f0-632e2396dd6b"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "রোজ এক বাই দুই ট্যাবলেট খান",
+      "english": "\"one by two\"",
+      "audio": "langs/half-bn-v3.mp3",
+      "ids": [
+       "20261228_34271bd2-61cd-4fb1-919f-4fd58a2affd6"
+      ]
+     }
+    }
+   },
+   "ta": {
+    "state": "wrong",
+    "typed": "தினமும் 1/2 மாத்திரை சாப்பிடவும்.",
+    "spelled": "தினமும் அரை மாத்திரை சாப்பிடவும்.",
+    "said": "தினமும் ஒன்று பை இரண்டு மாத்திரை சாப்பிடவும்",
+    "english": "\"one by two\"",
+    "bad": "langs/half-ta-bad.mp3",
+    "good": "langs/half-ta-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_f64fee64-cd92-4e3b-b2f9-3a5509e12229",
+     "20261228_74f269b5-a6b6-43b6-800b-90aa84d4df2f"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "தினமும் ஒன்று பை இரண்டு மாத்திரை சாப்பிடவும்",
+      "english": "\"one by two\"",
+      "audio": "langs/half-ta-v3.mp3",
+      "ids": [
+       "20261228_f6307e89-6de8-45b1-8c8e-bb8634519825"
+      ]
+     }
+    }
+   },
+   "te": {
+    "state": "wrong",
+    "typed": "రోజూ 1/2 మాత్ర వేసుకోండి.",
+    "spelled": "రోజూ అర మాత్ర వేసుకోండి.",
+    "said": "రోజు ఒకటి బై రెండు మాత్ర వేసుకోండి",
+    "english": "\"one by two\"",
+    "bad": "langs/half-te-bad.mp3",
+    "good": "langs/half-te-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_92b9ad7f-18be-4660-8db4-32b6796ed246",
+     "20261228_0b58e871-0ba5-4c4d-a618-6233ce8f5e53"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "రోజు ఒకటి బై రెండు మాత్ర వేసుకోండి",
+      "english": "\"one by two\"",
+      "audio": "langs/half-te-v3.mp3",
+      "ids": [
+       "20261228_2023927d-5760-41db-b7bd-24519bbfafc4"
+      ]
+     }
+    }
+   },
+   "gu": {
+    "state": "wrong",
+    "typed": "રોજ 1/2 ગોળી લો.",
+    "spelled": "રોજ અડધી ગોળી લો.",
+    "said": "રોજ એક બાય બે ગોળી લો",
+    "english": "\"one by two\"",
+    "bad": "langs/half-gu-bad.mp3",
+    "good": "langs/half-gu-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_fdd0eceb-5e2a-4aa7-b90f-c3cf3a3f520c",
+     "20261228_bb279ddf-69fb-4892-bb33-3683a3d68281"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "રોજ એક બાય બે ગોળી લો",
+      "english": "\"one by two\"",
+      "audio": "langs/half-gu-v3.mp3",
+      "ids": [
+       "20261228_ff7b56fb-84e3-4a27-a765-8e472b55bc99"
+      ]
+     }
+    }
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ಪ್ರತಿದಿನ 1/2 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "spelled": "ಪ್ರತಿದಿನ ಅರ್ಧ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "said": "ಪ್ರತಿದಿನ ಒಂದು ಬೈ ಎರಡು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ",
+    "english": "\"one by two\"",
+    "bad": "langs/half-kn-bad.mp3",
+    "good": "langs/half-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_1a9cd42d-d039-4fe3-ae6d-0bd6956a5bff",
+     "20261228_b5857738-d3a8-4890-9c87-889c41ce8dea"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ಪ್ರತಿದಿನ ಒಂದು ಬಾಯ್ ಎರಡು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ",
+      "english": "\"one by two\"",
+      "audio": "langs/half-kn-v3.mp3",
+      "ids": [
+       "20261228_bc106184-f1ea-4085-b476-80b0ac8e20ec"
+      ]
+     }
+    }
+   },
+   "ml": {
+    "state": "wrong",
+    "typed": "ദിവസവും 1/2 ഗുളിക കഴിക്കുക.",
+    "spelled": "ദിവസവും അര ഗുളിക കഴിക്കുക.",
+    "said": "ദിവസവും ഒന്ന് ബൈ രണ്ട് ഗുളിക കഴിക്കുക",
+    "english": "\"one by two\"",
+    "bad": "langs/half-ml-bad.mp3",
+    "good": "langs/half-ml-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_546e207b-aad5-48eb-abd8-ebd61284462a",
+     "20261228_77b52993-bfcf-40f2-83bc-0a3c2b3c0b0f"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ദിവസവും ഒന്ന് ബൈ രണ്ട് ഗുളിക കഴിക്കുക",
+      "english": "\"one by two\"",
+      "audio": "langs/half-ml-v3.mp3",
+      "ids": [
+       "20261228_b3f84576-ad13-449c-b469-1f208d0ba86f"
+      ]
+     }
+    }
+   },
+   "mr": {
+    "state": "wrong",
+    "typed": "रोज 1/2 गोळी घ्या.",
+    "spelled": "रोज अर्धी गोळी घ्या.",
+    "said": "रोज एक बाय दोन गोळी घ्या",
+    "english": "\"one by two\"",
+    "bad": "langs/half-mr-bad.mp3",
+    "good": "langs/half-mr-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 1,
+    "ids": [
+     "20261228_e47b1992-9efb-4998-a08d-8b7bfdca9f71",
+     "20261228_313fb74f-f569-4e78-b0bd-e64742ce5568"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "रोज एक बाय दोन गोळी घ्या",
+      "english": "\"one by two\"",
+      "audio": "langs/half-mr-v3.mp3",
+      "ids": [
+       "20261228_43093fe9-ab2d-4304-a837-16f501d530e6"
+      ]
+     }
+    }
+   },
+   "pa": {
+    "state": "wrong",
+    "typed": "ਰੋਜ਼ 1/2 ਗੋਲੀ ਲਓ।",
+    "spelled": "ਰੋਜ਼ ਅੱਧੀ ਗੋਲੀ ਲਓ।",
+    "said": "ਰੋਜ਼ ਇੱਕ ਬਾਏ ਦੋ ਗੋਲੀ ਲਓ",
+    "english": "\"one by two\"",
+    "bad": "langs/half-pa-bad.mp3",
+    "good": "langs/half-pa-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 2,
+    "ids": [
+     "20261228_ecf6e3f4-35dd-422f-8afb-f38777beb3a4",
+     "20261228_79cbc7da-41b0-4f0f-9fdb-e80d96ee20a4"
+    ],
+    "older": {
+     "v3": {
+      "state": "wrong",
+      "said": "ਰੋਜ਼ ਇੱਕ ਬਾਈ ਦੋ ਗੋਲੀ ਲਓ",
+      "english": "\"one by two\"",
+      "audio": "langs/half-pa-v3.mp3",
+      "ids": [
+       "20261228_3b5fa7b9-bad9-4e4a-bd2c-4b1123b4401b"
+      ]
+     }
+    }
+   },
+   "od": {
+    "state": "wrong",
+    "typed": "ପ୍ରତିଦିନ 1/2 ଟାବଲେଟ ଖାଆନ୍ତୁ।",
+    "spelled": "ପ୍ରତିଦିନ ଅଧା ଟାବଲେଟ ଖାଆନ୍ତୁ।",
+    "said": "ପ୍ରତିଦିନ ଏକ ବାଏ ଦୁଇ ଟାବଲେଟ୍ ଖାଆନ୍ତୁ।",
+    "english": "\"one by two\"",
+    "bad": "langs/half-od-bad.mp3",
+    "good": "langs/half-od-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_f37306dc-1779-4a27-ac17-6b4f39f2b707",
+     "20261228_8a6c70e5-a54d-473c-a688-f7dfe7f7fa24"
+    ]
+   }
+  },
+  "money": {
+   "hi": {
+    "state": "right",
+    "typed": "आपका बिल ₹1,250 है।",
+    "spelled": "आपका बिल एक हज़ार दो सौ पचास रुपये है।",
+    "said": "आपका बिल एक हज़ार दो सौ पचास रुपये है।",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-hi-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_6ef6f455-580a-48bb-b25f-390646afa7b4"
+    ]
+   },
+   "en": {
+    "state": "right",
+    "typed": "Your bill is ₹1,250.",
+    "spelled": "Your bill is one thousand two hundred and fifty rupees.",
+    "said": "Your bill is one thousand two hundred and fifty rupees.",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-en-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_ca48fd96-5374-443c-9827-fc21ad5ca0b4"
+    ]
+   },
+   "bn": {
+    "state": "right",
+    "typed": "আপনার বিল ₹1,250।",
+    "spelled": "আপনার বিল এক হাজার দুশো পঞ্চাশ টাকা।",
+    "said": "আপনার বিল এক হাজার দুশো পঞ্চাশ রুপিস",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-bn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_1eab20ef-6fee-4cc8-b2c9-e8b88b546d1e"
+    ]
+   },
+   "ta": {
+    "state": "right",
+    "typed": "உங்கள் பில் ₹1,250.",
+    "spelled": "உங்கள் பில் ஆயிரத்து இருநூற்று ஐம்பது ரூபாய்.",
+    "said": "உங்கள் பில் ஆயிரத்து இருநூற்று ஐம்பது ருபீஸ்",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-ta-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_ee7a9152-e649-4b10-b839-b9817ffc368d"
+    ]
+   },
+   "te": {
+    "state": "right",
+    "typed": "మీ బిల్లు ₹1,250.",
+    "spelled": "మీ బిల్లు వెయ్యి రెండు వందల యాభై రూపాయలు.",
+    "said": "మీ బిల్లు ఒక వెయ్యి రెండు వందల యాభై రూపీస్",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-te-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_3ab737cc-db70-4b8a-95dc-53bc2444c32f"
+    ]
+   },
+   "gu": {
+    "state": "right",
+    "typed": "તમારું બિલ ₹1,250 છે.",
+    "spelled": "તમારું બિલ એક હજાર બસો પચાસ રૂપિયા છે.",
+    "said": "તમારું બિલ એક હજાર બસો પચાસ રૂપીસ છે",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-gu-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_d88175b7-e91d-437e-b362-f839003a5263"
+    ]
+   },
+   "kn": {
+    "state": "wrong",
+    "typed": "ನಿಮ್ಮ ಬಿಲ್ ₹1,250.",
+    "spelled": "ನಿಮ್ಮ ಬಿಲ್ ಒಂದು ಸಾವಿರದ ಇನ್ನೂರ ಐವತ್ತು ರೂಪಾಯಿ.",
+    "said": "ನಿಮ್ಮ ಬಿಲ್ ಒಂದು ಸಾವಿರದ ಇನ್ನೂರು ರುಪೀಸ್",
+    "english": "\"one thousand two hundred rupees\"",
+    "bad": "langs/money-kn-bad.mp3",
+    "good": "langs/money-kn-good.mp3",
+    "spelledState": "right",
+    "takes": 2,
+    "wrong": 2,
+    "warned": 0,
+    "ids": [
+     "20261228_042eca89-c296-4f48-87f9-411ed3e70648",
+     "20261228_c0724c97-e8fc-4cf4-9efd-d34d5dd64b3a"
+    ]
+   },
+   "ml": {
+    "state": "right",
+    "typed": "നിങ്ങളുടെ ബിൽ ₹1,250 ആണ്.",
+    "spelled": "നിങ്ങളുടെ ബിൽ ആയിരത്തി ഇരുന്നൂറ്റി അമ്പത് രൂപ ആണ്.",
+    "said": "നിങ്ങളുടെ ബിൽ ആയിരത്തി ഇരുന്നൂറ്റമ്പത് റുപ്പീസ് ആണ്",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-ml-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_4db7e6bc-9484-4470-80f8-8ccc49985fa2"
+    ]
+   },
+   "mr": {
+    "state": "right",
+    "typed": "तुमचे बिल ₹1,250 आहे.",
+    "spelled": "तुमचे बिल एक हजार दोनशे पन्नास रुपये आहे.",
+    "said": "तुमचे बिल एक हजार दोनशे पन्नास रुपीज आहे",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-mr-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_b9495afc-1ebf-4081-91c2-33fe97de1142"
+    ]
+   },
+   "pa": {
+    "state": "right",
+    "typed": "ਤੁਹਾਡਾ ਬਿੱਲ ₹1,250 ਹੈ।",
+    "spelled": "ਤੁਹਾਡਾ ਬਿੱਲ ਇੱਕ ਹਜ਼ਾਰ ਦੋ ਸੌ ਪੰਜਾਹ ਰੁਪਏ ਹੈ।",
+    "said": "ਤੁਹਾਡਾ ਬਿੱਲ ਇੱਕ ਹਜ਼ਾਰ ਦੋ ਸੌ ਪੰਜਾਹ ਰੁਪੀਜ਼ ਹੈ।",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-pa-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_07bffe8f-55f9-490c-8e0f-724a30ef4994"
+    ]
+   },
+   "od": {
+    "state": "right",
+    "typed": "ଆପଣଙ୍କ ବିଲ୍ ₹1,250।",
+    "spelled": "ଆପଣଙ୍କ ବିଲ୍ ଏକ ହଜାର ଦୁଇ ଶହ ପଚାଶ ଟଙ୍କା।",
+    "said": "ଆପଣଙ୍କ ବିଲ୍ ଏକ ହଜାର ଦୁଇଶହ ପଚାଶ ରୁପିସ୍",
+    "english": "Your bill is ₹1,250.",
+    "bad": null,
+    "good": "langs/money-od-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_ff5d3688-6e7d-40e3-b104-75c6634d1090"
+    ]
+   }
+  },
+  "percent": {
+   "hi": {
+    "state": "right",
+    "typed": "आपको 25% की छूट मिलेगी।",
+    "spelled": "आपको पच्चीस प्रतिशत की छूट मिलेगी।",
+    "said": "आपको पच्चीस परसेंट की छूट मिलेगी।",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-hi-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_39d37043-91a4-4fa9-b6cd-109a5bd30f09"
+    ]
+   },
+   "en": {
+    "state": "right",
+    "typed": "You get a 25% discount.",
+    "spelled": "You get a twenty-five percent discount.",
+    "said": "You get a twenty five percent discount.",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-en-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_80599bbf-0e0f-467c-91a5-70698395bd96"
+    ]
+   },
+   "bn": {
+    "state": "right",
+    "typed": "আপনি 25% ছাড় পাবেন।",
+    "spelled": "আপনি পঁচিশ শতাংশ ছাড় পাবেন।",
+    "said": "আপনি পঁচিশ পার্সেন্ট ছাড় পাবেন",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-bn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_4b88133d-1e40-4367-b905-3e363b7c64da"
+    ]
+   },
+   "ta": {
+    "state": "right",
+    "typed": "உங்களுக்கு 25% தள்ளுபடி கிடைக்கும்.",
+    "spelled": "உங்களுக்கு இருபத்தைந்து சதவீதம் தள்ளுபடி கிடைக்கும்.",
+    "said": "உங்களுக்கு இருபத்து ஐந்து பெர்சென்ட் தள்ளுபடி கிடைக்கும்",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-ta-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_3f03da1c-4d6e-44cf-9b90-82018db73f48"
+    ]
+   },
+   "te": {
+    "state": "right",
+    "typed": "మీకు 25% తగ్గింపు వస్తుంది.",
+    "spelled": "మీకు ఇరవై ఐదు శాతం తగ్గింపు వస్తుంది.",
+    "said": "మీకు ఇరవై ఐదు పర్సెంట్ తగ్గింపు వస్తుంది",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-te-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_78e422cc-eb4e-4954-9ef1-2006d4ed581c"
+    ]
+   },
+   "gu": {
+    "state": "right",
+    "typed": "તમને 25% છૂટ મળશે.",
+    "spelled": "તમને પચ્ચીસ ટકા છૂટ મળશે.",
+    "said": "તમને પચ્ચીસ પર્સેન્ટ છૂટ મળશે",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-gu-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_50fa4646-8d1f-4f8a-a32b-f22cc51f8718"
+    ]
+   },
+   "kn": {
+    "state": "right",
+    "typed": "ನಿಮಗೆ 25% ರಿಯಾಯಿತಿ ಸಿಗುತ್ತದೆ.",
+    "spelled": "ನಿಮಗೆ ಇಪ್ಪತ್ತೈದು ಪ್ರತಿಶತ ರಿಯಾಯಿತಿ ಸಿಗುತ್ತದೆ.",
+    "said": "ನಿಮಗೆ ಇಪ್ಪತ್ತೈದು ಪರ್ಸೆಂಟ್ ರಿಯಾಯಿತಿ ಸಿಗುತ್ತದೆ",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-kn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_89c6b753-7da1-40a6-958a-b83664f42094"
+    ]
+   },
+   "ml": {
+    "state": "right",
+    "typed": "നിങ്ങൾക്ക് 25% കിഴിവ് ലഭിക്കും.",
+    "spelled": "നിങ്ങൾക്ക് ഇരുപത്തഞ്ച് ശതമാനം കിഴിവ് ലഭിക്കും.",
+    "said": "നിങ്ങൾക്ക് ഇരുപത്തിയഞ്ച് പെർസെന്റ് കിഴിവ് ലഭിക്കും",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-ml-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_85cf275c-8ffc-487a-bba3-77c3f5871341"
+    ]
+   },
+   "mr": {
+    "state": "right",
+    "typed": "तुम्हाला 25% सूट मिळेल.",
+    "spelled": "तुम्हाला पंचवीस टक्के सूट मिळेल.",
+    "said": "तुम्हाला पंचवीस पर्सेंट सूट मिळेल",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-mr-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_c99132c6-6ac0-491a-a11e-9e7befe38bce"
+    ]
+   },
+   "pa": {
+    "state": "right",
+    "typed": "ਤੁਹਾਨੂੰ 25% ਛੋਟ ਮਿਲੇਗੀ।",
+    "spelled": "ਤੁਹਾਨੂੰ ਪੱਚੀ ਪ੍ਰਤੀਸ਼ਤ ਛੋਟ ਮਿਲੇਗੀ।",
+    "said": "ਤੁਹਾਨੂੰ ਪੱਚੀ ਪਰਸੈਂਟ ਛੋਟ ਮਿਲੇਗੀ।",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-pa-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_9095204c-1fee-4b13-b310-7d6236fce76c"
+    ]
+   },
+   "od": {
+    "state": "right",
+    "typed": "ଆପଣଙ୍କୁ 25% ରିହାତି ମିଳିବ।",
+    "spelled": "ଆପଣଙ୍କୁ ପଚିଶ ପ୍ରତିଶତ ରିହାତି ମିଳିବ।",
+    "said": "ଆପଣଙ୍କୁ ପଚିଶ ପର୍ସେଣ୍ଟ୍ ରିହାତି ମିଳିବ",
+    "english": "You get a 25% discount.",
+    "bad": null,
+    "good": "langs/percent-od-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_9f85f4cf-ea50-41cf-bc21-334cc4536180"
+    ]
+   }
+  },
+  "otp": {
+   "hi": {
+    "state": "right",
+    "typed": "आपका OTP 4082 है।",
+    "spelled": "आपका OTP चार शून्य आठ दो है।",
+    "said": "आपका ओ टी पी चार शून्य आठ दो है।",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-hi-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_82d30cd5-7c6d-4428-84d4-a6d1dd74c48f"
+    ]
+   },
+   "en": {
+    "state": "right",
+    "typed": "Your OTP is 4082.",
+    "spelled": "Your OTP is four zero eight two.",
+    "said": "Your O T P is four zero eight two",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-en-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_4ef563fc-5c9c-4721-9f0e-499fa5ae48f9"
+    ]
+   },
+   "bn": {
+    "state": "right",
+    "typed": "আপনার OTP 4082।",
+    "spelled": "আপনার OTP চার শূন্য আট দুই।",
+    "said": "আপনার ওটিপি চার শূন্য আট দুই।",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-bn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_64259b57-4a8b-4a22-ac4d-325ae245e645"
+    ]
+   },
+   "ta": {
+    "state": "right",
+    "typed": "உங்கள் OTP 4082.",
+    "spelled": "உங்கள் OTP நான்கு பூஜ்ஜியம் எட்டு இரண்டு.",
+    "said": "உங்கள் ஓடிபி நான்கு பூஜ்ஜியம் எட்டு இரண்டு",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-ta-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_43c79384-2bc0-4385-bdf3-e6e42d2873b6"
+    ]
+   },
+   "te": {
+    "state": "right",
+    "typed": "మీ OTP 4082.",
+    "spelled": "మీ OTP నాలుగు సున్నా ఎనిమిది రెండు.",
+    "said": "మీ ఓటీపీ నాలుగు సున్నా ఎనిమిది రెండు",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-te-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_a5483f14-11c3-41dc-b01f-892db15b2f24"
+    ]
+   },
+   "gu": {
+    "state": "right",
+    "typed": "તમારો OTP 4082 છે.",
+    "spelled": "તમારો OTP ચાર શૂન્ય આઠ બે છે.",
+    "said": "તમારો ઓટીપી ચાર શૂન્ય આઠ બે છે",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-gu-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_920d3702-724a-4bdd-ad48-991e1d83bf03"
+    ]
+   },
+   "kn": {
+    "state": "right",
+    "typed": "ನಿಮ್ಮ OTP 4082.",
+    "spelled": "ನಿಮ್ಮ OTP ನಾಲ್ಕು ಸೊನ್ನೆ ಎಂಟು ಎರಡು.",
+    "said": "ನಿಮ್ಮ ಒ ಟಿ ಪಿ ನಾಲ್ಕು ಸೊನ್ನೆ ಎಂಟು ಎರಡು",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-kn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_48cfc28f-4095-4b3c-b96f-80c228b1c044"
+    ]
+   },
+   "ml": {
+    "state": "right",
+    "typed": "നിങ്ങളുടെ OTP 4082 ആണ്.",
+    "spelled": "നിങ്ങളുടെ OTP നാല് പൂജ്യം എട്ട് രണ്ട് ആണ്.",
+    "said": "നിങ്ങളുടെ ഒ ടി പി നാല് പൂജ്യം എട്ട് രണ്ട് ആണ്",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-ml-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_957a141f-c217-4f29-8184-918ce331c288"
+    ]
+   },
+   "mr": {
+    "state": "right",
+    "typed": "तुमचा OTP 4082 आहे.",
+    "spelled": "तुमचा OTP चार शून्य आठ दोन आहे.",
+    "said": "तुमचा ओ टी पी चार शून्य आठ दोन आहे",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-mr-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_cb49718e-1f13-4ad9-bc9f-cf3d79f33d2f"
+    ]
+   },
+   "pa": {
+    "state": "right",
+    "typed": "ਤੁਹਾਡਾ OTP 4082 ਹੈ।",
+    "spelled": "ਤੁਹਾਡਾ OTP ਚਾਰ ਜ਼ੀਰੋ ਅੱਠ ਦੋ ਹੈ।",
+    "said": "ਤੁਹਾਡਾ ਓ ਟੀ ਪੀ ਚਾਰ ਸਿਫ਼ਰ ਅੱਠ ਦੋ ਹੈ।",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-pa-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_9b923265-5d84-4190-8d72-a1285193cd9e"
+    ]
+   },
+   "od": {
+    "state": "right",
+    "typed": "ଆପଣଙ୍କ OTP 4082।",
+    "spelled": "ଆପଣଙ୍କ OTP ଚାରି ଶୂନ ଆଠ ଦୁଇ।",
+    "said": "ଆପଣଙ୍କ ଓ ଟି ପି ଚାରି ଶୂନ ଆଠ ଦୁଇ",
+    "english": "Your OTP is 4082.",
+    "bad": null,
+    "good": "langs/otp-od-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_e0700158-c28d-46f5-85ae-684e39f68259"
+    ]
+   }
+  },
+  "mg": {
+   "hi": {
+    "state": "right",
+    "typed": "खाने के बाद 500 mg लें।",
+    "spelled": "खाने के बाद पाँच सौ मिलीग्राम लें।",
+    "said": "खाने के बाद पाँच सौ मिलीग्राम लें।",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-hi-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_830e6176-54a1-44ac-9759-792f535c3548"
+    ]
+   },
+   "en": {
+    "state": "right",
+    "typed": "Take 500 mg after food.",
+    "spelled": "Take five hundred milligrams after food.",
+    "said": "Take five hundred milligram after food.",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-en-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_895ff21c-2b13-4320-914c-6c894649041d"
+    ]
+   },
+   "bn": {
+    "state": "right",
+    "typed": "খাওয়ার পরে 500 mg নিন।",
+    "spelled": "খাওয়ার পরে পাঁচশো মিলিগ্রাম নিন।",
+    "said": "খাওয়ার পরে পাঁচশো মিলিগ্রাম নিন",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-bn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_043569b5-a6ae-4a88-a4eb-af6cff42ffcb"
+    ]
+   },
+   "ta": {
+    "state": "right",
+    "typed": "சாப்பிட்ட பிறகு 500 mg எடுக்கவும்.",
+    "spelled": "சாப்பிட்ட பிறகு ஐந்நூறு மில்லிகிராம் எடுக்கவும்.",
+    "said": "சாப்பிட்ட பிறகு ஐநூறு மில்லிகிராம் எடுக்கவும்",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-ta-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_7501895b-41a2-4b9b-ab59-962dc4855710"
+    ]
+   },
+   "te": {
+    "state": "right",
+    "typed": "భోజనం తర్వాత 500 mg తీసుకోండి.",
+    "spelled": "భోజనం తర్వాత ఐదు వందల మిల్లీగ్రాములు తీసుకోండి.",
+    "said": "భోజనం తర్వాత ఐదు వందలు మిల్లీగ్రామ్ తీసుకోండి",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-te-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_3ca7e8a4-bc20-42dc-a813-c649491b6c36"
+    ]
+   },
+   "gu": {
+    "state": "right",
+    "typed": "જમ્યા પછી 500 mg લો.",
+    "spelled": "જમ્યા પછી પાંચસો મિલીગ્રામ લો.",
+    "said": "જમ્યા પછી પાંચ સો મિલિગ્રામ લો",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-gu-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_f7045524-1115-46cc-82f3-a32eb92eb95f"
+    ]
+   },
+   "kn": {
+    "state": "right",
+    "typed": "ಊಟದ ನಂತರ 500 mg ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "spelled": "ಊಟದ ನಂತರ ಐನೂರು ಮಿಲಿಗ್ರಾಂ ತೆಗೆದುಕೊಳ್ಳಿ.",
+    "said": "ಊಟದ ನಂತರ ಐನೂರು ಮಿಲಿಗ್ರಾಂ ತೆಗೆದುಕೊಳ್ಳಿ",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-kn-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_c8d54603-2fd0-47fe-af79-1064a12e240a"
+    ]
+   },
+   "ml": {
+    "state": "right",
+    "typed": "ഭക്ഷണശേഷം 500 mg കഴിക്കുക.",
+    "spelled": "ഭക്ഷണശേഷം അഞ്ഞൂറ് മില്ലിഗ്രാം കഴിക്കുക.",
+    "said": "ഭക്ഷണശേഷം അഞ്ഞൂറ് മില്ലിഗ്രാം കഴിക്കുക",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-ml-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_31a3a8f4-6837-499a-80d3-f207b8a705a3"
+    ]
+   },
+   "mr": {
+    "state": "right",
+    "typed": "जेवणानंतर 500 mg घ्या.",
+    "spelled": "जेवणानंतर पाचशे मिलीग्राम घ्या.",
+    "said": "जेवणानंतर पाचशे मिलीग्राम घ्या",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-mr-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_a78f0608-e6bc-418e-9415-2999e2a6e0e8"
+    ]
+   },
+   "pa": {
+    "state": "right",
+    "typed": "ਖਾਣੇ ਤੋਂ ਬਾਅਦ 500 mg ਲਓ।",
+    "spelled": "ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਪੰਜ ਸੌ ਮਿਲੀਗ੍ਰਾਮ ਲਓ।",
+    "said": "ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਪੰਜ ਸੌ ਮਿਲੀਗ੍ਰਾਮ ਲਓ।",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-pa-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_d81b7b29-be3e-4bfc-9669-eff69c27c6f8"
+    ]
+   },
+   "od": {
+    "state": "right",
+    "typed": "ଖାଇବା ପରେ 500 mg ନିଅନ୍ତୁ।",
+    "spelled": "ଖାଇବା ପରେ ପାଞ୍ଚ ଶହ ମିଲିଗ୍ରାମ ନିଅନ୍ତୁ।",
+    "said": "ଖାଇବା ପରେ ପାଞ୍ଚଶହ ମିଲିଗ୍ରାମ୍ ନିଅନ୍ତୁ।",
+    "english": "Take 500 mg after food.",
+    "bad": null,
+    "good": "langs/mg-od-good.mp3",
+    "spelledState": null,
+    "takes": 1,
+    "wrong": 0,
+    "warned": 0,
+    "ids": [
+     "20261228_77c37bb2-2957-4a38-b332-62adcd2e80a5"
+    ]
+   }
+  }
+ }
+}
