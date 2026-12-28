@@ -1,0 +1,1165 @@
+{
+ "made": "One recording each, checked by code from transcripts. Nobody has listened to these clips.",
+ "speechRequests": 39,
+ "score": {
+  "v4-flash-on": {
+   "right": [],
+   "wrong": [
+    "range-05",
+    "range-06",
+    "lakh-04",
+    "lakh-07",
+    "time-05",
+    "time-06",
+    "short-01",
+    "short-03",
+    "range-03",
+    "range-07"
+   ],
+   "unsure": [
+    "range-04",
+    "short-06",
+    "unit-06"
+   ]
+  },
+  "v3-off": {
+   "right": [
+    "range-04",
+    "range-05",
+    "range-06",
+    "short-01",
+    "range-03",
+    "range-07",
+    "unit-06"
+   ],
+   "wrong": [
+    "lakh-04",
+    "lakh-07",
+    "time-05",
+    "time-06",
+    "short-03"
+   ],
+   "unsure": [
+    "short-06"
+   ]
+  },
+  "v3-on": {
+   "right": [
+    "range-04",
+    "range-05",
+    "range-06",
+    "short-01",
+    "range-03",
+    "range-07",
+    "unit-06"
+   ],
+   "wrong": [
+    "lakh-04",
+    "lakh-07",
+    "time-05",
+    "time-06",
+    "short-03"
+   ],
+   "unsure": [
+    "short-06"
+   ]
+  }
+ },
+ "clips": [
+  {
+   "line": "range-04",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "The repair will cost ₹800-1,200.",
+    "language_code": "en-IN",
+    "speaker": "ishita_en_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_96bf2130-03a7-4ac8-8e0d-579b15012e97",
+   "warnings": [],
+   "state": "unsure",
+   "facts": [
+    {
+     "key": "price",
+     "label": "₹800-1,200",
+     "ok": null,
+     "heard": "The repair will cost eight hundred rupees one two hundred"
+    }
+   ],
+   "heard": [
+    "The repair will cost eight hundred rupees one two hundred",
+    "The repair will cost eight hundred rupees, one two hundred."
+   ]
+  },
+  {
+   "line": "range-04",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "The repair will cost ₹800-1,200.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_3739a441-33a2-44e4-af45-cd2cc78553fe",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "price",
+     "label": "₹800-1,200",
+     "ok": true,
+     "heard": "The repair will cost eight hundred rupees to one thousand two hundred."
+    }
+   ],
+   "heard": [
+    "The repair will cost eight hundred rupees to one thousand two hundred."
+   ]
+  },
+  {
+   "line": "range-04",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "The repair will cost ₹800-1,200.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_df4a0a8a-775a-447e-8042-d2bb52ef67d8",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "price",
+     "label": "₹800-1,200",
+     "ok": true,
+     "heard": "The repair will cost eight hundred rupees to one thousand two hundred."
+    }
+   ],
+   "heard": [
+    "The repair will cost eight hundred rupees to one thousand two hundred."
+   ]
+  },
+  {
+   "line": "range-05",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "यह सिरप 7-10 दिन तक लें।",
+    "language_code": "hi-IN",
+    "speaker": "aarti_hi_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_5c7f1cd1-978f-4235-ae41-6629344c5a39",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "days",
+     "label": "7-10",
+     "ok": false,
+     "heard": "यह सिरप सात एक शून्य दिन तक ले।"
+    }
+   ],
+   "heard": [
+    "यह सिरप सात एक शून्य दिन तक ले।",
+    "यह सिरप 710 दिन तक ले।"
+   ]
+  },
+  {
+   "line": "range-05",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "यह सिरप 7-10 दिन तक लें।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_b69acc9b-b741-435c-874c-ae347d6b92d2",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "days",
+     "label": "7-10",
+     "ok": true,
+     "heard": "यह सिरप सात से दस दिन तक लें।"
+    }
+   ],
+   "heard": [
+    "यह सिरप सात से दस दिन तक लें।"
+   ]
+  },
+  {
+   "line": "range-05",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "यह सिरप 7-10 दिन तक लें।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_93ee9a45-82dd-416f-a479-fe65e2dcad92",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "days",
+     "label": "7-10",
+     "ok": true,
+     "heard": "यह सिरप सात से दस दिन तक लें।"
+    }
+   ],
+   "heard": [
+    "यह सिरप सात से दस दिन तक लें।"
+   ]
+  },
+  {
+   "line": "range-06",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+    "language_code": "hi-IN",
+    "speaker": "aarti_hi_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_bb92c4d0-10e0-4fab-a3a3-315fe911abea",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "15-20",
+     "ok": false,
+     "heard": "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।"
+    }
+   ],
+   "heard": [
+    "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।",
+    "इंसुलिन भोजन से 1520 मिनट पहले लें।"
+   ]
+  },
+  {
+   "line": "range-06",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_681dd16b-702c-4fe2-bf2c-7965ec4a1e63",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "15-20",
+     "ok": true,
+     "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+    }
+   ],
+   "heard": [
+    "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+   ]
+  },
+  {
+   "line": "range-06",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_ffbc3e0a-37e8-4f2b-be20-5e8d1a109a15",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "15-20",
+     "ok": true,
+     "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+    }
+   ],
+   "heard": [
+    "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+   ]
+  },
+  {
+   "line": "lakh-04",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "The down payment is ₹2.5L.",
+    "language_code": "en-IN",
+    "speaker": "ishita_en_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_1b11d815-2926-48e2-af89-7a24ddb68cb4",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "payment",
+     "label": "₹2.5L",
+     "ok": false,
+     "heard": "The down payment is two point five rupees L"
+    }
+   ],
+   "heard": [
+    "The down payment is two point five rupees L",
+    "The down payment is 2.5 rupees L."
+   ]
+  },
+  {
+   "line": "lakh-04",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "The down payment is ₹2.5L.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_3c316a5c-11e7-4951-a420-6297ce337335",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "payment",
+     "label": "₹2.5L",
+     "ok": false,
+     "heard": "The down payment is two point five rupees L."
+    }
+   ],
+   "heard": [
+    "The down payment is two point five rupees L.",
+    "The down payment is 2.5 rupees L."
+   ]
+  },
+  {
+   "line": "lakh-04",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "The down payment is ₹2.5L.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_bd4f1593-ad2d-4433-a768-1c0a2040e7e9",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "payment",
+     "label": "₹2.5L",
+     "ok": false,
+     "heard": "The down payment is two point five rupees L"
+    }
+   ],
+   "heard": [
+    "The down payment is two point five rupees L",
+    "The down payment is 2.5 rupees L."
+   ]
+  },
+  {
+   "line": "lakh-07",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "आपका टर्म प्लान 50L का है।",
+    "language_code": "hi-IN",
+    "speaker": "ritu_hi_banking",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_c7f7dbd5-a14a-4aa8-bf0a-d3818c227c9d",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "cover",
+     "label": "50L",
+     "ok": false,
+     "heard": "आपका टर्म प्लान फाइव जीरो एल का है।"
+    }
+   ],
+   "heard": [
+    "आपका टर्म प्लान फाइव जीरो एल का है।",
+    "आपका टर्म प्लान 50 एल का है।"
+   ]
+  },
+  {
+   "line": "lakh-07",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "आपका टर्म प्लान 50L का है।",
+    "language_code": "hi-IN",
+    "speaker": "ritu",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_0184a98d-4a3d-4a5a-a801-3062903ac19c",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "cover",
+     "label": "50L",
+     "ok": false,
+     "heard": "आपका टर्म प्लान पचास लीटर का है।"
+    }
+   ],
+   "heard": [
+    "आपका टर्म प्लान पचास लीटर का है।",
+    "आपका टर्म प्लान 50 लीटर का है।"
+   ]
+  },
+  {
+   "line": "lakh-07",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "आपका टर्म प्लान 50L का है।",
+    "language_code": "hi-IN",
+    "speaker": "ritu",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_beca7509-00af-404c-8b2c-617d1274e4ea",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "cover",
+     "label": "50L",
+     "ok": false,
+     "heard": "आपका टर्म प्लान पचास लीटर का है।"
+    }
+   ],
+   "heard": [
+    "आपका टर्म प्लान पचास लीटर का है।",
+    "आपका टर्म प्लान 50 लीटर का है।"
+   ]
+  },
+  {
+   "line": "time-05",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+    "language_code": "hi-IN",
+    "speaker": "aarti_hi_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_11decb98-0a36-4510-ab77-3f1ce936101a",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "visit",
+     "label": "4:15 PM",
+     "ok": false,
+     "heard": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।"
+    }
+   ],
+   "heard": [
+    "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+    "डॉक्टर से मुलाक़ात 4 बजकर 15 मिनट पर है।"
+   ]
+  },
+  {
+   "line": "time-05",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_7fd5c710-2c1d-4e0e-855f-2de318996412",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "visit",
+     "label": "4:15 PM",
+     "ok": false,
+     "heard": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।"
+    }
+   ],
+   "heard": [
+    "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+    "डॉक्टर से मुलाक़ात 4 बजकर 15 मिनट पर है।"
+   ]
+  },
+  {
+   "line": "time-05",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "डॉक्टर से मुलाकात 4:15 PM पर है।",
+    "language_code": "hi-IN",
+    "speaker": "priya",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_9d9ffe3a-e430-49bd-8a88-2860e74ed4c0",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "visit",
+     "label": "4:15 PM",
+     "ok": false,
+     "heard": "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।"
+    }
+   ],
+   "heard": [
+    "डॉक्टर से मुलाक़ात चार बजकर पंद्रह मिनट पर है।",
+    "डॉक्टर से मुलाक़ात 4 बजकर 15 मिनट पर है।"
+   ]
+  },
+  {
+   "line": "time-06",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "बस 5:50 AM पर छूटेगी।",
+    "language_code": "hi-IN",
+    "speaker": "mohit_hi_conversational",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_a0fccb19-d78b-483e-9c68-6ce610ac5b76",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "departure",
+     "label": "5:50 AM",
+     "ok": false,
+     "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी।"
+    }
+   ],
+   "heard": [
+    "बस पाँच बजकर पचास मिनट पर छूटेगी।",
+    "बस 5:50 पर छूटेगी।"
+   ]
+  },
+  {
+   "line": "time-06",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "बस 5:50 AM पर छूटेगी।",
+    "language_code": "hi-IN",
+    "speaker": "mohit",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_e4a2dbd0-8b0c-4c4a-9eaa-131669b374be",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "departure",
+     "label": "5:50 AM",
+     "ok": false,
+     "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी"
+    }
+   ],
+   "heard": [
+    "बस पाँच बजकर पचास मिनट पर छूटेगी",
+    "बस 5 बजकर 50 मिनट पर छूटेगी।"
+   ]
+  },
+  {
+   "line": "time-06",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "बस 5:50 AM पर छूटेगी।",
+    "language_code": "hi-IN",
+    "speaker": "mohit",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_bb4714cb-88de-4c62-82d3-058253afa724",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "departure",
+     "label": "5:50 AM",
+     "ok": false,
+     "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी"
+    }
+   ],
+   "heard": [
+    "बस पाँच बजकर पचास मिनट पर छूटेगी",
+    "बस 5 बजकर 50 मिनट पर छूटेगी।"
+   ]
+  },
+  {
+   "line": "short-01",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "The store is on Station Rd. near the bank.",
+    "language_code": "en-IN",
+    "speaker": "aparna_en_companion",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_05d0f832-0a2e-4672-a10a-b8f8bc3c8e3d",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "road",
+     "label": "Rd.",
+     "ok": false,
+     "heard": "The store is on station R D near the bank."
+    }
+   ],
+   "heard": [
+    "The store is on station R D near the bank.",
+    "The store is on Station R D, near the bank."
+   ]
+  },
+  {
+   "line": "short-01",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "The store is on Station Rd. near the bank.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_39b149f2-8677-4b05-b359-f7d5d49315d1",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "road",
+     "label": "Rd.",
+     "ok": true,
+     "heard": "The store is on Station Road, near the bank."
+    }
+   ],
+   "heard": [
+    "The store is on Station Road, near the bank."
+   ]
+  },
+  {
+   "line": "short-01",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "The store is on Station Rd. near the bank.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_2c49743c-01c7-4382-9477-835c8ad9492e",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "road",
+     "label": "Rd.",
+     "ok": true,
+     "heard": "The store is on Station Road, near the bank."
+    }
+   ],
+   "heard": [
+    "The store is on Station Road, near the bank."
+   ]
+  },
+  {
+   "line": "short-03",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "Take 1 tab. at night.",
+    "language_code": "en-IN",
+    "speaker": "ishita_en_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_bcf02554-6760-452e-a889-3562a5522253",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "1",
+     "ok": true,
+     "heard": "Take one tab at night."
+    },
+    {
+     "key": "tablet",
+     "label": "tab.",
+     "ok": false,
+     "heard": "Take one tab at night."
+    }
+   ],
+   "heard": [
+    "Take one tab at night.",
+    "Take 1 tab at night."
+   ]
+  },
+  {
+   "line": "short-03",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "Take 1 tab. at night.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_f11c157a-c257-4c3f-9412-266b761fbc06",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "1",
+     "ok": true,
+     "heard": "Take one tab at night."
+    },
+    {
+     "key": "tablet",
+     "label": "tab.",
+     "ok": false,
+     "heard": "Take one tab at night."
+    }
+   ],
+   "heard": [
+    "Take one tab at night.",
+    "Take 1 tab at night."
+   ]
+  },
+  {
+   "line": "short-03",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "Take 1 tab. at night.",
+    "language_code": "en-IN",
+    "speaker": "ishita",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_95d67a0b-3673-449d-b9f5-f03552c13bd0",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "1",
+     "ok": true,
+     "heard": "Take one tab at night."
+    },
+    {
+     "key": "tablet",
+     "label": "tab.",
+     "ok": false,
+     "heard": "Take one tab at night."
+    }
+   ],
+   "heard": [
+    "Take one tab at night.",
+    "Take one tab at night."
+   ]
+  },
+  {
+   "line": "short-06",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "कुल रु. 650 जमा हुए।",
+    "language_code": "hi-IN",
+    "speaker": "ritu_hi_banking",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_f6254cd1-b2dd-4e91-8feb-8e4b7a8946ec",
+   "warnings": [],
+   "state": "unsure",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "रु. 650",
+     "ok": null,
+     "heard": "कुल ₹650 जमा हुए।"
+    }
+   ],
+   "heard": [
+    "कुल रू छह सौ पचास जमा हुए।",
+    "कुल ₹650 जमा हुए।"
+   ]
+  },
+  {
+   "line": "short-06",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "कुल रु. 650 जमा हुए।",
+    "language_code": "hi-IN",
+    "speaker": "ritu",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_df486769-ccad-46e1-a26e-63b95c909755",
+   "warnings": [],
+   "state": "unsure",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "रु. 650",
+     "ok": null,
+     "heard": "कुल ₹650 जमा हुए।"
+    }
+   ],
+   "heard": [
+    "कुल रु छह सौ पचास जमा हुए।",
+    "कुल ₹650 जमा हुए।"
+   ]
+  },
+  {
+   "line": "short-06",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "कुल रु. 650 जमा हुए।",
+    "language_code": "hi-IN",
+    "speaker": "ritu",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_a5034e7d-a2fb-4468-b5d4-e4fb7abbe803",
+   "warnings": [],
+   "state": "unsure",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "रु. 650",
+     "ok": null,
+     "heard": "कुल ₹650 जमा हुए।"
+    }
+   ],
+   "heard": [
+    "कुल रू छह सौ पचास जमा हुए।",
+    "कुल ₹650 जमा हुए।"
+   ]
+  },
+  {
+   "line": "range-03",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "Your order will arrive in 30-45 minutes.",
+    "language_code": "en-IN",
+    "speaker": "neha_en_customer",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_3b788bb6-ab37-48c9-b908-562bdc2889c6",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "wait",
+     "label": "30-45",
+     "ok": false,
+     "heard": "Your order will arrive in three zero four five minutes"
+    }
+   ],
+   "heard": [
+    "Your order will arrive in three zero four five minutes",
+    "Your order will arrive in 3045 minutes."
+   ]
+  },
+  {
+   "line": "range-03",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "Your order will arrive in 30-45 minutes.",
+    "language_code": "en-IN",
+    "speaker": "neha",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_679bbad2-8757-4f81-92af-13541809fe08",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "wait",
+     "label": "30-45",
+     "ok": true,
+     "heard": "Your order will arrive in thirty to forty five minutes."
+    }
+   ],
+   "heard": [
+    "Your order will arrive in thirty to forty five minutes."
+   ]
+  },
+  {
+   "line": "range-03",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "Your order will arrive in 30-45 minutes.",
+    "language_code": "en-IN",
+    "speaker": "neha",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_a815f725-75e6-4503-93e8-829996e5821f",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "wait",
+     "label": "30-45",
+     "ok": true,
+     "heard": "Your order will arrive in thirty to forty-five minutes."
+    }
+   ],
+   "heard": [
+    "Your order will arrive in thirty to forty-five minutes."
+   ]
+  },
+  {
+   "line": "range-07",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+    "language_code": "hi-IN",
+    "speaker": "mohit_hi_conversational",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_3147e3e3-94d0-44d8-997c-23d1f2f830ea",
+   "warnings": [],
+   "state": "wrong",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "40-50",
+     "ok": false,
+     "heard": "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।"
+    }
+   ],
+   "heard": [
+    "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।",
+    "स्टेशन पहुँचने में 4050 मिनट लगेंगे।"
+   ]
+  },
+  {
+   "line": "range-07",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+    "language_code": "hi-IN",
+    "speaker": "mohit",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_581f131d-e033-4c46-a68e-24eee6a5b787",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "40-50",
+     "ok": true,
+     "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+    }
+   ],
+   "heard": [
+    "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+   ]
+  },
+  {
+   "line": "range-07",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+    "language_code": "hi-IN",
+    "speaker": "mohit",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_9c077878-d90b-4c17-8654-4e07b892eb66",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "minutes",
+     "label": "40-50",
+     "ok": true,
+     "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+    }
+   ],
+   "heard": [
+    "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+   ]
+  },
+  {
+   "line": "unit-06",
+   "setting": "v4-flash-on",
+   "request": {
+    "model": "bulbul:v4-flash",
+    "enable_preprocessing": true,
+    "text": "दिन में 3 L पानी पिएँ।",
+    "language_code": "hi-IN",
+    "speaker": "roopa_hi_narration",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_42b6b2b0-9465-4b94-91df-a174fa490cd9",
+   "warnings": [],
+   "state": "unsure",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "3 L",
+     "ok": null,
+     "heard": "दिन में तीन एल पानी पिएं।"
+    }
+   ],
+   "heard": [
+    "दिन में तीन एल पानी पिएं।"
+   ]
+  },
+  {
+   "line": "unit-06",
+   "setting": "v3-off",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": false,
+    "text": "दिन में 3 L पानी पिएँ।",
+    "language_code": "hi-IN",
+    "speaker": "roopa",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_0ad4c0f7-b82e-4075-8a5d-0214588d37a4",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "3 L",
+     "ok": true,
+     "heard": "दिन में तीन लीटर पानी पिएं"
+    }
+   ],
+   "heard": [
+    "दिन में तीन लीटर पानी पिएं"
+   ]
+  },
+  {
+   "line": "unit-06",
+   "setting": "v3-on",
+   "request": {
+    "model": "bulbul:v3",
+    "enable_preprocessing": true,
+    "text": "दिन में 3 L पानी पिएँ।",
+    "language_code": "hi-IN",
+    "speaker": "roopa",
+    "temperature": 0.01,
+    "output_audio_codec": "wav"
+   },
+   "request_id": "20261228_6419a318-5f07-4fd7-85ef-f0a9aeb441e4",
+   "warnings": [],
+   "state": "right",
+   "facts": [
+    {
+     "key": "amount",
+     "label": "3 L",
+     "ok": true,
+     "heard": "दिन में तीन लीटर पानी पिएं"
+    }
+   ],
+   "heard": [
+    "दिन में तीन लीटर पानी पिएं"
+   ]
+  }
+ ]
+}
