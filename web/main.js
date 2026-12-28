@@ -51,11 +51,11 @@ async function pickStage() {
     return flat();
   }
 }
-document.querySelector('h1').append(...[...'Kathputli'].map((letter, i) => {
+document.querySelector('h1').append(...[...'Why\u00a0it\u00a0slips'].map((letter, i, all) => {
   const span = document.createElement('span');
   span.textContent = letter;
   span.style.setProperty('--i', i);
-  if (i === 8) span.className = 'loose';
+  if (i === all.length - 1) span.className = 'loose';
   return span;
 }));
 addEventListener('resize', () => stage?.resize());

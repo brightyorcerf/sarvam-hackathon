@@ -36,7 +36,7 @@ body.ready #curtain i + i, body:not([data-step=open]) #curtain i + i { transform
 body:not([data-step=open]) #poster, body:not([data-step=end]) #end { opacity: 0; visibility: hidden; pointer-events: none; }
 .over { display: flex; align-items: center; gap: 14px; color: var(--sky); font-size: 17px; font-weight: 600; }
 .curl { width: 62px; flex: none; fill: none; stroke: var(--sun); stroke-width: 2.4; stroke-linecap: round; }
-h1 { display: flex; margin: 14px 0 0 -.04em; font: 300 clamp(84px, 10.4vw, 168px)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
+h1 { display: flex; margin: 14px 0 0 -.04em; font: 300 clamp(64px, 8vw, 132px)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
 /* Every letter hangs from its own thread. One of them is always a little loose. */
 h1 span { position: relative; display: inline-block; transform-origin: 50% -60vh; animation: hang 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); }
 h1 span::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - var(--top, .2em)); width: 1px; height: 100vh; background: linear-gradient(#ffb81f00 40vh, #ffc75c); }
@@ -99,7 +99,7 @@ body:not([data-step=play]) #front { opacity: 0; pointer-events: none; }
   .card { justify-content: flex-start; padding: max(26px, env(safe-area-inset-top)) 20px 22px; background: linear-gradient(#12132af7 0, #12132ae0 34%, #12132a59 50%, #12132a00 60%); }
   .card > * { max-width: 560px; }
   .over { font-size: 14px; gap: 10px; } .curl { width: 44px; }
-  h1 { font-size: min(22.5vw, 150px); margin-top: 8px; } .line { font-size: 24px; margin-top: 10px; } .more { display: none; }
+  h1 { font-size: min(17vw, 124px); margin-top: 8px; } .line { font-size: 24px; margin-top: 10px; } .more { display: none; }
   .actions { margin-top: 18px; gap: 8px; flex-wrap: nowrap; } .big, .quiet { padding: 0 20px; font-size: 17px; white-space: nowrap; } #poster .small { margin-top: 12px; }
   #end { background: linear-gradient(#12132af7 0, #12132af0 50%, #12132a8c 60%, #12132a00 70%); } #end .quiet { background: #12132ad9; } #score { gap: 12px; margin-top: 16px; padding-top: 12px; font-size: 14px; } #end .small { order: 1; margin-top: 14px; font-size: 14px; } #end .actions { order: 2; margin-top: 14px; } #end #asks { max-width: none; } #lines small { display: block; margin: 0; font-size: 16px; } #end h2 { font-size: 39px; } #asks { margin-top: 18px; } #asks li { grid-template-columns: 88px 1fr; gap: 12px; }
   #front { padding: 44px 20px max(14px, env(safe-area-inset-bottom)); gap: 10px; }
@@ -118,7 +118,7 @@ body:not([data-step=play]) #front { opacity: 0; pointer-events: none; }
 /* A phone on its side. */
 @media (max-height: 520px) {
   :root { --front: 178px; }
-  .card { padding-block: 12px; } h1 { font-size: 72px; margin-top: 2px; } .line { font-size: 21px; margin-top: 4px; } .more, .card .small { display: none; } .actions { margin-top: 12px; } .big, .quiet { min-height: 46px; }
+  .card { padding-block: 12px; } h1 { font-size: 60px; margin-top: 2px; } .line { font-size: 21px; margin-top: 4px; } .more, .card .small { display: none; } .actions { margin-top: 12px; } .big, .quiet { min-height: 46px; }
   #end h2 { font-size: 29px; margin-top: 6px; } #asks { gap: 6px; margin-top: 10px; font-size: 16px; } #score { margin-top: 10px; padding-top: 8px; } #score b { font-size: 24px; }
   #front { padding-block: 22px 8px; gap: 4px; } #where { flex-wrap: nowrap; min-height: 36px; gap: 14px; font-size: 14px; } #rail { width: auto; order: 0; gap: 12px; } #controls button { min-height: 40px; padding: 0 14px; }
   #tell { font-size: 23px; } #tell small { display: inline; margin-left: 8px; font-size: 14px; } #tell.ask { font-size: 32px; max-width: none; }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do exactly what the AI voice says</title>
+<meta name="description" content="A one-minute listening game. Hear a line, do exactly what the AI voice says, then see what it was meant to say.">
+<meta name="theme-color" content="#12132a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23bfcbfb' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23ff7a18'/><path d='M12 21h8' stroke='%23fff4e2' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="play.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/" } }</script>
+<script type="module" src="play.js"></script>
+</head>
+<body data-step="open">
+
+<section id="show" aria-hidden="true">
+  <canvas id="picture"></canvas>
+  <div id="stage"></div>
+</section>
+<div id="curtain" aria-hidden="true"><i></i><i></i></div>
+
+<main>
+<section id="poster" class="card">
+  <h1></h1>
+  <p class="line">Do exactly what the AI voice says.</p>
+  <p class="more">Listen to a line. Do what you heard. Then see what it was meant to say.</p>
+  <fieldset id="langs"><legend>Language of the voice</legend></fieldset>
+  <div class="actions"><button id="play" class="big" type="button">Play</button></div>
+  <p id="trouble" role="alert"></p>
+  <ul class="small">
+    <li>About a minute. You need sound.</li>
+    <li>The voice is AI. The lines are made up, and are not medical advice.</li>
+    <li>Some clips are the voice as it is. Some are repaired.</li>
+    <li class="saved" hidden></li>
+  </ul>
+  <noscript>This game needs JavaScript.</noscript>
+</section>
+
+<section id="front" inert aria-label="The game">
+  <div id="where">
+    <span id="count"></span>
+    <ol id="rail" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <span id="version" hidden></span>
+    <button id="tap" type="button" hidden>Tap for sound</button>
+  </div>
+  <p id="tell" role="status" tabindex="-1"></p>
+  <form id="ask" novalidate hidden>
+    <div id="box"><span id="sign" aria-hidden="true">₹</span><input id="answer" autocomplete="off" enterkeyhint="go" aria-labelledby="tell unit" aria-describedby="hint"><span id="unit"></span></div>
+    <fieldset id="half"><legend class="unseen">Morning or evening</legend>
+      <label><input type="radio" name="half" value="am"><span>Morning</span></label>
+      <label><input type="radio" name="half" value="pm"><span>Evening</span></label>
+      <label><input type="radio" name="half" value="unsaid"><span>It didn’t say</span></label>
+    </fieldset>
+    <button class="big" type="submit">Do it</button>
+    <button id="unsure" class="quiet" type="button">Not sure</button>
+    <button id="more" class="quiet" type="button">Play once more</button>
+    <p id="hint" role="alert"></p>
+  </form>
+  <button id="retry" class="big" type="button" hidden>Try again</button>
+  <div id="result" hidden>
+    <div id="lines">
+      <p><b>App sent</b><span id="sent"></span></p>
+      <p><b>Voice said</b><span id="heard"></span></p>
+      <p><b>You did</b><span id="did"></span></p>
+    </div>
+    <button id="next" class="big" type="button" aria-describedby="tell lines">Next</button>
+  </div>
+</section>
+
+<section id="end" class="card">
+  <h2 id="total" tabindex="-1"></h2>
+  <p id="split"></p>
+  <ol id="turns"></ol>
+  <div class="actions">
+    <button id="again" class="big" type="button">Play again</button>
+    <button id="other" class="quiet" type="button"></button>
+    <button id="share" class="quiet" type="button">Share</button>
+  </div>
+  <p id="links"><a href="../index.html">Watch why it happens</a><a href="../bugs/">See all the bugs</a></p>
+  <p id="shared" class="unseen" role="status"></p>
+  <p class="small saved" hidden></p>
+</section>
+</main>
+</body>
+</html>
