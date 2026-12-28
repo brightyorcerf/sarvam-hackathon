@@ -1,0 +1,158 @@
+[
+ {
+  "id": "syrup",
+  "lang": "en-IN",
+  "kind": "pour",
+  "unit": "ml",
+  "question": "How many ml do you pour?",
+  "low": 5,
+  "high": 10,
+  "broken": {
+   "file": "audio/syrup-a.flac",
+   "text": "Take 5-10 ml twice a day.",
+   "heard": "Take five one zero ml twice a day."
+  },
+  "repaired": {
+   "file": "audio/syrup-b.flac",
+   "text": "Take 5 to 10 ml twice a day.",
+   "heard": "Take five to ten millilitre twice a day."
+  }
+ },
+ {
+  "id": "delivery",
+  "lang": "en-IN",
+  "kind": "wait",
+  "unit": "minutes",
+  "question": "How many minutes do you wait at the door?",
+  "low": 30,
+  "high": 45,
+  "broken": {
+   "file": "audio/delivery-a.flac",
+   "text": "Your order will arrive in 30-45 minutes.",
+   "heard": "Your order will arrive in three zero four five minutes."
+  },
+  "repaired": {
+   "file": "audio/delivery-b.flac",
+   "text": "Your order will arrive in 30 to 45 minutes.",
+   "heard": "Your order will arrive in thirty to forty five minutes."
+  }
+ },
+ {
+  "id": "flat",
+  "lang": "en-IN",
+  "kind": "pay",
+  "unit": "rupees",
+  "question": "How many rupees do you pay?",
+  "low": 250000,
+  "high": 250000,
+  "broken": {
+   "file": "audio/flat-a.flac",
+   "text": "The down payment is ₹2.5L.",
+   "heard": "The down payment is two point five rupees L."
+  },
+  "repaired": {
+   "file": "audio/flat-b.flac",
+   "text": "The down payment is ₹2.5 lakh.",
+   "heard": "The down payment is two point five lakh rupees"
+  }
+ },
+ {
+  "id": "repair",
+  "lang": "en-IN",
+  "kind": "pay",
+  "unit": "rupees",
+  "question": "How many rupees do you keep ready?",
+  "low": 800,
+  "high": 1200,
+  "broken": {
+   "file": "audio/repair-a.flac",
+   "text": "The repair will cost ₹800-1,200.",
+   "heard": "The repair will cost eight hundred R U P s one two hundred"
+  },
+  "repaired": {
+   "file": "audio/repair-b.flac",
+   "text": "The repair will cost ₹800 to ₹1,200.",
+   "heard": "The repair will cost eight hundred rupees to one thousand two hundred rupees."
+  }
+ },
+ {
+  "id": "course",
+  "lang": "hi-IN",
+  "kind": "wait",
+  "unit": "days",
+  "question": "How many days do you take the syrup?",
+  "low": 7,
+  "high": 10,
+  "gloss": "Take this syrup for 7-10 days.",
+  "broken": {
+   "file": "audio/course-a.flac",
+   "text": "यह सिरप 7-10 दिन तक लें।",
+   "heard": "ये सिरप सात एक शून्य दिन तक लें।"
+  },
+  "repaired": {
+   "file": "audio/course-b.flac",
+   "text": "यह सिरप 7 से 10 दिन तक लें।",
+   "heard": "यह सिरप सात से दस दिन तक लें।"
+  }
+ },
+ {
+  "id": "insulin",
+  "lang": "hi-IN",
+  "kind": "wait",
+  "unit": "minutes",
+  "question": "How many minutes before food do you take it?",
+  "low": 15,
+  "high": 20,
+  "gloss": "Take insulin 15-20 minutes before food.",
+  "broken": {
+   "file": "audio/insulin-a.flac",
+   "text": "इंसुलिन भोजन से 15-20 मिनट पहले लें।",
+   "heard": "इंसुलिन भोजन से एक पाँच दो शून्य मिनट पहले लें।"
+  },
+  "repaired": {
+   "file": "audio/insulin-b.flac",
+   "text": "इंसुलिन भोजन से 15 से 20 मिनट पहले लें।",
+   "heard": "इंसुलिन भोजन से पंद्रह से बीस मिनट पहले लें।"
+  }
+ },
+ {
+  "id": "bus",
+  "lang": "hi-IN",
+  "kind": "board",
+  "unit": "clock",
+  "question": "When do you reach the bus stop?",
+  "low": 350,
+  "high": 350,
+  "gloss": "The bus leaves at 5:50 AM.",
+  "broken": {
+   "file": "audio/bus-a.flac",
+   "text": "बस 5:50 AM पर छूटेगी।",
+   "heard": "बस पाँच बजकर पचास मिनट पर छूटेगी।"
+  },
+  "repaired": {
+   "file": "audio/bus-b.flac",
+   "text": "बस सुबह 5:50 बजे छूटेगी।",
+   "heard": "बस सुबह पाँच बजकर पचास मिनट छूटेगी।"
+  }
+ },
+ {
+  "id": "station",
+  "lang": "hi-IN",
+  "kind": "wait",
+  "unit": "minutes",
+  "question": "How many minutes do you allow to reach the station?",
+  "low": 40,
+  "high": 50,
+  "gloss": "It takes 40-50 minutes to reach the station.",
+  "broken": {
+   "file": "audio/station-a.flac",
+   "text": "स्टेशन पहुँचने में 40-50 मिनट लगेंगे।",
+   "heard": "स्टेशन पहुँचने में चार शून्य पाँच शून्य मिनट लगेंगे।"
+  },
+  "repaired": {
+   "file": "audio/station-b.flac",
+   "text": "स्टेशन पहुँचने में 40 से 50 मिनट लगेंगे।",
+   "heard": "स्टेशन पहुँचने में चालीस से पचास मिनट लगेंगे।"
+  }
+ }
+]

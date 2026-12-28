@@ -4,5 +4,6 @@
   "installCommand": "",
   "buildCommand": null,
   "outputDirectory": "web",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "rewrites": [{ "source": "/api/play/", "destination": "/api/play" }]
 }
