@@ -9,73 +9,84 @@
 <meta property="og:title" content="What Sarvam’s newest voice gets wrong">
 <meta property="og:description" content="“5-10 ml” comes out as “five one zero ml”, in all 11 languages we tried. Hear every mistake, and the fix.">
 <meta property="og:url" content="https://bulbul-says.vercel.app/home/">
-<meta property="og:image" content="https://bulbul-says.vercel.app/home/stage.jpg">
+<meta property="og:image" content="https://bulbul-says.vercel.app/home/puppets.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12132a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23bfcbfb' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23ff7a18'/><path d='M12 21h8' stroke='%23fff4e2' stroke-width='3'/></svg>">
+<meta name="theme-color" content="#fbf8f0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c92a16' d='M0 0h32v32H0z'/><path d='M8 0v14M24 0v14M16 0v12' stroke='%23fbf8f0' stroke-width='1.6'/><circle cx='16' cy='20' r='8' fill='%23f7a91b'/><path d='M12.5 23h7' stroke='%231c1512' stroke-width='2.4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="/ink.css">
 <link rel="stylesheet" href="/home/home.css">
 <link rel="preload" href="/home/lines.json" as="fetch" crossorigin>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/" } }</script>
 <script type="module" src="/home/home.js"></script>
 </head>
 <body>
-<a class="skip" href="#wall">Skip to the results</a>
+<a class="skip" href="#languages">Skip to the results</a>
 
-<header id="hero">
-  <div id="say">
-    <p id="what">A test of Sarvam’s latest TTS model</p>
-    <h1>Sarvam’s newest voice misread <b><span data-n="wrong"></span> of <span data-n="lines"></span></b> everyday lines.</h1>
-    <p id="lead">It gave no warning.<span id="lang-lead" hidden></span></p>
-    <div class="actions">
-      <button id="go" class="big" type="button">Hear a mistake</button>
-      <a href="#wall">See all <span data-n="lines"></span> lines</a>
-    </div>
-  </div>
-  <figure id="scene">
-    <div id="stage"><img id="still" src="/home/stage.jpg" alt="A puppet stands waist-deep in purple syrup that has flooded the stage." width="856" height="760"></div>
-    <figcaption aria-live="polite">
-      <p><b>App sent</b><span id="sent">Take <mark>5-10 ml</mark> twice a day.</span></p>
-      <p class="bad"><b>Voice said</b><span id="said">Take <mark>five one zero</mark> ml twice a day.</span></p>
-      <p id="so">Do what it says, and you pour 510 ml.</p>
-    </figcaption>
-  </figure>
+<header id="masthead">
+  <p id="name"><b>Bulbul Says</b> <span>A reading test of Sarvam’s latest TTS model</span></p>
+  <nav aria-label="On this page"><a href="#languages">Languages</a><a href="#bugs">Mistakes</a><a href="#fixes">Fixes</a><a href="#wall">All lines</a></nav>
+  <h1>Sarvam’s newest voice misread <span class="keep"><span data-n="wrong">13</span> of <span data-n="lines">59</span></span> everyday lines</h1>
 </header>
 
+<section id="scene" aria-label="One mistake, acted out">
+  <p class="surtitle" id="top-line"><b>The app sends</b><span id="sent">Take <mark>5-10</mark> ml twice a day.</span></p>
+  <div id="stage"><img id="still" src="/home/puppets.jpg" alt="Three string puppets on a stage. One pours a whole bottle of syrup under a sign that says 510 ml, and purple syrup floods the room." width="1800" height="640"></div>
+  <p class="surtitle" id="low-line"><b>The voice says</b><span id="said">Take <mark>five one zero</mark> ml twice a day.</span></p>
+  <div id="cue">
+    <button id="go" class="block play" type="button">Hear the mistake</button>
+    <p id="so">Do what it says, and you pour 510 ml.</p>
+  </div>
+  <p id="heard" class="unseen" role="status"></p>
+</section>
+
 <main>
-  <section id="languages" hidden>
-    <h2>The same mistakes in <span id="how-many"></span> languages</h2>
-    <p class="intro" id="lang-note"></p>
-    <fieldset id="by-voice" hidden><legend>Voice</legend>
-      <label><input type="radio" name="voice" value="" checked><span>Newest voice</span></label>
-      <label><input type="radio" name="voice" value="v3"><span>bulbul:v3</span></label>
-    </fieldset>
-    <p class="intro" id="v3-note" hidden>We tried bulbul:v3 once, and only where the newest voice failed. So this doesn’t show that it is better overall.</p>
+  <section id="languages" hidden tabindex="-1">
+    <div class="opener">
+      <h2><span id="lang-wrong"></span> of <span id="lang-all"></span></h2>
+      <div>
+        <p class="lede" id="lang-lead"></p>
+        <p id="lang-note"></p>
+      </div>
+    </div>
+    <div class="tools">
+      <fieldset id="by-voice" hidden><legend>Read by</legend>
+        <label><input type="radio" name="voice" value="" checked><span>Newest voice</span></label>
+        <label><input type="radio" name="voice" value="v3"><span>bulbul:v3</span></label>
+      </fieldset>
+      <p id="key"></p>
+    </div>
+    <p id="v3-note" hidden>We tried bulbul:v3 once, and only where the newest voice failed. So this doesn’t show that it is better overall.</p>
     <div id="grid" tabindex="0" role="region" aria-label="Results by language"></div>
-    <p id="key"></p>
   </section>
 
   <section id="bugs" hidden>
-    <h2><span id="bug-count"></span> bugs you can repeat</h2>
-    <p class="intro" id="bug-note"></p>
+    <div class="head">
+      <h2><span id="bug-count"></span> mistakes you can repeat</h2>
+      <p id="bug-note"></p>
+    </div>
     <div id="bug-list"></div>
-    <button id="more-bugs" class="link" type="button" hidden></button>
+    <button id="more-bugs" class="block" type="button" hidden></button>
   </section>
 
   <section id="fixes">
-    <h2>What to fix first</h2>
-    <p class="intro">Ranked by how many of our lines each fix would repair. The older voice, bulbul:v3, already reads <span data-n="v3"></span> of the <span data-n="wrong"></span> misread lines right. That is only in Hindi and English: in the other nine languages it never clearly read “5-10 ml” right either. So the fix needs to cover every language.</p>
+    <div class="head">
+      <h2>What to fix first</h2>
+      <p>Ranked by how many of our lines each fix would repair. The older voice, bulbul:v3, already reads <span data-n="v3"></span> of the <span data-n="wrong"></span> misread lines right. That is only in Hindi and English: in the other nine languages it never clearly read “5-10 ml” right either. So the fix needs to cover every language.</p>
+    </div>
     <ol id="fix-list"></ol>
   </section>
 
   <section id="wall" tabindex="-1">
-    <h2>Every line we tested</h2>
-    <p class="intro">When we spelled them out in words, <span data-n="spelled"></span> of the <span data-n="wrong"></span> misread lines came out right. So the voice can say them, and it trips on the symbols. Pick any line to hear it. Lines left out of the score: <span data-n="out"></span>.</p>
-    <div id="filters">
+    <div class="head">
+      <h2>Every line we tested</h2>
+      <p>It gave no warning for any of the <span data-n="wrong"></span>. Spelled out in words, <span data-n="spelled"></span> of those <span data-n="wrong"></span> came out right. So the voice can say them, and it trips on the symbols. Pick any line to hear it. Lines left out of the score: <span data-n="out"></span>.</p>
+    </div>
+    <div id="filters" class="tools">
       <fieldset id="by-state"><legend>Show</legend></fieldset>
-      <fieldset id="by-lang"><legend>Language</legend>
+      <fieldset id="by-lang"><legend>In</legend>
         <label><input type="radio" name="lang" value="" checked><span>Both</span></label>
         <label><input type="radio" name="lang" value="en-IN"><span>English</span></label>
         <label><input type="radio" name="lang" value="hi-IN"><span>Hindi</span></label>
@@ -87,31 +98,29 @@
 
   <section id="how">
     <h2>How we tested</h2>
-    <div class="two">
-      <ol>
-        <li>We published the lines and the scoring rules before the first recording.</li>
-        <li>We recorded each line twice as typed and twice spelled out. A line counts as misread only if both typed recordings are wrong.</li>
-        <li>Saaras v4 wrote down what was said. Plain code compared the facts, with no AI judge. It caught all <span data-n="planted"></span> mistakes we planted to test it.</li>
-        <li>A person listened to <span data-n="heard"></span> of the <span data-n="recordings"></span> recordings, including every one the code called wrong. The person’s answer wins.</li>
-        <li>A small set of text rules, frozen before the test, repaired <span data-n="repaired"></span> of the <span data-n="wrong"></span> and broke&nbsp;<span data-n="broke"></span>.</li>
-      </ol>
-      <div>
-        <h3>What this can’t show</h3>
-        <ul>
-          <li>One person listened, and that person made the project.</li>
-          <li>The language test was judged by code. We wrote all the sentences ourselves, and no native speaker has checked them.</li>
-          <li>We chose the lines, so the score describes this set, not all text.</li>
-          <li>The older voice was recorded once per line, only on the lines the newest voice got wrong. Code checked it, and nobody has listened. It doesn’t show that the older voice is better overall.</li>
-        </ul>
-        <p><a href="https://github.com/brightyorcerf/sarvam-hackathon/blob/main/REPORT.md">Read the full report</a><br><a href="https://github.com/brightyorcerf/sarvam-hackathon">Get the code and raw results</a></p>
-      </div>
+    <ol>
+      <li>We published the lines and the scoring rules before the first recording.</li>
+      <li>We recorded each line twice as typed and twice spelled out. A line counts as misread only if both typed recordings are wrong.</li>
+      <li>Saaras v4 wrote down what was said. Plain code compared the facts, with no AI judge. It caught all <span data-n="planted"></span> mistakes we planted to test it.</li>
+      <li>A person listened to <span data-n="heard"></span> of the <span data-n="recordings"></span> recordings, including every one the code called wrong. The person’s answer wins.</li>
+      <li>A small set of text rules, frozen before the test, repaired <span data-n="repaired"></span> of the <span data-n="wrong"></span> and broke <span data-n="broke"></span>.</li>
+    </ol>
+    <div>
+      <h3>What this can’t show</h3>
+      <ul>
+        <li>One person listened, and that person made the project.</li>
+        <li>The language test was judged by code. We wrote all the sentences ourselves, and no native speaker has checked them.</li>
+        <li>We chose the lines, so the score describes this set, not all text.</li>
+        <li>The older voice was recorded once per line, only on the lines the newest voice got wrong. Code checked it, and nobody has listened. It doesn’t show that the older voice is better overall.</li>
+      </ul>
+      <p><a href="https://github.com/brightyorcerf/sarvam-hackathon/blob/main/REPORT.md">Read the full report</a><br><a href="https://github.com/brightyorcerf/sarvam-hackathon">Get the code and raw results</a></p>
     </div>
   </section>
 </main>
 
 <footer>
   <p>Would you notice the mistakes? <a href="/play/">Play the two-minute listening game</a></p>
-  <p>Built for the Sarvam Year-End Hackathon. All voices are AI-made, and all lines are made up. Not medical advice.</p>
+  <p>Built for the Sarvam Year-End Hackathon. Not made by Sarvam. All voices are AI-made, and all lines are made up. Not medical advice.</p>
 </footer>
 
 <dialog id="card" aria-labelledby="card-title"><div id="card-in"></div></dialog>

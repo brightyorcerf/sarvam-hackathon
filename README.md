@@ -165,7 +165,7 @@ Got a new model? That last command tells you if it got better or worse. Clips ar
 
 | Part | What it is |
 |---|---|
-| `web/home/` | The results page, with every line, language and bug |
+| `web/home/` | The results page, set like a printed puppet-theatre programme |
 | `web/bugs/` | 26 bugs with clips, requests and request IDs |
 | `bench/` | The benchmark, on all voices: the 60 lines, [the rules](bench/RULES.md) we published before recording, and all results |
 | `bench/langs.js`, `bench/langs.json` | The 11-language test |

@@ -1,0 +1,34 @@
+/* The printed programme's inks, type and blocks, shared by the front page, the bug page and the game. */
+:root {
+  --stock: #fbf8f0; --ink: #1c1512; --marigold: #f7a91b; --vermilion: #c92a16; --green: #0e5a3d; --dim: #5d5149; --hair: #1c151233;
+  --display: 'Rozha One', 'Anek Devanagari', Georgia, serif;
+  --body: 'Anek Latin', 'Anek Devanagari', 'Anek Bangla', 'Anek Tamil', 'Anek Telugu', 'Anek Gujarati', 'Anek Kannada', 'Anek Malayalam', 'Anek Odia', 'Anek Gurmukhi', 'Nirmala UI', system-ui, sans-serif;
+  --edge: max(16px, 4vw); --out: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { color: var(--ink); font: 450 18px/1.45 var(--body); font-variant-numeric: tabular-nums; }
+ul, ol { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+mark { color: inherit; background: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.012em; line-height: 1; text-wrap: balance; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* A flat printed block, for the few things you press. */
+.block, .play { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 18px 6px; background: var(--ink); color: var(--stock); font-weight: 650; text-decoration: none; transition: transform 160ms var(--out), background-color 160ms ease; }
+.block:active, .play:active { transform: scale(.97); }
+.play::before { content: ''; flex: none; width: 11px; height: 13px; margin-top: -2px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.play.on::before { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+.play.bad { background: var(--vermilion); } .play.good { background: var(--green); }
+@media (hover: hover) and (pointer: fine) { .block:hover, .play:hover { background: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .block:active, .play:active { transform: none; } }
+
+/* The top of a printed page. */
+#masthead { container-type: inline-size; display: grid; grid-template-columns: 1fr auto; gap: 0 32px; align-items: baseline; padding: 14px var(--edge) 0; }
+#name { line-height: 1.2; } #name b { font: 400 21px/1 var(--display); margin-right: 10px; } #name a { text-decoration: none; }
+#masthead nav { display: flex; flex-wrap: wrap; gap: 4px 22px; } #masthead nav a { text-decoration: none; padding: 4px 0; }
+#masthead h1 { grid-column: 1 / -1; margin-top: 8px; border-top: 5px solid; }
+@media (hover: hover) and (pointer: fine) { #masthead nav a:hover { text-decoration: underline 1px; } }

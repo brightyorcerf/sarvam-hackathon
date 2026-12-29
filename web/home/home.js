@@ -1,4 +1,6 @@
-// The front page. Every number and line comes from lines.json, ../langs.json and ../bugs/bugs.json.
+import { broke, split } from '/split.js';
+
+// The front page, as a printed programme. Every number and line comes from lines.json, ../langs.json and ../bugs/bugs.json.
 const $ = (id) => document.getElementById(id);
 const make = (tag, text, parent, className = '') => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; if (tag === 'button') el.type = 'button'; parent?.append(el); return el; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +22,7 @@ function hear(file, button) {
   mine.onended = () => { if (sound === mine) hush(); };
   mine.play().catch((error) => { if (error.name !== 'AbortError' && sound === mine) { hush(); $('trouble').textContent = 'This clip did not play. Please try again.'; } });
 }
-function player(label, file, parent, bad) { const button = make('button', label, parent, bad ? 'play bad' : 'play'); button.onclick = () => hear(file, button); }
+function player(label, file, parent, look) { const button = make('button', label, parent, `play ${look}`); button.onclick = () => hear(file, button); }
 
 // ---------- the stage ----------
 // What happens if someone does exactly what the voice says. Only for bugs where that is easy to see.
@@ -50,21 +52,30 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; stage?.pause?.(!see
 new ResizeObserver(() => stage?.resize()).observe($('stage'));
 setInterval(() => { if (seen && stage?.struggling) goFlat(); }, 1000);
 
-// Marks the words that differ, so the eye lands on the mistake.
 function differ(el, text, other) {
-  const words = text.split(' '), others = other.split(' '), key = (w) => w?.replace(/[.,।?!]/g, '').toLowerCase();
-  let from = 0, to = 0;
-  while (from < words.length && key(words[from]) === key(others[from])) from++;
-  while (to < words.length - from && to < others.length - from && key(words.at(-1 - to)) === key(others.at(-1 - to))) to++;
-  el.replaceChildren(`${words.slice(0, from).join(' ')} `, make('mark', words.slice(from, words.length - to).join(' ')), ` ${words.slice(words.length - to).join(' ')}`);
+  const [before, part, after] = split(text, other);
+  el.replaceChildren(`${before} `, make('mark', part), ` ${after}`);
+}
+
+// The lower line starts as the app's own words. When the voice reaches the fact, it slips.
+let slipping;
+function slip(clip, then) {
+  clearTimeout(slipping);
+  const said = $('said'), [before] = split(clip.sent, clip.said), started = sound;
+  const swap = () => { differ(said, clip.said, clip.sent); said.classList.remove('waiting'); then(); };
+  if (calm) return swap();
+  differ(said, clip.sent, clip.said);
+  said.classList.add('waiting');
+  const at = () => (Number.isFinite(started.duration) ? started.duration : 2.5) * 1000 * Math.min(0.7, before.length / clip.sent.length) + 250;
+  if (started.duration) slipping = setTimeout(swap, at());
+  else { slipping = setTimeout(swap, 2500); started.onloadedmetadata = () => { if (started !== sound) return; clearTimeout(slipping); slipping = setTimeout(swap, at()); }; }
 }
 async function show(id, clip) {
   const mine = ++turn, scene = SCENES[id];
   differ($('sent'), clip.sent, clip.said);
-  differ($('said'), clip.said, clip.sent);
   for (const p of [$('sent'), $('said')]) p.lang = clip.lang.slice(0, 2);
-  $('so').textContent = `${scene.so} ${clip.note}`;
   hear(clip.file, null);
+  slip(clip, () => { $('so').textContent = `${scene.so} ${clip.note}`; $('heard').textContent = `The app sends: ${clip.sent} The voice says: ${clip.said}`; });
   await build().catch(() => {}); // without any stage, the still picture and the words remain
   if (mine !== turn || !stage) return;
   $('stage').classList.add('live');
@@ -73,7 +84,7 @@ async function show(id, clip) {
 }
 function watch(id, clip, parent) {
   if (!SCENES[id]) return;
-  make('button', 'Watch someone do what it says', parent, 'link watch').onclick = () => { $('card').close(); $('scene').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); show(id, clip); };
+  make('button', 'Watch someone do what it says', parent, 'link watch').onclick = () => { $('card').close(); $('scene').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); show(id, clip); };
 }
 
 // ---------- one line, opened ----------
@@ -101,7 +112,7 @@ function side(parent, lang, rows, clip, bad, other) {
     p.lang = lang.slice(0, 2);
     if (other && i === rows.length - 1) differ(p, text, other);
   });
-  if (clip?.[1]) player(...clip, box, bad);
+  if (clip?.[1]) player(...clip, box, bad ? 'bad' : 'good');
   return box;
 }
 const heroClip = (l) => ({ sent: l.typed.text, said: l.typed.said, file: l.typed.file, lang: l.lang, note: '' });
@@ -123,8 +134,8 @@ function wall({ lines, fixes }) {
   const wrong = (list) => list.filter((l) => l.state === 'wrong').length, rank = ['wrong', 'warned', 'unsteady', 'out', 'right'];
   const groups = [...new Set(lines.map((l) => l.group))].map((g) => [g, lines.filter((l) => l.group === g)]), slips = [];
   for (const [group, list] of groups.sort((a, b) => wrong(b[1]) - wrong(a[1]))) {
-    const row = make('div', '', $('lines'), 'group');
-    make('small', wrong(list) ? `${wrong(list)} of ${list.filter((l) => l.state !== 'out').length} misread` : 'None misread', make('h3', NAMES[group] ?? group, row));
+    const row = make('div', '', $('lines'), 'group'), head = make('h3', NAMES[group] ?? group, row);
+    make('small', wrong(list) ? `${wrong(list)} of ${list.filter((l) => l.state !== 'out').length} misread` : 'none misread', head);
     const ul = make('ul', '', row);
     for (const l of list.sort((a, b) => rank.indexOf(a.state) - rank.indexOf(b.state))) {
       const li = make('li', '', ul), slip = make('button', '', li, 'slip');
@@ -150,7 +161,7 @@ function wall({ lines, fixes }) {
 
   for (const fix of [...fixes].sort((a, b) => b.lines.length - a.lines.length)) {
     const hit = fix.lines.map((id) => lines.find((l) => l.id === id)), li = make('li', '', $('fix-list')), right = hit.filter((l) => l.v3.state === 'right').length;
-    make('small', 'lines', make('p', hit.length, li, 'count'));
+    make('small', hit.length === 1 ? 'line' : 'lines', make('p', hit.length, li, 'count'));
     const middle = make('div', '', li);
     make('p', fix.ask, middle, 'ask');
     const links = make('div', '', middle, 'hits');
@@ -166,10 +177,10 @@ function wall({ lines, fixes }) {
 
 function languages({ languages: langs, triggers, cells }) {
   const traps = triggers.filter((t) => !t.control), tried = traps.flatMap((t) => langs.map((l) => cells[t.id]?.[l.code])).filter(Boolean), wrong = tried.filter((c) => c.state === 'wrong');
-  $('lang-lead').textContent = ` We then tried ${traps.length} common patterns, such as “5-10 ml” and “O-”, in ${langs.length} languages. ${wrong.length} of ${tried.length} came out wrong.`;
-  $('lang-lead').hidden = false;
-  $('how-many').textContent = langs.length;
-  $('lang-note').textContent = `${wrong.length} of ${tried.length} came out wrong in two recordings out of two${wrong.every((c) => c.spelledState === 'right') ? ', and every one of those came out right when spelled out' : ''}. The last ${triggers.length - traps.length} columns are ordinary text, to show what works. Code judged these from transcripts, and nobody has listened to them all. “One by two” can mean a half in casual speech, so that column is the weakest. Pick any box to hear it.`;
+  $('lang-wrong').textContent = wrong.length;
+  $('lang-all').textContent = tried.length;
+  $('lang-lead').textContent = `We tried ${traps.length} common patterns, such as “5-10 ml” and “O-”, in ${langs.length} languages. ${wrong.length} of ${tried.length} came out wrong${wrong.every((c) => c.spelledState === 'right') ? ', and every one of those came out right when spelled out' : ''}.`;
+  $('lang-note').textContent = `Each mistake came out in two recordings out of two. The last ${triggers.length - traps.length} columns are ordinary text, to show what works. Code judged these from transcripts, and nobody has listened to them all. “One by two” can mean a half in casual speech, so that column is the weakest. Pick any block to hear it.`;
   const url = (f) => f && new URL(f, new URL('/langs.json', location)).href;
   const openCell = (lang, c) => open(`${lang.name}: ${STATE[c.state].toLowerCase()}`, (box) => {
     const pair = make('div', '', box, 'pair'), bad = ['wrong', 'unsteady'].includes(c.state);
@@ -183,23 +194,35 @@ function languages({ languages: langs, triggers, cells }) {
   const draw = (old) => {
     const table = document.createElement('table'), head = make('tr', '', make('thead', '', table)), body = make('tbody', '', table), used = new Set();
     make('td', '', head);
-    for (const t of triggers) { const th = make('th', t.text, head); th.scope = 'col'; make('small', t.label, th); }
+    for (const t of triggers) { const th = make('th', t.text, head); th.scope = 'col'; make('small', t.label, th); if (t.control) th.className = 'control'; }
     for (const lang of langs) {
-      const row = make('tr', '', body), th = make('th', lang.name, row);
+      const row = make('tr', '', body), th = make('th', '', row);
       th.scope = 'row';
-      if (lang.native && lang.native !== lang.name) make('small', lang.native, th).lang = lang.code.slice(0, 2);
+      make('span', lang.native ?? lang.name, th).lang = lang.code.slice(0, 2);
+      if (lang.native && lang.native !== lang.name) make('small', lang.name, th);
       for (const t of triggers) {
         const c = cells[t.id]?.[lang.code], state = old ? c?.older?.v3?.state : c?.state, b = make(state ? 'button' : 'span', '', make('td', '', row), 'cell');
         used.add(state ?? 'gap');
         if (!state) { b.classList.add('gap'); make('span', 'Not tested', b, 'unseen'); continue; }
         b.dataset.state = state;
         b.ariaLabel = `${lang.name}, ${t.text}: ${STATE[state]}`;
+        // The words it said, in its own script. They are the texture up close, and the button's label says the rest.
+        const words = make('span', split(old ? c.older.v3.said : c.said, c.typed)[1], b);
+        words.lang = lang.code.slice(0, 2);
+        words.ariaHidden = 'true';
         b.onclick = () => openCell(lang, c);
       }
     }
+    // The arrow keys walk the table, so 110 blocks are not 110 presses of Tab.
+    table.onkeydown = (e) => {
+      const td = e.target.closest('td'), step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (!td || !step) return;
+      const next = body.rows[td.parentNode.rowIndex - 1 + step[0]]?.cells[td.cellIndex + step[1]]?.querySelector('button');
+      if (next) { e.preventDefault(); next.focus(); }
+    };
     $('grid').replaceChildren(table);
     $('v3-note').hidden = !old;
-    $('key').textContent = [[['right'], '✓ read right'], [['wrong'], '✕ misread'], [['unsteady', 'unsure'], '? only sometimes, or not clear'], [['gap'], '– not tested']].filter(([s]) => s.some((x) => used.has(x))).map(([, text]) => text).join('     ');
+    $('key').replaceChildren(...[['right', 'read right'], ['wrong', 'misread'], ['unsure', 'only sometimes, or not clear'], ['gap', 'not tested']].filter(([k]) => used.has(k) || (k === 'unsure' && used.has('unsteady'))).map(([k, text]) => { const el = make('span', text, null); el.dataset.state = k; return el; }));
   };
   draw(false);
   $('by-voice').hidden = !triggers.some((t) => langs.some((l) => cells[t.id]?.[l.code]?.older?.v3));
@@ -209,6 +232,8 @@ function languages({ languages: langs, triggers, cells }) {
 
 const person = (bug) => (bug.heardBy ?? 'person') === 'person'; // the first eight have no heardBy, and a person heard them all
 const bugClip = (bug) => ({ sent: bug.request.text, said: bug.heard, file: `/bugs/${bug.bad}`, lang: bug.request.language_code, note: `This one is from our bug hunt, wrong in ${bug.often}.` });
+// Top of the bill. All three are high harm.
+const LEADS = ['half-dose', 'blood', 'debit'];
 function bugs(list) {
   const rank = ['high', 'medium', 'low'], byEar = list.filter(person).length, ours = list.filter((b) => b.ours).length;
   $('bug-count').textContent = list.length;
@@ -217,17 +242,27 @@ function bugs(list) {
     byEar === list.length ? 'A person heard every one.' : `A person heard ${byEar} of them. The rest were checked by code from transcripts, and nobody has listened to them yet.`,
     ours ? `For ${ours} of them, we found no earlier report.` : '',
   ].join(' ');
-  for (const bug of [...list].sort((a, b) => rank.indexOf(a.harm) - rank.indexOf(b.harm))) {
-    const row = make('article', '', $('bug-list'), 'bug'), lang = bug.request.language_code, about = make('div', '', row);
+  const order = (b) => (LEADS.includes(b.id) ? LEADS.indexOf(b.id) - 10 : rank.indexOf(b.harm));
+  for (const bug of [...list].sort((a, b) => order(a) - order(b))) {
+    const star = LEADS.includes(bug.id), row = make('article', '', $('bug-list'), star ? 'bug star' : 'bug'), lang = bug.request.language_code, code = lang.slice(0, 2);
+    const about = make('div', '', row, 'about');
     make('h3', bug.title, about);
     const meta = make('p', '', about, 'meta');
     make('span', `${bug.harm[0].toUpperCase()}${bug.harm.slice(1)} harm`, meta, bug.harm);
     meta.append(`. Wrong in ${bug.often}. ${person(bug) ? 'Heard by a person.' : 'Checked by code only.'}`);
     if (bug.note) make('p', bug.note, about, 'meta');
-    const credit = make('p', '', about, 'meta');
-    if (bug.first) { credit.append(`${bug.credit ?? 'Another beta tester reported this first.'} First: `); make('a', bug.first[0], credit).href = bug.first[1]; } else if (bug.ours) { credit.textContent = 'We found no earlier report of this.'; credit.classList.add('ours'); } else credit.remove();
-    side(row, lang, [['App sent', bug.request.text], ['Voice said', bug.heard]], ['Hear the mistake', `/bugs/${bug.bad}`], true, bug.request.text);
-    side(row, bug.fix ? lang : 'en', [[bug.fix ? 'Tested fix' : 'No tested fix yet', bug.fix ?? bug.weak]], [bug.fix ? 'Hear the fix' : 'Hear a normal version', bug.good && `/bugs/${bug.good}`]);
+    if (bug.first) { const credit = make('p', `${bug.credit ?? 'Another beta tester reported this first.'} First: `, about, 'meta'); make('a', bug.first[0], credit).href = bug.first[1]; } else if (bug.ours) make('p', 'We found no earlier report of this.', about, 'meta ours');
+    const [sent, said] = broke(bug);
+    const part = (label, big, full, clip, look) => {
+      const box = make('div', '', row, `part ${look}`);
+      make('b', label, box);
+      make('p', big, box, big.length < 4 ? 'big short' : 'big').lang = code;
+      if (full) make('p', full, box, 'full').lang = code;
+      if (clip) player(...clip, box, look);
+    };
+    part('The app sends', sent, bug.request.text, null, 'app');
+    part('The voice says', said, bug.heard, ['Hear the mistake', `/bugs/${bug.bad}`], 'bad');
+    part(bug.fix ? 'Write this instead' : 'No tested fix yet', bug.fix ?? bug.weak, '', bug.good && [bug.fix ? 'Hear the fix' : 'Hear a normal version', `/bugs/${bug.good}`], 'good');
     const more = make('details', '', row);
     make('summary', 'Why it matters, and what to change', more);
     make('p', bug.why, more);
@@ -239,10 +274,20 @@ function bugs(list) {
   const rest = [...$('bug-list').children].slice(8), all = $('more-bugs');
   for (const row of rest) row.hidden = true;
   all.hidden = !rest.length;
-  all.textContent = `Show all ${list.length} bugs`;
+  all.textContent = `Show all ${list.length} mistakes`;
   all.onclick = () => { for (const row of rest) row.hidden = false; all.hidden = true; rest[0].querySelector('button').focus(); };
   $('bugs').hidden = false;
 }
+
+// ---------- the other nine scripts, only when someone gets near them ----------
+new IntersectionObserver(([e], me) => {
+  if (!e.isIntersecting) return;
+  me.disconnect();
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = `https://fonts.googleapis.com/css2?${['Bangla', 'Tamil', 'Telugu', 'Gujarati', 'Kannada', 'Malayalam', 'Odia', 'Gurmukhi'].map((s) => `family=Anek+${s}:wdth,wght@75..125,400..800`).join('&')}&display=swap`;
+  document.head.append(css);
+}).observe(document.querySelector('main'));
 
 // ---------- start ----------
 const [site, langs, found] = await Promise.allSettled([load('/home/lines.json'), load('/langs.json'), load('/bugs/bugs.json')]);
@@ -254,7 +299,7 @@ if (site.value) {
   for (const id of ['range-03', 'lakh-04', 'time-06']) shows.push([id, heroClip(site.value.lines.find((l) => l.id === id))]);
 } else $('trouble').textContent = 'The results did not load. Please refresh the page.';
 let next = 0;
-$('go').onclick = () => { if (!shows.length) return; show(...shows[next++ % shows.length]); $('go').textContent = 'Hear another'; };
+$('go').onclick = () => { if (!shows.length) return; show(...shows[next++ % shows.length]); $('go').textContent = 'Hear the next one'; };
 $('go').onpointerenter = () => import('/stage.js').catch(() => {}); // a head start: the set itself is built on the click
 if (langs.value) languages(langs.value);
 if (found.value) bugs(found.value);
