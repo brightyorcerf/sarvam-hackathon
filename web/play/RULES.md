@@ -34,7 +34,7 @@ Written before anyone played. We will not change them after the first vote.
 - Test plays are left out: `?test=1` saves nothing. We use it whenever we play ourselves.
 - We save the answers, the language, the replays and the server time. We save no names and no addresses. The server holds the network address in memory for a while, only to limit how often one address can vote.
 - Running counts are public while votes are open. The closing time is fixed, so we can't stop early on a good number.
-- `node players.js` does all the counting.
+- `node tools/players.js` does all the counting.
 
 ## What this can't show
 

@@ -72,14 +72,14 @@ These are one recording per line and setting, judged by code from transcripts. *
 
 ## A few text rules go a long way
 
-We wrote a small fixer from bugs we already knew, and froze it before recording these lines. It repaired **8 of the 13** and broke none. The other 5 are short forms it has no rule for. It is under 70 lines of plain code (`mend.js`), if it's useful to you.
+We wrote a small fixer from bugs we already knew, and froze it before recording these lines. It repaired **8 of the 13** and broke none. The other 5 are short forms it has no rule for. It is under 70 lines of plain code (`lib/mend.js`), if it's useful to you.
 
 ## Repeat it
 
 - The [bug page](https://bulbul-says.vercel.app/bugs/) has 26 bugs with clips, exact requests and request IDs. A person has heard 12 of them, and code checked the rest. [`bugs.json`](bench/results/bugs.json) has every take of the 18 newest.
 - [`bench/results/new-voice.json`](bench/results/new-voice.json) has the request ID, the transcript and the verdict for all 266 recordings.
-- [`bench/results/fair.json`](bench/results/fair.json) has the same for the 39 recordings of the two public voices, with the exact settings. `fair.js` makes them.
-- `node bench.js compare <old results> <new results>` checks a new model, and fails if any medicine or money line got worse.
+- [`bench/results/fair.json`](bench/results/fair.json) has the same for the 39 recordings of the two public voices, with the exact settings. `bench/fair.js` makes them.
+- `node bench/bench.js compare <old results> <new results>` checks a new model, and fails if any medicine or money line got worse.
 
 ## How we tested
 

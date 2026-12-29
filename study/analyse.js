@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { measure, median, readWav } from '../longread.js';
+import { measure, median, readWav } from '../lib/longread.js';
 
 // The limits and the reasons for them are in PLAN.md. They were set before the results.
 const FLOOR = { loudness: 0.5, pitch: 0.3, pace: 3 }; // dB, semitones, percent

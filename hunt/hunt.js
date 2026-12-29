@@ -2,9 +2,9 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { measure, readWav, speak } from './longread.js';
-import { inspect } from './study/analyse.js';
-import { compareWords, transcribe } from './words.js';
+import { measure, readWav, speak } from '../lib/longread.js';
+import { inspect } from '../study/analyse.js';
+import { compareWords, transcribe } from '../lib/words.js';
 
 const DIR = 'out/hunt', LEDGER = `${DIR}/requests.log`;
 const EACH = 450, ALL = 1500, AT_ONCE = 2; // speech requests for each hunter, for everyone, and at the same time
@@ -43,7 +43,7 @@ async function run(hunter, cases) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [hunter, file] = process.argv.slice(2);
   if (!/^\w+$/.test(hunter ?? '') || !file || !process.env.SARVAM_API_KEY || !process.env.TTS_MODEL) {
-    console.error('Usage: node --env-file=.env hunt.js <hunter name> <cases.json>   cases: [{ id, text, say, speaker, lang, repeats, pace, pitch }]');
+    console.error('Usage: node --env-file=.env hunt/hunt.js <hunter name> <cases.json>   cases: [{ id, text, say, speaker, lang, repeats, pace, pitch }]');
     process.exit(1);
   }
   await mkdir(DIR, { recursive: true });

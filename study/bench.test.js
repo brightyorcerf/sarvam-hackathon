@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { writeWav } from '../longread.js';
+import { writeWav } from '../lib/longread.js';
 import { analyse, inspect, judge, wilson } from './analyse.js';
 import { runTakes } from './run.js';
 

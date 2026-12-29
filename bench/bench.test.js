@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, afterEach, beforeEach, test } from 'node:test';
 import { compare, headline, judge, main, pile, plantedScore, score, together } from './bench.js';
-import { writeWav } from './longread.js';
+import { writeWav } from '../lib/longread.js';
 
 const MODEL = 'made-up-model', GROUPS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const facts = [{ key: 'amount', label: '1', type: 'number', value: 1 }];
@@ -185,7 +185,7 @@ test('the pile has every failure, the typed and fixed careful lines and 30 passe
 });
 
 test('planted.json holds 30 mistakes and right clips, and the score counts misses and false alarms', async () => {
-  const { cases, needClip } = JSON.parse(await readFile(new URL('./bench/planted.json', import.meta.url), 'utf8'));
+  const { cases, needClip } = JSON.parse(await readFile(new URL('./planted.json', import.meta.url), 'utf8'));
   assert.equal(cases.filter((c) => c.wrong.length).length, 30);
   assert.ok(cases.filter((c) => !c.wrong.length).length >= 20 && needClip.length <= 5);
   assert.equal(new Set([...cases, ...needClip].map((c) => c.id)).size, cases.length + needClip.length);

@@ -1,7 +1,7 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readPieces, speak } from '../longread.js';
+import { readPieces, speak } from '../lib/longread.js';
 import { shuffle } from './snippets.js';
 
 const BUDGET = 200; // requests over all runs, retries included

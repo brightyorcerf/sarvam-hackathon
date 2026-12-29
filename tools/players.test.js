@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nameOf, sortPlays } from './api/_play.js';
+import { nameOf, sortPlays } from '../api/_play.js';
 import { anonymous, gap, results, sentences } from './players.js';
-import { wilson } from './study/analyse.js';
+import { wilson } from '../study/analyse.js';
 
 const round = (line, version, answer) => ({ line, version, answer, replays: 0 });
 // wrong: how many of the two broken and the two repaired clips fool this person

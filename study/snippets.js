@@ -2,7 +2,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readWav, writeWav } from '../longread.js';
+import { readWav, writeWav } from '../lib/longread.js';
 
 const SECONDS = 12;
 

@@ -1,13 +1,13 @@
 // Records the 13 lines the new voice got wrong on Sarvam's two public voices, with the text clean-up switch (enable_preprocessing) on and off.
-// Usage: node --env-file=.env fair.js [how many lines]   Clips are cached, so a rerun only pays for new ones. Any error stops the run.
+// Usage: node --env-file=.env bench/fair.js [how many lines]   Clips are cached, so a rerun only pays for new ones. Any error stops the run.
 import { appendFile, mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { judge } from './bench.js';
-import { checkFacts } from './facts.js';
-import { mayAsk } from './hunt.js';
-import { readWav } from './longread.js';
-import { sarvam } from './talk.js';
-import { transcribe } from './words.js';
+import { checkFacts } from '../lib/facts.js';
+import { mayAsk } from '../hunt/hunt.js';
+import { readWav } from '../lib/longread.js';
+import { sarvam } from '../lib/talk.js';
+import { transcribe } from '../lib/words.js';
 
 const DIR = 'out/fair', BOOK = `${DIR}/clips.json`, LEDGER = 'out/hunt/requests.log', MOST = 45, LISTENS = 2;
 export const SETTINGS = {

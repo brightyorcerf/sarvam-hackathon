@@ -38,7 +38,7 @@ Text changes pitch and pace: a question or a list does not sound like a plain st
 
 Measure loudness (dB), pitch (semitones) and pace (% of the median).
 - **Trend.** For each piece, take (A minus B) against (its place in A minus its place in B) and fit a line. Slope x (pieces - 1) is the drift over one pass. Get a 98% interval by resampling pieces 10,000 times. 98% because there are three measures. The control paragraph against time must point the same way.
-- **Outliers.** A piece is odd if A minus B is more than 3.5 robust spreads from the median difference. Compare the current flags from `longread.js` with this.
+- **Outliers.** A piece is odd if A minus B is more than 3.5 robust spreads from the median difference. Compare the current flags from `lib/longread.js` with this.
 - **Joins.** Change in loudness and pitch from the last 3 s of one piece to the first 3 s of the next, against the same change across the longest pause inside each piece.
 - **Listening.** 20 blind snippets, 10 flagged and 10 not, scored with Fisher's exact test. "Can't tell" counts as not hearing a problem.
 
@@ -63,7 +63,7 @@ The pilot only checks the method and estimates the spread. It has too few pieces
 
 ## Needed before the run
 
-- Done: `longread.js` saves each clip's WAV name and can make a new take of the same text.
+- Done: `lib/longread.js` saves each clip's WAV name and can make a new take of the same text.
 - Done for repeat takes only: `run.js` and `analyse.js` (see the last section). The pass A and pass B trend test and the joins test are not written yet.
 - The pilot may flag too few joins for 20 snippets. `snippets.js` then makes a smaller balanced set and says so.
 

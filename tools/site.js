@@ -1,12 +1,12 @@
 // Builds the data and the small clips behind the front page (web/home/) from the benchmark results. Spends nothing.
-// Usage: node --env-file=.env site.js   (needs ffmpeg and the recordings in out/)
+// Usage: node --env-file=.env tools/site.js   (needs ffmpeg and the recordings in out/)
 import { execFile } from 'node:child_process';
 import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { plantedScore } from './bench.js';
-import { checkFacts } from './facts.js';
+import { plantedScore } from '../bench/bench.js';
+import { checkFacts } from '../lib/facts.js';
 
 const HOME = 'web/home';
 // What we ask Sarvam to change, and the benchmark lines each request would repair.

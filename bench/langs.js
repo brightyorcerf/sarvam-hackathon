@@ -1,14 +1,14 @@
 // The 11-language test: ten everyday lines in each language, judged by plain rules from transcripts.
-// Usage: node --env-file=.env langs.js [how many cells]   Clips are cached, so a rerun only pays for new ones. A full run writes the result files.
+// Usage: node --env-file=.env bench/langs.js [how many cells]   Clips are cached, so a rerun only pays for new ones. A full run writes the result files.
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { appendFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { mayAsk } from './hunt.js';
-import { readWav, speak } from './longread.js';
-import { sarvam } from './talk.js';
-import { transcribe } from './words.js';
+import { mayAsk } from '../hunt/hunt.js';
+import { readWav, speak } from '../lib/longread.js';
+import { sarvam } from '../lib/talk.js';
+import { transcribe } from '../lib/words.js';
 
 const DIR = 'out/hunt', LEDGER = `${DIR}/requests.log`, HEARD = 'out/langs.heard.json', MOST = 350, AT_ONCE = 2;
 

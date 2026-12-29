@@ -3,9 +3,9 @@ import { createHash } from 'node:crypto';
 import { appendFile, mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { mayAsk } from './hunt.js';
-import { speak } from './longread.js';
-import { transcribe } from './words.js';
+import { mayAsk } from '../hunt/hunt.js';
+import { speak } from '../lib/longread.js';
+import { transcribe } from '../lib/words.js';
 
 const CLIPS = 'out/hunt', LEDGER = `${CLIPS}/requests.log`; // shared with hunt.js, so old clips are reused and its caps count our requests too
 const OUT = 'out/lines', LISTENS = `${OUT}/listens.log`, MAX_LISTENS = 600; // listening requests, all runs together
@@ -177,7 +177,7 @@ count();
 document.querySelector('button').onclick = () => make('a', { download: store + '.json', href: URL.createObjectURL(new Blob([JSON.stringify(answers, null, 1)])) }).click();
 </script></html>`;
 
-const USAGE = `Usage: node --env-file=.env bench.js <stage> [--spend <most requests>] [--first40] [--run <name>] [--model <id>]
+const USAGE = `Usage: node --env-file=.env bench/bench.js <stage> [--spend <most requests>] [--first40] [--run <name>] [--model <id>]
   typed | spelled | mended | public | planted   make the clips. Without --spend they only print what they would use.
   check                                         listens again to every recording that is not clearly right, also needs --spend
   sheet [--second]                              writes the listening sheet
@@ -370,7 +370,7 @@ export async function main(argv, { checkFacts, mend }) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const [{ checkFacts }, { mend }] = await Promise.all([import('./facts.js'), import('./mend.js')]);
+    const [{ checkFacts }, { mend }] = await Promise.all([import('../lib/facts.js'), import('../lib/mend.js')]);
     process.exitCode = await main(process.argv.slice(2), { checkFacts, mend });
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

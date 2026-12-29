@@ -2,9 +2,9 @@
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { CLOSES, countPlays, isFooled, sortPlays } from './api/_play.js';
-import { hasStore, store } from './api/_store.js';
-import { wilson } from './study/analyse.js';
+import { CLOSES, countPlays, isFooled, sortPlays } from '../api/_play.js';
+import { hasStore, store } from '../api/_store.js';
+import { wilson } from '../study/analyse.js';
 
 const FEWEST = 15;
 const sum = (list) => list.reduce((a, b) => a + b, 0);
@@ -49,7 +49,7 @@ export const anonymous = (games) => `${games.map(({ lang, rounds }) => JSON.stri
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values } = parseArgs({ options: { save: { type: 'string' } } });
   if (!hasStore()) {
-    console.error('Usage: node --env-file=<file with BLOB_READ_WRITE_TOKEN> players.js [--save players.jsonl]');
+    console.error('Usage: node --env-file=<file with BLOB_READ_WRITE_TOKEN> tools/players.js [--save players.jsonl]');
     process.exit(1);
   }
   const { games, late, again } = sortPlays(await store.list('play/'));

@@ -109,7 +109,7 @@ The problem needs a voice to test, an ear that doesn't "help", and something to 
 | **Saaras v4**, `transcribe` mode | Second opinion when the first isn't clearly right | One mishearing must never become a "bug" |
 | **Bulbul v3** | Reads the lines the new voice failed | Shows what the older voice already does better |
 | **Bulbul v4 Flash** | Reads some of those lines too | Shows whether the public voice shares the problem |
-| **Sarvam 105B Conversations** | Thinks up the replies in `talk.js`, our day 1 voice loop | Not part of the results. It's where we first got the models talking |
+| **Sarvam 105B Conversations** | Thinks up the replies in `lib/talk.js`, our day 1 voice loop | Not part of the results. It's where we first got the models talking |
 
 ## The machine
 
@@ -125,9 +125,9 @@ flowchart LR
     K --> M["🩹 write a rule"]
 ```
 
-- **Check** (`facts.js`). Plain code compares meaning, not spelling: "₹1,000" and "एक हज़ार रुपये" are the same fact. No AI marks the homework.
-- **Shrink** (`shrink.js`). Remove words until the bug stops, and what's left is the culprit. `O-` fails completely on its own.
-- **Mend** (`mend.js`). Under 70 lines of text rules, frozen before the benchmark ran. They repaired **8 of the 13** and broke **none**.
+- **Check** (`lib/facts.js`). Plain code compares meaning, not spelling: "₹1,000" and "एक हज़ार रुपये" are the same fact. No AI marks the homework.
+- **Shrink** (`hunt/shrink.js`). Remove words until the bug stops, and what's left is the culprit. `O-` fails completely on its own.
+- **Mend** (`lib/mend.js`). Under 70 lines of text rules, frozen before the benchmark ran. They repaired **8 of the 13** and broke **none**.
 - **Listen.** A person heard 141 of the 266 benchmark recordings, including every one the code called wrong. If the ear and the code disagree, the ear wins.
 
 **But who checks the checker?** We planted 34 mistakes, clips that say something different from their text. It caught all 34, after one of them exposed a flaw that we fixed.
@@ -153,9 +153,9 @@ npx serve web                   # open /home/. Serve only web/, never the main f
 To make your own recordings, copy `.env.example` to `.env`, then add your Sarvam key and the ID of the model to test. Git ignores `.env`, so your key stays with you.
 
 ```sh
-node --env-file=.env bench.js typed              # shows the cost, and spends nothing
-node --env-file=.env bench.js typed --spend 240  # records, at most 240 requests
-node bench.js compare old.json new.json          # fails if a medicine or money line got worse
+node --env-file=.env bench/bench.js typed              # shows the cost, and spends nothing
+node --env-file=.env bench/bench.js typed --spend 240  # records, at most 240 requests
+node bench/bench.js compare old.json new.json          # fails if a medicine or money line got worse
 ```
 
 Got a new model? That last command tells you if it got better or worse. Clips are saved, so nothing is paid for twice. More in [bench/FORMAT.md](bench/FORMAT.md).
@@ -167,11 +167,13 @@ Got a new model? That last command tells you if it got better or worse. Clips ar
 |---|---|
 | `web/home/` | The results page, with every line, language and bug |
 | `web/bugs/` | 26 bugs with clips, requests and request IDs |
-| `bench/`, `bench.js` | The 60 lines, [the rules](bench/RULES.md) we published before recording, and all results |
-| `langs.js`, `bench/langs.json` | The 11-language test |
-| `fair.js` | The same failed lines on the older voices |
+| `bench/` | The benchmark, on all voices: the 60 lines, [the rules](bench/RULES.md) we published before recording, and all results |
+| `bench/langs.js`, `bench/langs.json` | The 11-language test |
+| `hunt/` | The bug hunt: record, repeat, shrink to the trigger, and build the bug list |
+| `lib/` | Shared parts: speaking, listening, checking facts, and the text fixer |
+| `tools/` | Builds the results page, and counts the game |
 | `web/play/` | The game. Voting closed with 2 finished games. We had said we need 15, so we claim nothing from it |
 | `web/index.html` | Our first version: three bugs, played by puppets |
-| `longread.js`, `study/` | Our first test: does the voice stay steady through a 40-minute reading? In 180 clips, none broke and none skipped a word |
+| `lib/longread.js`, `study/` | Our first test: does the voice stay steady through a 40-minute reading? In 180 clips, none broke and none skipped a word |
 
 </details>

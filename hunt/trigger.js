@@ -1,16 +1,16 @@
 // Finds the piece of a line that breaks the voice: words fall away while a listed fact is still lost.
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { checkFacts } from './facts.js';
+import { checkFacts } from '../lib/facts.js';
 import { mayAsk } from './hunt.js';
-import { readWav, speak } from './longread.js';
+import { readWav, speak } from '../lib/longread.js';
 import { shrink } from './shrink.js';
-import { inspect } from './study/analyse.js';
-import { transcribe } from './words.js';
+import { inspect } from '../study/analyse.js';
+import { transcribe } from '../lib/words.js';
 
 const DIR = 'out/hunt', LEDGER = `${DIR}/requests.log`, WHO = 'trigger';
 const [file] = process.argv.slice(2);
 if (!file || !process.env.SARVAM_API_KEY || !process.env.TTS_MODEL) {
-  console.error('Usage: node --env-file=.env trigger.js <lines.json>   lines: [{ id, typed, lang, speaker, facts }], each with the one fact that gets lost');
+  console.error('Usage: node --env-file=.env hunt/trigger.js <lines.json>   lines: [{ id, typed, lang, speaker, facts }], each with the one fact that gets lost');
   process.exit(1);
 }
 await mkdir(DIR, { recursive: true });

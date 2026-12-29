@@ -8,21 +8,21 @@ Run them from the repo's main folder, in this order. Add `--first40` to **every*
 
 | Command | What it does | Paid |
 |---|---|---|
-| `node --env-file=.env bench.js planted` | Tests the checker with planted mistakes. The saved ones are free, four need a new clip | 4 clips |
-| `node --env-file=.env bench.js typed` | Every line as typed, twice | yes |
-| `node --env-file=.env bench.js spelled` | Every line spelled out, twice | yes |
-| `node --env-file=.env bench.js mended` | The fixed text, twice, only for lines the fixer changes | yes |
-| `node --env-file=.env bench.js check` | Listens a second time, in another mode, to every recording that isn't clearly right | listening only |
-| `node --env-file=.env bench.js public` | The public voice: each line once as typed and once spelled out | yes |
-| `node --env-file=.env bench.js check --run public` | The second listen for the public voice | listening only |
-| `node bench.js sheet` | A page with the recordings the first listener has to hear | free |
-| `node bench.js sheet --second` | The same for the second listener, 40 recordings from that pile | free |
-| `node bench.js report --ears first.json --ears second.json` | The score. The listeners' answers win over the code | free |
-| `node bench.js report --run public` | The public voice's own table | free |
+| `node --env-file=.env bench/bench.js planted` | Tests the checker with planted mistakes. The saved ones are free, four need a new clip | 4 clips |
+| `node --env-file=.env bench/bench.js typed` | Every line as typed, twice | yes |
+| `node --env-file=.env bench/bench.js spelled` | Every line spelled out, twice | yes |
+| `node --env-file=.env bench/bench.js mended` | The fixed text, twice, only for lines the fixer changes | yes |
+| `node --env-file=.env bench/bench.js check` | Listens a second time, in another mode, to every recording that isn't clearly right | listening only |
+| `node --env-file=.env bench/bench.js public` | The public voice: each line once as typed and once spelled out | yes |
+| `node --env-file=.env bench/bench.js check --run public` | The second listen for the public voice | listening only |
+| `node bench/bench.js sheet` | A page with the recordings the first listener has to hear | free |
+| `node bench/bench.js sheet --second` | The same for the second listener, 40 recordings from that pile | free |
+| `node bench/bench.js report --ears first.json --ears second.json` | The score. The listeners' answers win over the code | free |
+| `node bench/bench.js report --run public` | The public voice's own table | free |
 
 - **Nothing is paid without `--spend <number>`.** Without it, a command only prints the clips, characters and requests it would use. The number is the most requests this one command may send, retries included.
 - Recording and listening are separate requests, and both cost credits. Prices aren't in the code, so check the balance after a small first run.
-- Speech requests also count against the caps in `hunt.js`: 450 for this script and 1,500 for everything together. Listening has its own cap of 600.
+- Speech requests also count against the caps in `hunt/hunt.js`: 450 for this script and 1,500 for everything together. Listening has its own cap of 600.
 - If the credits or a limit run out, the command stops and keeps what it has. Run the same command again later: saved clips and transcripts are never paid for twice.
 - A failed request is sent again up to three times, over all runs together. After that the line is left out and named. Refusals because the account is out of credits don't count as failures. A request that timed out may still have been billed, and we can't see that.
 - The model's name comes from `TTS_MODEL` and `PUBLIC_MODEL`, or from `--model`. It is never written to a file or printed.
@@ -42,10 +42,10 @@ If we find our own mistake in a line, name it with `--left-out reasons.json`, a 
 ## Comparing a new model
 
 ```
-TTS_MODEL=<new model> node --env-file=.env bench.js typed --run next --spend 300
-TTS_MODEL=<new model> node --env-file=.env bench.js check --run next --spend 120
-node bench.js report --run next
-node bench.js compare out/lines/new-results.json out/lines/next-results.json
+TTS_MODEL=<new model> node --env-file=.env bench/bench.js typed --run next --spend 300
+TTS_MODEL=<new model> node --env-file=.env bench/bench.js check --run next --spend 120
+node bench/bench.js report --run next
+node bench/bench.js compare out/lines/new-results.json out/lines/next-results.json
 ```
 
 `compare` looks at the lines as typed. A line is worse if any fact is lost in more recordings than before.
