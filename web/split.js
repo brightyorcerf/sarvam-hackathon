@@ -1,3 +1,6 @@
+// Sarvam says od-IN for Odia. Browsers and screen readers know it as "or".
+export const langOf = (code) => (code.startsWith('od') ? 'or' : code.slice(0, 2));
+
 // Splits a line into [before, the part that differs from the other line, after]. Full stops, commas and joiners don't count.
 export function split(text, other) {
   const words = text.split(' '), others = other.split(' '), key = (w) => w?.replace(/[.,।?!\u200c\u200d]/g, '').toLowerCase();

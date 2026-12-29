@@ -38,7 +38,7 @@ async function goFlat() {
 async function pickStage() {
   if (new URLSearchParams(location.search).get('flat') === '1') return flat();
   // The labels are painted into the picture, so their fonts have to be here first.
-  const fonts = Promise.race([Promise.all([['700 20px Figtree', '5-10'], ['700 20px Mukta', 'रु₹']].map(f => document.fonts.load(...f))), wait(2500)]).catch(() => {});
+  const fonts = Promise.race([Promise.all([['700 20px "Anek Latin"', '5-10₹'], ['700 20px "Anek Devanagari"', 'रु']].map(f => document.fonts.load(...f))), wait(2500)]).catch(() => {});
   const under = () => (document.body.dataset.step === 'play' ? $('front').offsetHeight + $('picture').clientHeight - innerHeight : 0);
   const full = Promise.all([import('./stage.js'), fonts]).then(([m]) => m.createStage($('picture'), { calm, under }));
   try {
@@ -51,13 +51,6 @@ async function pickStage() {
     return flat();
   }
 }
-document.querySelector('h1').append(...[...'Why\u00a0it\u00a0slips'].map((letter, i, all) => {
-  const span = document.createElement('span');
-  span.textContent = letter;
-  span.style.setProperty('--i', i);
-  if (i === all.length - 1) span.className = 'loose';
-  return span;
-}));
 addEventListener('resize', () => stage?.resize());
 
 const warm = act => act && [act.wrong, act.right, shrinking(act)].forEach(clip => clip?.file && sound.load(clip.file).catch(() => {}));

@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Why it slips: where an AI voice loses your meaning</title>
 <meta name="description" content="A bug report on Sarvam's latest TTS model, played by puppets. Each string is a fact. Watch it snap when the voice loses it, and see what to fix.">
-<meta name="theme-color" content="#12132a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 0v13M26 0v9M16 0v12' stroke='%23bfcbfb' stroke-width='2'/><circle cx='16' cy='18' r='10' fill='%23ff7a18'/><path d='M12 21h8' stroke='%23fff4e2' stroke-width='3'/></svg>">
+<meta name="theme-color" content="#f7a91b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c92a16' d='M0 0h32v32H0z'/><path d='M8 0v14M24 0v14M16 0v12' stroke='%23fbf8f0' stroke-width='1.6'/><circle cx='16' cy='20' r='8' fill='%23f7a91b'/><path d='M12.5 23h7' stroke='%231c1512' stroke-width='2.4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Mukta:wght@600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="play/play.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/" } }</script>
 <script type="module" src="main.js"></script>
@@ -41,13 +43,13 @@
 </section>
 
 <main id="poster" class="card">
-  <h1 aria-label="Why it slips"></h1>
-  <p class="over"><svg class="curl" viewBox="0 0 90 28" aria-hidden="true"><path d="M2 25H66C80 25 88 17 86 9C84 2 74 2 73 9C73 14 79 15 81 11M64 22C58 14 50 10 42 11M52 22C45 16 36 15 27 18M66 19C64 11 59 6 53 4"/></svg>A bug report for Sarvam's latest TTS model</p>
+  <h1>Why it slips</h1>
+  <p class="over">A bug report for Sarvam's latest TTS model</p>
   <p class="line">An AI voice can sound perfect and still say the wrong thing.</p>
   <p class="more">Here the voice is a puppet, and every fact in your message is a string. When the voice loses a fact, its string snaps.</p>
   <div class="actions">
     <button id="play" class="big" type="button">Watch three bugs</button>
-    <a class="quiet" href="play/">Play the game</a>
+    <a class="quiet" href="/home/">See the results</a>
   </div>
   <p id="trouble" role="alert"></p>
   <p class="small">About 90 seconds, with sound. Every clip is the model's own output.</p>
@@ -55,7 +57,7 @@
 </main>
 
 <section id="end" class="card" aria-label="The end">
-  <p class="over"><svg class="curl" viewBox="0 0 90 28" aria-hidden="true"><path d="M2 25H66C80 25 88 17 86 9C84 2 74 2 73 9C73 14 79 15 81 11M64 22C58 14 50 10 42 11M52 22C45 16 36 15 27 18M66 19C64 11 59 6 53 4"/></svg>Three requests, and the test behind them</p>
+  <p class="over">Three requests, and the test behind them</p>
   <h2>The voice can say all of these. The reading gets in the way.</h2>
   <ul id="asks"></ul>
   <ul id="score" hidden></ul>

@@ -62,7 +62,7 @@ footer { margin-top: 40px; padding: 30px var(--edge) 48px; border-top: 5px solid
   <p>All voices are AI-made. Not made by Sarvam.</p>
 </footer>
 <script type="module">
-import { broke } from '/split.js';
+import { broke, langOf } from '/split.js';
 import { parts } from '/rules.js';
 
 const make = (tag, text, parent, className = '') => { const el = document.createElement(tag); el.textContent = text; if (className) el.className = className; parent?.append(el); return el; };
@@ -97,7 +97,7 @@ try {
   for (const bug of await reply.json()) {
     const link = make('a', bug.title, make('li', '', document.getElementById('contents')), bug.harm);
     link.href = `#${bug.id}`;
-    const row = make('article', '', list), lang = bug.request.language_code.slice(0, 2), [sent, said] = broke(bug);
+    const row = make('article', '', list), lang = langOf(bug.request.language_code), [sent, said] = broke(bug);
     row.id = bug.id;
 
     const about = make('div', '', row);

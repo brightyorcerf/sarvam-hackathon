@@ -60,7 +60,7 @@ export function load(url) {
   }
   return loaded.get(url);
 }
-export function decode(bytes) {
+function decode(bytes) {
   setup();
   return ctx.decodeAudioData(bytes);
 }

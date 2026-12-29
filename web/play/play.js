@@ -35,7 +35,7 @@ async function goFlat() {
 const started = click('play');
 async function pickStage() {
   if (query.get('flat') === '1') return flat();
-  const fonts = Promise.race([document.fonts.load('700 20px Figtree', '5'), wait(2500)]).catch(() => {});
+  const fonts = Promise.race([document.fonts.load('700 20px "Anek Latin"', '5'), wait(2500)]).catch(() => {});
   const under = () => (document.body.dataset.step === 'play' ? $('front').offsetHeight + $('picture').clientHeight - innerHeight : 0);
   const full = Promise.all([import('../stage.js'), fonts]).then(([m]) => m.createStage($('picture'), { calm, under }));
   try {
