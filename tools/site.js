@@ -10,7 +10,7 @@ import { checkFacts } from '../lib/facts.js';
 
 const HOME = 'web/home';
 // What we ask Sarvam to change, and the benchmark lines each request would repair.
-export const FIXES = [
+const FIXES = [
   { id: 'range', ask: 'Read a dash between two numbers as “to”, “से” or the same word in each language.', lines: ['range-03', 'range-04', 'range-05', 'range-06', 'range-07'] },
   { id: 'lakh', ask: 'Read L as lakh after money, and as litre after a volume.', lines: ['lakh-04', 'lakh-07', 'unit-06'] },
   { id: 'half', ask: 'Say morning or evening for AM and PM, such as सुबह or शाम in Hindi.', lines: ['time-05', 'time-06'] },

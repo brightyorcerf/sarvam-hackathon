@@ -29,7 +29,7 @@ function readRound(round, lang) {
 }
 
 // Returns only the parts we keep, or null if this is not one finished game.
-export function readPlay(body) {
+function readPlay(body) {
   const { id, lang, rounds: played } = body ?? {};
   if (typeof id !== 'string' || !UUID.test(id) || !['en-IN', 'hi-IN'].includes(lang) || !Array.isArray(played) || played.length !== 4) return null;
   const kept = played.map((r) => readRound(r, lang));

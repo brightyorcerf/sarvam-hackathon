@@ -56,7 +56,7 @@ export const judgeTake = (heard) => (heard.includes(true) ? 'right' : heard.leng
 export const judgeCell = ([a, b]) => (a === b ? a : [a, b].includes('unsure') ? 'unsure' : 'unsteady');
 
 // What a recording says, in English. "text" is the exact transcript, for the slips that vary.
-export function inEnglish({ id, english }, state, text) {
+function inEnglish({ id, english }, state, text) {
   if (state === 'right') return english;
   if (state !== 'wrong') return 'Not clear';
   const words = plain(text), ell = new RegExp(` (?:${LOAN.ell.split('|').map((w) => fold(w.replace('$', '')) + (w.endsWith('$') ? '(?= )' : '')).join('|')})`);

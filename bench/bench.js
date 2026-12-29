@@ -59,7 +59,7 @@ async function lock() {
   return () => rm(path, { force: true });
 }
 
-export function checkLines(lines) {
+function checkLines(lines) {
   if (!Array.isArray(lines) || !lines.length) throw new Error('There are no lines');
   if (new Set(lines.map((l) => l.id)).size !== lines.length) throw new Error('Two lines have the same id');
   for (const l of lines) {
