@@ -136,10 +136,10 @@ flowchart LR
 
 No login. Open **[bulbul-says.vercel.app](https://bulbul-says.vercel.app)** with the sound on.
 
-1. Press **Hear a mistake**, and watch a puppet do exactly what it was told.
-2. Pick any box in the language grid. Try your own language first.
-3. Open a bug to hear the mistake beside its fix, with the request to repeat it.
-4. Think you'd catch these by ear? [Play the two-minute game](https://bulbul-says.vercel.app/play/).
+1. Press **Hear the mistake**. The line on the stage slips as the voice does, and a puppet does exactly what it was told.
+2. Pick any box in the language grid. Each one shows what the voice said, in that script. Try your own language first.
+3. Hear any mistake beside its fix. The [bug page](https://bulbul-says.vercel.app/bugs/) has the request to repeat each one.
+4. Think you'd catch these by ear? [Play the two-minute game](https://bulbul-says.vercel.app/play/), or [watch three bugs acted out](https://bulbul-says.vercel.app/index.html).
 
 ## Run it yourself
 
@@ -173,7 +173,8 @@ Got a new model? That last command tells you if it got better or worse. Clips ar
 | `lib/` | Shared parts: speaking, listening, checking facts, and the text fixer |
 | `tools/` | Builds the results page, and counts the game |
 | `web/play/` | The game. Voting closed with 2 finished games. We had said we need 15, so we claim nothing from it |
-| `web/index.html` | Our first version: three bugs, played by puppets |
+| `web/index.html` | Why it slips: three bugs, acted out from the text to the fix |
+| `web/stage/` | The 3D puppets and their theatre. `web/flat.js` is the 2D backup for when 3D fails |
 | `lib/longread.js`, `study/` | Our first test: does the voice stay steady through a 40-minute reading? In 180 clips, none broke and none skipped a word |
 
 </details>
