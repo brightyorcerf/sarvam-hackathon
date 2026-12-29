@@ -175,23 +175,3 @@ Got a new model? That last command tells you if it got better or worse. Clips ar
 | `longread.js`, `study/` | Our first test: does the voice stay steady through a 40-minute reading? In 180 clips, none broke and none skipped a word |
 
 </details>
-
-## Where we could be wrong
-
-A good result should come with a list of ways to attack it. Here's ours:
-
-- **One person listened, and that person built this.**
-- **A person has heard 12 of the 26 bugs.** Code judged the other 14, and the whole language grid.
-- **No native speaker has checked our sentences**, and each language pattern is one sentence in one voice.
-- **We picked the lines.** 13 of 59 describes this set, not all speech.
-- **The older voices were recorded once per line**, only where the new one failed. That doesn't make them better overall.
-
-The [report](REPORT.md#what-to-be-careful-about) has the full list.
-
-## Standing on shoulders
-
-Other testers reported 19 of our 26 bugs first, or something very close: [vaani-bench](https://github.com/ATREAY/vaani-bench), [vox-trace](https://github.com/kBrutal/vox-trace) and [Anomaly](https://github.com/srishtipandey1/Anomaly). We recorded and measured each one ourselves, and every bug says who was first. For the other 7, we found no earlier report.
-
----
-
-*The next time a voice reads you a number, listen for the "to".*
