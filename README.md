@@ -1,6 +1,6 @@
 # Bulbul Says
 
-**Sarvam's latest TTS model misread 65 of 66 everyday patterns across 11 languages. Spell the same text out, and all 65 come out right.** So the voice can speak. It trips on *reading*: `5-10 ml` becomes "five one zero ml", `O-` blood becomes "O blood", and `.5 mg` becomes "five milligram", ten times the dose.
+**We gave Sarvam's latest TTS model 6 everyday patterns in 11 languages. It misread 65 of 66. Spell the same text out, and all 65 come out right.** So the voice can speak. It trips on *reading*: `5-10 ml` becomes "five one zero ml", `O-` blood becomes "O blood", and `.5 mg` becomes "five milligram", ten times the dose.
 
 **26 repeatable bugs · 24 tested fixes · clips and request IDs for every one · one clear request: turn symbols into words before the voice speaks, in all 11 languages.**
 
