@@ -27,7 +27,7 @@ Built solo for the Sarvam Year-End Hackathon, Beta Testers track.
 | **The language test** (`langs.js`, `bench/langs.json`) | 10 patterns in 11 languages, with ordinary text as a control, and the older voices on what failed |
 | **The bug page** (`web/bugs/`) | 26 bugs with clips, exact requests, request IDs, and a tested fix for 24 of them |
 | **The fixer** (`mend.js`) | Under 70 lines of text rules. It repaired 8 of the 13 and broke none |
-| **The game** (`web/play/`) | Would you notice the mistakes? Two minutes, in English or Hindi. The [rules](web/play/RULES.md) are public |
+| **The game** (`web/play/`) | Would you notice the mistakes? Two minutes, in English or Hindi. The [rules](web/play/RULES.md) are public. Voting closed with 2 finished games. We had said we need 15, so we claim nothing from it |
 
 ## How it works
 
