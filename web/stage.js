@@ -325,6 +325,7 @@ export async function createStage(host, { calm = false, under = () => 0 } = {}) 
       wideness = w; tall = h; facts.px = clamp(Math.min(w, h) * 0.1, 38, 54)
       camera.setViewOffset(w, h, 0, 0, w, full) // also sets the aspect
       wide = camera.aspect >= 1
+      doing.aspect = camera.aspect
       if (doing.on) doing.on.wide = wide
       places()
       const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.25e6 / (w * full))) * scale

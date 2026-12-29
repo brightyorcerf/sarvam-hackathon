@@ -1,4 +1,4 @@
-import { broke, split } from '/split.js';
+import { broke, langOf, split } from '/split.js';
 
 // The front page, as a printed programme. Every number and line comes from lines.json, ../langs.json and ../bugs/bugs.json.
 const $ = (id) => document.getElementById(id);
@@ -44,7 +44,9 @@ async function goFlat() {
   if (acting) stage.act(acting); // the scene starts again, or the swap would leave idle puppets
 }
 function build() {
-  return building ??= import('/stage.js').then((m) => m.createStage($('stage'), { calm }))
+  // The signs are painted into the picture, so their font has to be here first. After 2.5 seconds any font will do.
+  const font = Promise.race([document.fonts.load('700 20px "Anek Latin"', '5'), new Promise((done) => setTimeout(done, 2500))]).catch(() => {});
+  return building ??= Promise.all([import('/stage.js'), font]).then(([m]) => m.createStage($('stage'), { calm }))
     .then((ready) => { full3d = true; $('stage').querySelector('canvas').addEventListener('webglcontextlost', goFlat); return ready; }, flat)
     .then((ready) => { stage = ready; stage.pause?.(!seen); });
 }
@@ -73,7 +75,7 @@ function slip(clip, then) {
 async function show(id, clip) {
   const mine = ++turn, scene = SCENES[id];
   differ($('sent'), clip.sent, clip.said);
-  for (const p of [$('sent'), $('said')]) p.lang = clip.lang.slice(0, 2);
+  for (const p of [$('sent'), $('said')]) p.lang = langOf(clip.lang);
   hear(clip.file, null);
   slip(clip, () => { $('so').textContent = `${scene.so} ${clip.note}`; $('heard').textContent = `The app sends: ${clip.sent} The voice says: ${clip.said}`; });
   await build().catch(() => {}); // without any stage, the still picture and the words remain
@@ -109,7 +111,7 @@ function side(parent, lang, rows, clip, bad, other) {
   rows.forEach(([label, text], i) => {
     make('b', label, box);
     const p = make('p', text, box, bad ? 'bad' : '');
-    p.lang = lang.slice(0, 2);
+    p.lang = langOf(lang);
     if (other && i === rows.length - 1) differ(p, text, other);
   });
   if (clip?.[1]) player(...clip, box, bad ? 'bad' : 'good');
@@ -140,7 +142,7 @@ function wall({ lines, fixes }) {
     for (const l of list.sort((a, b) => rank.indexOf(a.state) - rank.indexOf(b.state))) {
       const li = make('li', '', ul), slip = make('button', '', li, 'slip');
       slip.dataset.state = l.state;
-      make('span', l.typed.text, slip).lang = l.lang.slice(0, 2);
+      make('span', l.typed.text, slip).lang = langOf(l.lang);
       slip.ariaLabel = `${STATE[l.state]}: ${l.typed.text}`;
       slip.onclick = () => openLine(l);
       slips.push([l, li]);
@@ -198,7 +200,7 @@ function languages({ languages: langs, triggers, cells }) {
     for (const lang of langs) {
       const row = make('tr', '', body), th = make('th', '', row);
       th.scope = 'row';
-      make('span', lang.native ?? lang.name, th).lang = lang.code.slice(0, 2);
+      make('span', lang.native ?? lang.name, th).lang = langOf(lang.code);
       if (lang.native && lang.native !== lang.name) make('small', lang.name, th);
       for (const t of triggers) {
         const c = cells[t.id]?.[lang.code], state = old ? c?.older?.v3?.state : c?.state, b = make(state ? 'button' : 'span', '', make('td', '', row), 'cell');
@@ -208,7 +210,7 @@ function languages({ languages: langs, triggers, cells }) {
         b.ariaLabel = `${lang.name}, ${t.text}: ${STATE[state]}`;
         // The words it said, in its own script. They are the texture up close, and the button's label says the rest.
         const words = make('span', split(old ? c.older.v3.said : c.said, c.typed)[1], b);
-        words.lang = lang.code.slice(0, 2);
+        words.lang = langOf(lang.code);
         words.ariaHidden = 'true';
         b.onclick = () => openCell(lang, c);
       }
@@ -244,7 +246,7 @@ function bugs(list) {
   ].join(' ');
   const order = (b) => (LEADS.includes(b.id) ? LEADS.indexOf(b.id) - 10 : rank.indexOf(b.harm));
   for (const bug of [...list].sort((a, b) => order(a) - order(b))) {
-    const star = LEADS.includes(bug.id), row = make('article', '', $('bug-list'), star ? 'bug star' : 'bug'), lang = bug.request.language_code, code = lang.slice(0, 2);
+    const star = LEADS.includes(bug.id), row = make('article', '', $('bug-list'), star ? 'bug star' : 'bug'), lang = bug.request.language_code, code = langOf(lang);
     const about = make('div', '', row, 'about');
     make('h3', bug.title, about);
     const meta = make('p', '', about, 'meta');
@@ -303,3 +305,7 @@ $('go').onclick = () => { if (!shows.length) return; show(...shows[next++ % show
 $('go').onpointerenter = () => import('/stage.js').catch(() => {}); // a head start: the set itself is built on the click
 if (langs.value) languages(langs.value);
 if (found.value) bugs(found.value);
+// The browser looked for the section in the address before the lists above it were here. Late fonts then move it once more.
+const land = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+land();
+document.fonts.ready.then(land);

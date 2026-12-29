@@ -241,7 +241,7 @@ const DOES = {
     const none = m.at === 'none', end = 1 + 0.4 * m.part + 1.4 * m.over, go = none ? 0 : smooth(0.9, end, t), top = -290, line = 0.55, share = none ? 0 : (line * amount) / high;
     const level = 130 * Math.min(1, share) * go, spill = share > 1 ? smooth(0.3, 1, go) : 0, flood = smooth(0.42, 1, m.over) * 210 * smooth(0.3, 1, go), tip = none ? 0 : smooth(0.4, 0.9, t) * (1 - smooth(end, end + 0.3, t)), on = amount > 0 && tip > 0.95;
     const bottle = `<g transform="translate(${mix(40, 112, tip)} ${mix(-215, top - 40, tip)}) rotate(${tip * 112})"><path d="M-12 0H12V30Q34 42 34 62V170H-34V62Q-34 42-12 30Z" fill="#7a2c0c"/><path d="M-34 78H34V140H-34Z" fill="#fff4d8"/><text y="118" font-size="20" fill="#b3122f">SYRUP</text><path d="M-14 0H14V12H-14Z" fill="#f6b73c"/></g>`;
-    const wave = range(41, i => `L${-1000 + i * 50} ${-flood + Math.sin(i * 1.1 + time * 3) * Math.min(9, flood / 6)}`);
+    const wave = range(61, i => `L${-3000 + i * 100} ${-flood + Math.sin(i * 1.1 + time * 3) * Math.min(9, flood / 6)}`);
     return {
       x: -120, y: flood > 60 ? -(flood - 60) * 0.6 : 0,
       face: none ? (t > 0.7 ? 'shrug' : 'calm') : m.over > 0.3 && go > 0.4 ? 'wow' : t < end + 0.3 ? 'pour' : m.at === 'right' ? 'glad' : m.at === 'low' ? 'low' : 'wow',
@@ -250,7 +250,7 @@ const DOES = {
         <path d="M84-284V-152H176V-284" fill="#e8f6ff22" stroke="#eaf6ff" stroke-width="6"/>
         ${spill ? `<path d="M76-288H184V${-288 + 138 * spill}H76Z" fill="#7b2fd6"/><ellipse cx="130" cy="6" rx="${spill * 130}" ry="${spill * 15}" fill="#7b2fd6"/>` : ''}
         ${on ? `<path d="M${126 - 5 - m.over * 6} ${top - 36}H${126 + 5 + m.over * 6}V${-152 - level}H${126 - 5 - m.over * 6}Z" fill="#7b2fd6"/>` : ''}${flood > 1 && t > end + 0.3 ? '' : bottle}
-        ${flood > 1 ? `<path d="M-1000 60${wave}L1000 60Z" fill="#7b2fd6" opacity=".86"/><g transform="translate(212 ${-flood + Math.sin(time * 3) * 6}) rotate(${Math.sin(time * 2.4) * 6})" fill="#ffc81e"><ellipse rx="44" ry="25"/><circle cx="28" cy="-34" r="22"/><path d="M48-38L70-30L48-24Z" fill="#f0641e"/><circle cx="34" cy="-39" r="4" fill="#140a0c"/></g>` : ''}`,
+        ${flood > 1 ? `<path d="M-3000 60${wave}L3000 60Z" fill="#7b2fd6" opacity=".86"/><g transform="translate(212 ${-flood + Math.sin(time * 3) * 6}) rotate(${Math.sin(time * 2.4) * 6})" fill="#ffc81e"><ellipse rx="44" ry="25"/><circle cx="28" cy="-34" r="22"/><path d="M48-38L70-30L48-24Z" fill="#f0641e"/><circle cx="34" cy="-39" r="4" fill="#140a0c"/></g>` : ''}`,
     };
   },
   wait(m, { amount, unit, low, high }, t, time) {
@@ -307,9 +307,9 @@ const DOER = { pour: 'dadi', wait: 'papa', pay: 'mummy', board: 'dadi' };
 
 const CSS = `.flat{position:absolute;inset:0;overflow:hidden;background:#083a3e}.flat svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .flat .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0000 45%,#1a0310b3)}
-  .flat .does{font-family:Figtree,Mukta,sans-serif;font-weight:800;text-anchor:middle}
-  .flat .tags{font:700 46px Mukta,sans-serif;text-anchor:middle;transition:opacity .3s}.flat:has(.words span) .tags{opacity:.12}
-  .flat .words{position:absolute;inset:14% 6% auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font:700 clamp(30px,5vw,68px)/1.2 Mukta,sans-serif}
+  .flat .does{font-family:'Anek Latin','Anek Devanagari',sans-serif;font-weight:800;text-anchor:middle}
+  .flat .tags{font:700 46px 'Anek Latin','Anek Devanagari',sans-serif;text-anchor:middle;transition:opacity .3s}.flat:has(.words span) .tags{opacity:.12}
+  .flat .words{position:absolute;inset:14% 6% auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font:700 clamp(30px,5vw,68px)/1.2 'Anek Latin','Anek Devanagari',sans-serif}
   .flat .words span{padding:2px 16px;background:#fff0c9;color:#35101b;border-radius:4px;box-shadow:0 6px 16px #0008;transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .7s}
   .flat .words .good{background:#0b7d50;color:#fff}
   .flat .words .gone{transform:translateY(60vh) rotate(24deg);opacity:0}`;

@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 export { THREE }
-export const GOLD = '#f0b040'
+const GOLD = '#f0b040'
 
 export function canvas(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h

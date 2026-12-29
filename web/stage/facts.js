@@ -3,7 +3,7 @@ import { Strings } from './props.js'
 import { Spring, clamp, mix, smooth, pieces } from './motion.js'
 
 const { sin, cos, max, min } = Math
-const FONT = '"Figtree", "Mukta", "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif'
+const FONT = '"Anek Latin", "Anek Devanagari", "Nirmala UI", system-ui, sans-serif'
 const LOOK = {
   held: { card: '#fff1cf', ink: '#2a0714', edge: '#c97f0c', thread: '#ffb81f' },
   lost: { card: '#cf1322', ink: '#ffffff', edge: '#ffc4b8', thread: '#ff4030' },

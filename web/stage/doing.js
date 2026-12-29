@@ -4,7 +4,7 @@ import { clamp, measure, mix, money, saying, smooth } from './motion.js'
 
 const { PI, sin, cos, min, max, round, floor } = Math
 export const LONG = 4.2 // seconds for one answer
-const FONT = '"Figtree", "Mukta", "Nirmala UI", system-ui, sans-serif'
+const FONT = '"Anek Latin", "Anek Devanagari", "Nirmala UI", system-ui, sans-serif'
 const O = new THREE.Object3D(), SHUT = new THREE.Matrix4().makeScale(0, 0, 0)
 const put = (mesh, i, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => { O.position.set(x, y, z); O.rotation.set(rx, ry, rz); O.scale.set(sx, sy, sz); O.updateMatrix(); mesh.setMatrixAt(i, O.matrix) }
 const many = (geometry, material, n) => { const m = new THREE.InstancedMesh(geometry, material, n); m.frustumCulled = false; for (let i = 0; i < n; i++) m.setMatrixAt(i, SHUT); return m }
@@ -373,7 +373,7 @@ export class Doing {
   /** Where everyone stands: the one who acts near the middle, the others at the sides. */
   spot(p) {
     const k = this.kind; if (p.name === k.who) return k.stand
-    const [x, z] = k.crowd ?? [2.55, 0.5], left = p.name === 'mummy' || p.name === 'papa' && k.who === 'mummy'
+    const [far, z] = k.crowd ?? [2.55, 0.5], x = this.aspect >= 1 ? min(far, k.cam.wide[3] * this.aspect / 2 - 0.58) : far, left = p.name === 'mummy' || p.name === 'papa' && k.who === 'mummy'
     return [left ? -x : x, z]
   }
   step(dt) { if (this.on) this.t += dt }

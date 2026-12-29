@@ -33,11 +33,13 @@
 
 <section id="scene" aria-label="One mistake, acted out">
   <p class="surtitle" id="top-line"><b>The app sends</b><span id="sent">Take <mark>5-10</mark> ml twice a day.</span></p>
-  <div id="stage"><img id="still" src="/home/puppets.jpg" alt="Three string puppets on a stage. One pours a whole bottle of syrup under a sign that says 510 ml, and purple syrup floods the room." width="1800" height="640"></div>
+  <div id="stage"><picture><source media="(max-width: 700px)" srcset="/home/puppets-phone.jpg" width="780" height="608"><img id="still" src="/home/puppets.jpg" alt="Three string puppets on a stage. One pours a whole bottle of syrup under a sign that says 510 ml, and purple syrup floods the room." width="1800" height="952"></picture></div>
+  <div id="low">
   <p class="surtitle" id="low-line"><b>The voice says</b><span id="said">Take <mark>five one zero</mark> ml twice a day.</span></p>
   <div id="cue">
     <button id="go" class="block play" type="button">Hear the mistake</button>
     <p id="so">Do what it says, and you pour 510 ml.</p>
+  </div>
   </div>
   <p id="heard" class="unseen" role="status"></p>
 </section>
