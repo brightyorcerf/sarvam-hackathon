@@ -2,7 +2,7 @@
 
 **A reading test for Sarvam's latest TTS model. It shows what the voice misreads in 11 languages, and what fixes it.**
 
-![A puppet stands waist-deep in purple syrup, because the voice told it to pour 510 ml](web/home/stage.jpg)
+![Three string puppets on a stage. One pours a whole bottle of syrup under a sign that says 510 ml, and purple syrup floods the room](docs/puppets.jpg)
 
 **[▶ Try it, sound on](https://bulbul-says.vercel.app)** · [All 26 bugs](https://bulbul-says.vercel.app/bugs/) · [Report for Sarvam](REPORT.md) · [Demo video](https://x.com/idkdoesmtmatter/status/2137242909330362744) (an earlier version, under its old name, Kathputli)
 
