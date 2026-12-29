@@ -23,7 +23,7 @@ So the voice can say every one of these facts. The trouble starts earlier, when 
 
 **What works:** `25%`, a 4-digit OTP and `500 mg` were right in all 11 languages. `₹1,250` was right in 10. In Kannada it lost the fifty in both recordings, which is a lead and not yet a proven bug.
 
-A cell is wrong only if two recordings were both wrong, and both of Saaras's transcripts showed it. **Code judged all of this. We wrote the sentences ourselves, and no native speaker has checked them.** Three cells moved from unsure to wrong when we changed a rule after seeing transcripts: Kannada `₹1,250`, Punjabi `O-` and Odia `1/2`. "One by two" can mean a half in casual speech, so it is the weakest of the six. In 12 cells the API sent a general quality notice, which didn't name the problem. Everything is in [`langs.json`](bench/results/langs.json).
+A cell is wrong only if two recordings were both wrong, and both of Saaras's transcripts showed it. **Code judged all of this. We wrote the sentences ourselves, and no native speaker has checked them.** Three cells moved from unsure to wrong when we changed a rule after seeing transcripts: Kannada `₹1,250`, Punjabi `O-` and Odia `1/2`. "One by two" can mean a half in casual speech, so it is the weakest of the six. In 16 of the 65 wrong cells the API sent a general quality notice on at least one recording (in 12, on both). It didn't name the problem. Everything is in [`langs.json`](bench/results/langs.json).
 
 ## What the older voices do
 

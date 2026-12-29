@@ -57,7 +57,7 @@ That one idea, **say it as typed, then say it spelled out**, is the engine of ev
 
 ## What happened when we ran it
 
-**First, 59 everyday lines in Hindi and English.** Doses, bills, train times, OTPs. The voice misread **13**, with no warning. Spelled out, it got **all 13 right**.
+**First, 59 everyday lines in Hindi and English.** Doses, bills, bus times, OTPs. The voice misread **13**, with no warning. Spelled out, it got **all 13 right**.
 
 **Then the obvious next question: is this only a Hindi and English problem?** We took six patterns to 11 languages:
 
@@ -98,7 +98,7 @@ Could this be bad luck? The first three each failed **10 times out of 10**. A fa
 
 **Who is this for?**
 - **Sarvam's speech team:** what breaks, where, how often, and the request IDs to repeat it.
-- **Anyone building with the voice:** how to write a dose, a bill or a train time so it's read right today. 24 of the 26 bugs have a wording fix we tested.
+- **Anyone building with the voice:** how to write a dose, a bill or a bus time so it's read right today. 24 of the 26 bugs have a wording fix we tested.
 
 ## How Sarvam's models solve this
 
